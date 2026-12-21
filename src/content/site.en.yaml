@@ -75,7 +75,7 @@ aboutTeaser:
   title: "Ruiyuan Kang (k-r33): Strategy to delivery, solo by design."
   roleLine: AI Startup CxO · DRI & OPC · Organizational Intelligence & Carbon–Silicon Hybrid Intelligence
   previousLine: Former Head of AI Agent Department, Technology Innovation Institute (TII, UAE) · Founder, X32 Studio
-  body: X32 Studio operates as a one-person AI engineering firm (OPC). Instead of scaling headcount, architectural judgment is encoded into autonomous delivery loops, non-colliding skill graphs, and persistent research instruments that ship verifiable open-source systems end to end.
+  body: X32 Studio operates as a one-person AI engineering firm (OPC). Instead of scaling headcount, architectural judgment is encoded into autonomous delivery loops, non-colliding skill graphs, and persistent research instruments that ship publicly verifiable systems end to end.
   cta:
     label: Read founder dossier
     href: /about/
@@ -97,7 +97,7 @@ projectsIntro:
 footer:
   tagline: "One-person AI engineering studio founded by Ruiyuan Kang (k-r33): governed delivery engines, skill systems, and persistent research instruments."
   copyright: X32 Studio · Ruiyuan Kang (k-r33)
-  metaLine: x32studio.com · Open-source systems
+  metaLine: x32studio.com · Source available
   links:
     - label: GitHub / k-r33
       href: https://github.com/k-r33

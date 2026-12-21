@@ -2,7 +2,7 @@
 name: Argus
 tagline: 通用深度探索与两层 JEV 决策情报引擎。
 github: https://github.com/X32Studio/Argus
-status: 开源 · v2.0.0
+status: 当前许可 · MITNC-1.0
 glyph: L3
 cover: /assets/argus-dashboard.webp
 locale: zh

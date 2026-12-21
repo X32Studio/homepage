@@ -92,12 +92,12 @@ blogIntro:
   title: 工程架构笔记。
 projectsIntro:
   eyebrow: 公开系统
-  title: 为真实交付而造，在开源中接受验证。
+  title: 为真实交付而造，接受公开验证。
   body: 这里的每一个仓库都是 X32 Agentic 工程栈的实装层级——直接看架构、跑闭环、用源码验证每一项工程主张。
 footer:
   tagline: Ruiyuan Kang (k-r33) 创立的一人 AI 工程工作室——自主交付闭环、技能系统与持久深度研究仪器。
   copyright: X32 Studio · Ruiyuan Kang (k-r33)
-  metaLine: x32studio.com · 开源工程系统
+  metaLine: x32studio.com · 源码公开
   links:
     - label: GitHub / k-r33
       href: https://github.com/k-r33

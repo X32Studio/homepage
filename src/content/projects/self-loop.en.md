@@ -2,7 +2,7 @@
 name: self-loop
 tagline: Turn a chaotic agent mob into a trustworthy Agent Coding Team — protect your attention and ship while drinking coffee.
 github: https://github.com/X32Studio/self-loop
-status: Open source · v0.8.0
+status: Current license · MITNC-1.0
 glyph: L1
 cover: /assets/self-loop.webp
 locale: en

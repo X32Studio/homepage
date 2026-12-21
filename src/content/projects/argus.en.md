@@ -2,7 +2,7 @@
 name: Argus
 tagline: Universal deep exploration & two-layer JEV decision-intelligence engine.
 github: https://github.com/X32Studio/Argus
-status: Open source · v2.0.0
+status: Current license · MITNC-1.0
 glyph: L3
 cover: /assets/argus-dashboard.webp
 locale: en

@@ -2,7 +2,7 @@
 name: self-loop
 tagline: 把混乱的 Agent 乌合之众整编为可信赖的 Agent Coding Team——守住人的 Attention，让你街边喝咖啡时照常交付。
 github: https://github.com/X32Studio/self-loop
-status: 开源 · v0.8.0
+status: 当前许可 · MITNC-1.0
 glyph: L1
 cover: /assets/self-loop.webp
 locale: zh
