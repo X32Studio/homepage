@@ -210,7 +210,7 @@ export const SCENE_META_MAP: Readonly<Record<StageSceneId, SceneDescriptor>> = {
     code: "00 · THESIS",
     labelEn: "Self-reported passes vs. verified merges",
     labelZh: "自报通过与合并验证",
-    axiomEn: "Left: fake greens & merge collisions | Right: clean-index receipts + 4Q Warp Kernel",
+    axiomEn: "Left: fake greens & merge collisions | Right: clean-index receipts + 4Q Four-Pillars Kernel",
     axiomZh: "左：自报假绿与合流爆炸 | 右：洁净索引回执与 4Q 内核",
     camera: {
       worldX: 0.0,
