@@ -1,5 +1,6 @@
 ---
 import ChaosToOrderBand from "@components/ChaosToOrderBand.astro";
+import CodeCinemaShowcase from "@components/CodeCinemaShowcase.astro";
 import Hero from "@components/Hero.astro";
 import ProjectCard from "@components/ProjectCard.astro";
 import StackSection from "@components/StackSection.astro";
@@ -30,15 +31,16 @@ const blogHref = locale === "zh" ? "/zh/blog/" : "/blog/";
 const allProjectsLabel = locale === "zh" ? "查看全部项目 →" : "View all projects →";
 const allNotesLabel = locale === "zh" ? "查看全部笔记 →" : "View all notes →";
 const langTag = locale === "zh" ? "中文" : "EN";
-const projectsIndex = locale === "zh" ? "03 · 公开系统" : "03 · Public Systems";
-const notesIndex = locale === "zh" ? "04 · 工程与研究笔记" : "04 · Engineering Notes";
-const founderIndex = locale === "zh" ? "05 · 创始人档案" : "05 · Founder Dossier";
+const projectsIndex = locale === "zh" ? "部分公开工作" : "Selected public work";
+const notesIndex = locale === "zh" ? "工程与研究笔记" : "Engineering Notes";
+const founderIndex = locale === "zh" ? "创始人档案" : "Founder Dossier";
 ---
 
 <BaseLayout content={content} locale={locale} alternatePath={alternatePath}>
   <Hero content={content} />
   <ChaosToOrderBand locale={locale} />
   <StackSection locale={locale} />
+  <CodeCinemaShowcase content={content.codeCinema} locale={locale} />
 
   <section class="section">
     <div class="container">

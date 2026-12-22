@@ -1,5 +1,5 @@
 ---
-title: 发布 self-loop v0.4.10 与 X32 四层 Agentic 工程栈
+title: Self-Loop 在 X32 四层 Agentic 工程栈里做什么
 description: self-loop、System of Skills、Argus 与 Agent DAO 如何咬合为一套面向一人 AI 工作室的闭环工程系统。
 pubDate: 2026-10-18
 locale: zh
@@ -18,7 +18,7 @@ tags:
 
 **X32 Agentic 工程栈**把四个环节闭合成一条完整链路：
 
-1. **L1 · `self-loop`（`v0.4.10`）— 自主交付引擎**：在隔离角色与独立 worktree 中分离 **Critic**、**Actor** 与 **Judge**。不再寄希望于单次对话里的自律，而是将目标规格与硬性工程约束转化为经独立验证的 Commit、自动化测试证据与只追加决策记录。
+1. **L1 · Self-Loop** 先隔离验证每个提交，再检查补丁合在一起的行为。[4Q 内核笔记](/zh/blog/self-loop-v3-four-physical-quantities/) 复盘了两个单独通过、合并后却读不出数据的改动。
 2. **L2 · `System of Skills` — 多 Skill 架构规范**：单个 Skill 的教程在十几个能力共存时就会失效。这份系统工程指南明确了互不重叠的触发边界、能力唯一归属以及分层交接契约。
 3. **L3 · `Argus` — 持久知识树研究仪器**：打包为开箱即用的 Claude Code skill 与实时可视化仪表盘，每一轮深挖都向同一棵持久研究树追加来源、关系、未解问题与报告更新，让长期研究真正产生复利。
 4. **L4 · `Agent DAO` — 第一性原理长文**：为整套工程栈提供理论锚点——**Agent 是模型之外的模型**。每当模型触及既有压缩边界，外部结构（harness、skills、持久记忆与验证闭环）就在其周围生长，并在后续被部分吸收回模型本体。

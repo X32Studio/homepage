@@ -1,5 +1,4 @@
 :root {
-  /* Palantir x Swiss Institutional Obsidian Palette */
   --color-bg: #07080a;
   --color-bg-raised: #0d0f13;
   --color-panel: #11141a;
@@ -8,24 +7,32 @@
   --color-ink-soft: #a0a6b2;
   --color-ink-faint: #7b8291;
 
-  /* 1px Architectural Hairlines */
   --color-line: rgba(243, 244, 246, 0.10);
   --color-line-subtle: rgba(243, 244, 246, 0.07);
   --color-line-bright: rgba(243, 244, 246, 0.24);
 
-  /* Restrained Brushed Champagne Metallic Accent (<3% surface area) */
   --color-accent: #c9b896;
   --color-accent-soft: rgba(201, 184, 150, 0.14);
   --color-accent-line: rgba(201, 184, 150, 0.38);
   --color-status-ok: #9cb8a4;
   --color-status-warn: #c79a8d;
+  --color-gate-pass: #34d399;
+  --color-gate-pass-soft: rgba(52, 211, 153, 0.12);
+  --color-gate-reject: #f87171;
+  --color-gate-reject-soft: rgba(248, 113, 113, 0.12);
+  --stage-surface: #0a0c10;
+  --stage-grid-line: rgba(243, 244, 246, 0.06);
+  --hero-luminance-guard: linear-gradient(
+    90deg,
+    rgba(7, 8, 10, 0.88) 0%,
+    rgba(7, 8, 10, 0.56) 46%,
+    rgba(7, 8, 10, 0.14) 100%
+  );
 
-  /* Typography */
   --font-display: "Space Grotesk Variable", "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
   --font-body: "Space Grotesk Variable", "Space Grotesk", -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Swiss Modular Spacing & Rhythm */
   --space-page: clamp(1.25rem, 4.5vw, 3.5rem);
   --space-section: clamp(4.5rem, 9vw, 7.5rem);
   --max-width: 1240px;

@@ -85,7 +85,7 @@ it("V2-F2-01 publishes real telemetry and removes vanity counters in both langua
   for (const route of homes) {
     const copy = normalized(text(elements(html(route), (el) => el.tagName === "main")[0]));
     expect(copy, route).not.toMatch(/∞\s*(?:curiosity|好奇心)|(?:★\s*)+(?:elite crew|精英(?:\s*geek)?\s*小队)/i);
-    for (const signal of ["v0.4.10", "self-loop", "k-r33"]) expect(copy, route).toContain(signal);
+    for (const signal of ["v4.0.2", "self-loop", "k-r33"]) expect(copy, route).toContain(signal);
   }
 });
 it("V2-F2-02 preserves agentic in the Chinese hero subtitle", () => {
@@ -163,7 +163,7 @@ it("V2-F3-06 ships every referenced local WebP", () => {
   }
 });
 it("V2-F4-01 drops stale founder and crew copy from the four profile surfaces", () => {
-  const stale = /elite\s+geek\s+crew|精英\s*geek\s*小队|quantitative\s+finance|量化金融|vera\s+xian|quiet\s+builders|不具名的建造者/i;
+  const stale = /elite\s+geek\s+crew|精英\s*geek\s*小队|vera\s+xian|quiet\s+builders|不具名的建造者/i;
   for (const route of profiles) {
     expect(read(distFile(route)), route).not.toMatch(stale);
     expect(normalized(text(html(route))), route).not.toMatch(stale);
@@ -174,16 +174,28 @@ it("V2-F4-02 shows the verified founder credentials and working identity link ta
     const page = html(route);
     const [main] = elements(page, (el) => el.tagName === "main");
     const copy = normalized(text(main));
-    expect(copy, route).toMatch(/Ruiyuan\s+Kang/i);
-    for (const credential of [/\bk-r33\b/i, /\bTII\b/, /\bDRI\b/, /\bOPC\b/, /Organizational Intelligence|组织智能/i]) {
+    expect(copy, route).toMatch(/Ralph\s+Kang/i);
+    for (const credential of [
+      /\bk-r33\b/i,
+      /Head of AI/i,
+      /Quant|量化/i,
+      /AI-Native/i,
+      /\bCxO\b/i,
+      /\bDRI\b/,
+      /\bOPC\b/,
+      /Organizational Intelligence|组织智能/i,
+    ]) {
       expect(copy, route).toMatch(credential);
     }
+    expect(copy, route).toContain("v4.0.2");
+    expect(copy, route).not.toMatch(/v0\.(?:8\.0|9\.12)/);
     const targets = links(page, route).filter(({ url }) => url.protocol === "https:")
       .map(({ url }) => (url.hostname + url.pathname).replace(/\/$/, "").toLowerCase());
     for (const target of ["github.com/k-r33", "k-r33.github.io", "github.com/x32studio/self-loop"]) {
       expect(targets, route).toContain(target);
     }
   }
+  expect(files("src").filter((file) => /v0\.(?:8\.0|9\.12)/.test(read(file)))).toEqual([]);
 });
 function objects(value: unknown): Record<string, unknown>[] {
   if (Array.isArray(value)) return value.flatMap(objects);
@@ -197,7 +209,7 @@ it("V2-F4-03 serializes a valid Organization and Person identity graph", () => {
   const entities = scripts.flatMap((el) => objects(JSON.parse(children(el).map(text).join(""))));
   const typed = (entity: Record<string, unknown>, type: string) => [entity["@type"]].flat().includes(type);
   expect(entities.some((node) => typed(node, "Organization") && node.name === "X32 Studio")).toBe(true);
-  expect(entities.some((node) => typed(node, "Person") && node.name === "Ruiyuan Kang" &&
+  expect(entities.some((node) => typed(node, "Person") && node.name === "Ralph Kang" &&
     [node.sameAs].flat().includes("https://github.com/k-r33"))).toBe(true);
 });
 it("V2-F4-04 enforces the 500-line ceiling across source and tests", () => {
@@ -228,7 +240,6 @@ it("V2-R2-01 persists cold-entry hero layer selection across hydration and resol
     }
   }
 
-  // Simulate cold-entry click on Argus before AgenticStack mounts
   const win = Object.assign(new EventTarget(), { location: { hash: "#agentic-stack-argus" } });
   const doc = { documentElement: { dataset: {} as DOMStringMap } } as unknown as Document;
   requestLayerSelection("argus", win as unknown as Window, doc);
@@ -240,36 +251,38 @@ it("V2-R2-01 persists cold-entry hero layer selection across hydration and resol
   expect(parseLayerFromHash("#agentic-stack-unknown", validIds)).toBeNull();
 });
 
-it("V2-R2-02 publishes the verified v0.4.10 demo command for self-loop in both locales", () => {
+it("V2-R2-02 publishes the v4.0.2 benchmark command for self-loop in both locales", () => {
   for (const locale of locales) {
     const selfLoop = getStackLayers(locale).find((layer) => layer.id === "self-loop");
     expect(selfLoop, locale).toBeDefined();
     expect(selfLoop!.command, locale).not.toMatch(/self-loop\s+--/);
     expect(selfLoop!.command, locale).toContain("https://github.com/X32Studio/self-loop.git");
-    expect(selfLoop!.command, locale).toContain("npm run demo");
+    expect(selfLoop!.command, locale).toBe(
+      "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && node --no-warnings --test test/e2e-replay-benchmark.test.mjs",
+    );
   }
   for (const route of homes) {
     const pageText = text(html(route));
     expect(pageText, route).not.toMatch(/self-loop\s+--phase/);
-    expect(pageText, route).toContain("npm run demo");
+    expect(pageText, route).toContain("test/e2e-replay-benchmark.test.mjs");
   }
 });
 
 it("V2-R2-03 reports clipboard success only when writeText resolves and exposes honest failure labels", async () => {
-  expect(await copyCommandToClipboard("npm run demo", {})).toBe(false);
+  expect(await copyCommandToClipboard("npm run benchmark", {})).toBe(false);
   expect(
-    await copyCommandToClipboard("npm run demo", {
+    await copyCommandToClipboard("npm run benchmark", {
       clipboard: { writeText: async () => { throw new Error("denied"); } },
     }),
   ).toBe(false);
 
   let written = "";
   expect(
-    await copyCommandToClipboard("npm run demo", {
+    await copyCommandToClipboard("npm run benchmark", {
       clipboard: { writeText: async (value: string) => { written = value; } },
     }),
   ).toBe(true);
-  expect(written).toBe("npm run demo");
+  expect(written).toBe("npm run benchmark");
 
   for (const locale of locales) {
     const copy = getStackCopy(locale);

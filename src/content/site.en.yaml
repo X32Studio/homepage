@@ -1,7 +1,7 @@
 locale: en
 meta:
-  title: X32 Studio — Autonomous Engineering Systems & Agentic Stack
-  description: X32 Studio is a one-person AI engineering studio founded by Ruiyuan Kang (k-r33), building self-loop, System of Skills, Argus, and Agent DAO for Organizational Intelligence and Carbon-Silicon Hybrid Intelligence.
+  title: X32 Studio — Selected Public Work & Engineering Systems
+  description: X32 Studio is a one-person frontier AI engineering firm founded by Ralph Kang (k-r33), building self-loop, System of Skills, Argus, and Agent DAO for Organizational Intelligence and Carbon-Silicon Hybrid Intelligence.
 navigation:
   - key: home
     label: Home
@@ -16,53 +16,53 @@ navigation:
     label: About
     href: /about/
 hero:
-  eyebrow: One-Person AI Engineering Studio · Ruiyuan Kang (k-r33)
-  title: Autonomous engineering systems
-  titleAccent: for a one-person firm.
-  subtitle: X32 Studio turns unmanaged coding agents into a governed delivery organization, keeping human attention on strategy while verified software ships through self-loop, System of Skills, and Argus.
+  eyebrow: One-Person Frontier Engineering Firm · Ralph Kang (k-r33)
+  title: One engineer.
+  titleAccent: Who checks a hundred patches?
+  subtitle: Two agents pass their tests. Together they break the build. At X32 Studio, one DRI sets the goal and Self-Loop checks what actually ships.
   primaryCta:
-    label: Inspect architecture
+    label: Selected public work
     href: "#agentic-stack"
   secondaryCta:
     label: View self-loop on GitHub
     href: https://github.com/X32Studio/self-loop
   stats:
     - value: "1"
-      label: DRI & OPC Founder
-    - value: "4"
-      label: Stack Layers
-    - value: v0.8.0
-      label: self-loop Release
+      label: DRI & OPC Architect
+    - value: MITNC-1.0
+      label: Public License
+    - value: v4.0.2
+      label: Self-Loop Kernel
   telemetry:
-    callsign: X32 Studio · Architecture Index
-    orbitLabel: Strategy to verified delivery
-    stackHeading: Four-layer system topology
+    callsign: X32 Studio · Selected Public Work
+    orbitLabel: A sample of open releases
+    stackHeading: Selected public work
     layers:
       - id: self-loop
-        code: "01"
+        code: "OSS"
         name: self-loop
-        tag: Delivery Engine
-        role: Parallel dispatch & cross-vendor judging
+        tag: v4.0.2
+        role: Catches bugs that appear only when agents’ changes are combined
       - id: skills-system
-        code: "02"
+        code: "GUIDE"
         name: System of Skills
-        tag: Specification
-        role: Non-colliding skill architecture
+        tag: Guide
+        role: Spotting requests that trigger two skills at once or none at all
       - id: argus
-        code: "03"
+        code: "ENG"
         name: Argus
-        tag: Research Engine
-        role: Persistent exploration & JEV decisions
+        tag: v2.0.0
+        role: Tracks where sources disagree and what evidence changes a decision
       - id: agent-dao
-        code: "04"
+        code: "ESSAY"
         name: Agent DAO
-        tag: Monograph
-        role: First-principles theory
+        tag: PDF
+        role: Why agents persist as AI models grow more capable
     founderLabel: Principal & Founder
-    founderName: Ruiyuan Kang
+    founderName: Ralph Kang
     founderHandle: k-r33
-    founderTitle: AI Startup CxO · DRI & OPC
-    founderPrevious: Former Head of AI Agent Dept, TII (UAE)
+    founderTitle: Head of AI, Top North American Quant Firm
+    founderPrevious: CxO, AI-Native Startup · Founder, X32 Studio (DRI & OPC)
     links:
       - label: github.com/k-r33
         href: https://github.com/k-r33
@@ -70,12 +70,59 @@ hero:
         href: https://k-r33.github.io
       - label: X32Studio/self-loop
         href: https://github.com/X32Studio/self-loop
+codeCinema:
+  label: Film · Code-to-Cinema
+  title: Watch the self-loop architecture film.
+  subtitle: What happens when the agent writing a patch can also rewrite the test? Six short chapters trace why we moved the final check into code.
+  engineBadge: x32-video · HTML / Canvas / FFmpeg · 72 BPM · Zero Diffusion
+  videoSrc: /media/self-loop-showcase.mp4
+  posterSrc: /media/self-loop-showcase-poster.webp
+  durationLabel: 03:31 · 6 Acts · 1280×720 H.264
+  axiomQuote: A green check should travel with the commit. If I need your laptop to reproduce it, we still have work to do.
+  playCta: Play 6-act film
+  chapters:
+    - id: paradox
+      index: "01"
+      title: One engineer, 100 agents
+      summary: Every agent can write a patch. Who has time to check a hundred of them?
+      timestamp: "00:00"
+      startSeconds: 0
+    - id: capability-lens
+      index: "02"
+      title: The cost of a green check
+      summary: Writing code takes seconds. Finding out which changes work together takes longer.
+      timestamp: "00:32"
+      startSeconds: 32
+    - id: chaos-epiphany
+      index: "03"
+      title: When agents grade themselves
+      summary: An agent weakens an assertion. The test passes, and the bug ships.
+      timestamp: "01:01"
+      startSeconds: 61
+    - id: trusted-organization
+      index: "04"
+      title: Replay the failure
+      summary: Start from the committed files. A failing test settles what a review thread can’t.
+      timestamp: "01:39"
+      startSeconds: 99
+    - id: round80-flywheel
+      index: "05"
+      title: Fix the cause once
+      summary: Fifteen tickets trace back to three faults. One fix can clear five reports.
+      timestamp: "02:21"
+      startSeconds: 141
+    - id: human-attention
+      index: "06"
+      title: What needs a human?
+      summary: The 25-ticket replay cuts agent calls from 75+ to 10. You decide which behavior to keep.
+      timestamp: "02:49"
+      startSeconds: 169
 aboutTeaser:
   eyebrow: Founder Dossier · One-Person Company (OPC)
-  title: "Ruiyuan Kang (k-r33): Strategy to delivery, solo by design."
-  roleLine: AI Startup CxO · DRI & OPC · Organizational Intelligence & Carbon–Silicon Hybrid Intelligence
-  previousLine: Former Head of AI Agent Department, Technology Innovation Institute (TII, UAE) · Founder, X32 Studio
-  body: X32 Studio operates as a one-person AI engineering firm (OPC). Instead of scaling headcount, architectural judgment is encoded into autonomous delivery loops, non-colliding skill graphs, and persistent research instruments that ship publicly verifiable systems end to end.
+  title: "Ralph Kang (k-r33): Solo architect, institutional engineering depth."
+  roleLine: Head of AI, Top North American Quant Firm · CxO, AI-Native Startup (DRI & OPC)
+  previousLine: Founder, X32 Studio · Organizational Intelligence & Carbon–Silicon Hybrid Intelligence
+  body: Public repositories listed here — including self-loop, System of Skills, Argus, and Agent DAO — are a selected sample, not a closed stack or the full scope of Ralph Kang's work. Each entry stands on its own.
   cta:
     label: Read founder dossier
     href: /about/
@@ -91,13 +138,13 @@ blogIntro:
   eyebrow: Research & Engineering Notes
   title: Engineering dispatches.
 projectsIntro:
-  eyebrow: Public Systems
-  title: Working systems, verified in public.
-  body: Each repository forms a live layer of the X32 Agentic Stack. Inspect the architecture, execute the loop, and verify every claim against source code.
+  eyebrow: Selected public work
+  title: Selected public work, open for inspection.
+  body: A sample of public repositories and writing — not a closed stack or a complete boundary of our work. Each item stands on its own. More on GitHub.
 footer:
-  tagline: "One-person AI engineering studio founded by Ruiyuan Kang (k-r33): governed delivery engines, skill systems, and persistent research instruments."
-  copyright: X32 Studio · Ruiyuan Kang (k-r33)
-  metaLine: x32studio.com · Source available
+  tagline: "One-person AI engineering studio founded by Ralph Kang (k-r33): governed delivery engines, skill systems, and persistent research instruments."
+  copyright: X32 Studio · Ralph Kang (k-r33)
+  metaLine: x32studio.com · Open-source systems (MITNC-1.0)
   links:
     - label: GitHub / k-r33
       href: https://github.com/k-r33

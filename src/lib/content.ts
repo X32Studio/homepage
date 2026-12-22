@@ -31,6 +31,28 @@ export type HeroTelemetry = {
   links: Array<{ label: string; href: string }>;
 };
 
+export interface CinemaChapterItem {
+  id: string;
+  index: string;
+  title: string;
+  summary: string;
+  timestamp: string;
+  startSeconds: number;
+}
+
+export interface CodeCinemaConfig {
+  label: string;
+  title: string;
+  subtitle: string;
+  engineBadge: string;
+  videoSrc: string;
+  posterSrc: string;
+  durationLabel: string;
+  axiomQuote: string;
+  playCta: string;
+  chapters: CinemaChapterItem[];
+}
+
 export type SiteContent = {
   locale: Locale;
   meta: {
@@ -48,6 +70,7 @@ export type SiteContent = {
     stats: Array<{ value: string | number; label: string }>;
     telemetry: HeroTelemetry;
   };
+  codeCinema: CodeCinemaConfig;
   aboutTeaser: {
     eyebrow: string;
     title: string;

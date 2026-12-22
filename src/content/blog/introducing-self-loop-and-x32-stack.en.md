@@ -1,5 +1,5 @@
 ---
-title: Introducing self-loop v0.4.10 and the 4-Layer X32 Agentic Stack
+title: How Self-Loop fits into the four-layer X32 Agentic Stack
 description: How self-loop, System of Skills, Argus, and Agent DAO compose into one closed-loop engineering system for a one-person AI studio.
 pubDate: 2026-10-18
 locale: en
@@ -18,7 +18,7 @@ When you operate as a one-person company (OPC) and directly responsible individu
 
 The **X32 Agentic Stack** closes all four loops together:
 
-1. **L1 · `self-loop` (`v0.4.10`) — Autonomous Delivery Engine**: Separates **Critic**, **Actor**, and **Judge** across isolated roles and fresh worktrees. Instead of hoping a single chat session stays disciplined, `self-loop` turns written purpose and hard constraints into verified commits, passing test suites, and append-only decision records.
+1. **L1 · Self-Loop** verifies a change in isolation and checks how it behaves with other patches. The [4Q kernel note](/blog/self-loop-v3-four-physical-quantities/) follows two changes that pass alone and break reads together.
 2. **L2 · `System of Skills` — Skill Architecture & Composition**: Single-skill tutorials break down once you run ten or twenty capabilities in production. This guide formalizes disjoint trigger envelopes, single-owner capabilities, and clean handoff contracts.
 3. **L3 · `Argus` — Persistent Deep-Research Instrument**: Packaged as a Claude Code skill with a live visual dashboard, Argus grows a persistent knowledge tree across rounds so long-range technical and market inquiries compound rather than evaporate.
 4. **L4 · `Agent DAO` — First-Principles Monograph**: Anchors the whole stack on one structural thesis: **the agent is the model outside the model.** When models hit their compression boundary, external structure grows around them — harnesses, skills, memory trees, and verification loops — before partially absorbing back in.

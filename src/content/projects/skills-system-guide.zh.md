@@ -2,8 +2,8 @@
 name: Skills System Guide
 tagline: 告别触发冲突——把 agent skills 组织成一个连贯系统。
 github: https://github.com/X32Studio/best-practice-for-skills-system
-status: 当前许可 · MITNC-1.0
-glyph: L2
+status: 开源 · 指南 · MITNC-1.0
+glyph: GUIDE
 cover: /assets/skills-system.webp
 locale: zh
 featured: true

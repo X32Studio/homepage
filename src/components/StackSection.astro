@@ -10,7 +10,7 @@ type Props = {
 const { locale } = Astro.props;
 const copy = getStackCopy(locale);
 const layers = getStackLayers(locale);
-const sectionIndex = locale === "zh" ? "02 · X32 Agentic 工程栈" : "02 · X32 Agentic Stack";
+const sectionIndex = locale === "zh" ? "部分公开工作" : "Selected public work";
 ---
 
 <section class="section stack-section" id="agentic-stack">
@@ -36,9 +36,7 @@ const sectionIndex = locale === "zh" ? "02 · X32 Agentic 工程栈" : "02 · X3
 </section>
 
 <style>
-  .stack-section {
-    position: relative;
-  }
+  .stack-section { position: relative; }
 
   .stack-anchor {
     position: absolute;
@@ -50,12 +48,7 @@ const sectionIndex = locale === "zh" ? "02 · X32 Agentic 工程栈" : "02 · X3
     scroll-margin-top: 5.5rem;
   }
 
-  .stack-lede {
-    color: var(--color-ink-soft);
-    max-width: 62ch;
-    margin-top: 0.9rem;
-    font-size: 1rem;
-  }
+  .stack-lede { color: var(--color-ink-soft); max-width: 62ch; margin-top: 0.9rem; font-size: 1rem; }
 </style>
 
 <style is:global>
@@ -67,36 +60,9 @@ const sectionIndex = locale === "zh" ? "02 · X32 Agentic 工程栈" : "02 · X3
   }
 
   .stack-topology {
-    display: grid;
-    grid-template-columns: 3.6rem minmax(0, 1fr);
-    gap: 0.75rem;
-    align-items: stretch;
+    display: block;
   }
-
-  .bus-rail {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 0.2rem;
-  }
-
-  .bus-svg {
-    width: 3.5rem;
-    height: 22.25rem;
-  }
-
-  .bus-caption {
-    margin-top: 0.45rem;
-    font-size: 0.68rem;
-    color: var(--color-ink-faint);
-    text-align: center;
-    line-height: 1.35;
-  }
-
-  .stack-tabs {
-    display: grid;
-    gap: 0.75rem;
-  }
+  .stack-tabs { display: grid; gap: 0.75rem; }
 
   .stack-tab {
     text-align: left;
@@ -109,19 +75,11 @@ const sectionIndex = locale === "zh" ? "02 · X32 Agentic 工程栈" : "02 · X3
     border: 1px solid var(--color-line);
     border-left: 2px solid var(--color-line);
     background: var(--color-bg-raised);
-    transition:
-      border-color 0.18s var(--ease-out),
-      background 0.18s var(--ease-out);
+    transition: border-color 0.18s var(--ease-out), background 0.18s var(--ease-out);
   }
 
-  .stack-tab:hover {
-    border-color: var(--color-line-bright);
-    background: var(--color-panel);
-  }
-
-  .stack-tab.is-linked {
-    border-color: rgba(201, 184, 150, 0.24);
-  }
+  .stack-tab:hover { border-color: var(--color-line-bright); background: var(--color-panel); }
+  .stack-tab.is-linked { border-color: rgba(201, 184, 150, 0.24); }
 
   .stack-tab.is-active {
     border-color: var(--color-accent-line);
@@ -129,39 +87,12 @@ const sectionIndex = locale === "zh" ? "02 · X32 Agentic 工程栈" : "02 · X3
     background: var(--color-panel-bright);
   }
 
-  .tab-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
-  }
-
-  .tab-code {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--color-accent);
-  }
-
-  .tab-badge {
-    font-size: 0.72rem;
-    color: var(--color-ink-faint);
-  }
-
-  .stack-tab.is-active .tab-badge {
-    color: var(--color-ink-soft);
-  }
-
-  .tab-name {
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--color-ink);
-  }
-
-  .tab-role {
-    font-size: 0.84rem;
-    color: var(--color-ink-soft);
-  }
+  .tab-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .tab-code { font-size: 0.78rem; font-weight: 600; color: var(--color-accent); }
+  .tab-badge { font-size: 0.72rem; color: var(--color-ink-faint); }
+  .stack-tab.is-active .tab-badge { color: var(--color-ink-soft); }
+  .tab-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--color-ink); }
+  .tab-role { font-size: 0.84rem; color: var(--color-ink-soft); }
 
   .stack-inspector {
     padding: clamp(1.4rem, 3.2vw, 2rem);
@@ -188,27 +119,88 @@ const sectionIndex = locale === "zh" ? "02 · X32 Agentic 工程栈" : "02 · X3
     background: var(--color-accent-soft);
   }
 
-  .inspector-role {
-    font-size: 0.78rem;
-    color: var(--color-ink-faint);
+  .inspector-role { font-size: 0.78rem; color: var(--color-ink-faint); }
+  .inspector-head h3 { font-size: clamp(1.55rem, 2.8vw, 2.1rem); margin-top: 0.75rem; }
+  .inspector-oneliner { margin-top: 0.5rem; font-size: 1.02rem; color: var(--color-ink); font-weight: 500; }
+  .inspector-desc { margin-top: 0.5rem; font-size: 0.94rem; color: var(--color-ink-soft); }
+
+  .kernel-metrics dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.7rem 1rem;
+    margin-top: 0.6rem;
   }
 
-  .inspector-head h3 {
-    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
-    margin-top: 0.75rem;
+  .kernel-metrics dt { font-size: 0.74rem; color: var(--color-accent); }
+  .kernel-metrics dd { font-size: 0.9rem; color: var(--color-ink-soft); }
+
+  .stack-stage-frame {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-line);
+    background: var(--stage-surface);
   }
 
-  .inspector-oneliner {
-    margin-top: 0.5rem;
-    font-size: 1.02rem;
-    color: var(--color-ink);
-    font-weight: 500;
+  .stack-stage-bar { border-bottom: 1px solid var(--color-line-subtle); padding: 0.68rem 1rem; }
+
+  .stack-stage-id {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.7rem;
+    min-width: 0;
   }
 
-  .inspector-desc {
-    margin-top: 0.5rem;
-    font-size: 0.94rem;
+  .stack-stage-code { color: var(--color-accent); font-weight: 600; font-size: 0.74rem; white-space: nowrap; }
+  .stack-stage-mechanism { color: var(--color-ink); font-size: 0.75rem; }
+
+  .stack-stage-controls {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .stage-gate-badge.is-accent {
+    border-color: var(--color-accent-line);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  .stack-stage-toggle {
+    border: 1px solid var(--color-line-bright);
+    background: transparent;
     color: var(--color-ink-soft);
+    border-radius: var(--radius-sm);
+    padding: 0.16rem 0.55rem;
+    font-size: 0.7rem;
+    min-height: 1.65rem;
+    transition: border-color 0.18s var(--ease-out), color 0.18s var(--ease-out), background 0.18s var(--ease-out);
+  }
+
+  .stack-stage-toggle:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  .stack-stage-toggle:disabled { opacity: 0.72; cursor: default; }
+
+  .stack-stage-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 220px;
+    background: var(--stage-surface);
+  }
+
+  .stack-stage-axiom {
+    padding: 0.68rem 1rem;
+    border-top: 1px solid var(--color-line-subtle);
+    background: var(--color-bg-raised);
+    font-size: 0.74rem;
+    color: var(--color-ink-soft);
+    line-height: 1.48;
   }
 
   .io-grid {
@@ -222,23 +214,9 @@ const sectionIndex = locale === "zh" ? "02 · X32 Agentic 工程栈" : "02 · X3
     background: var(--color-bg-raised);
   }
 
-  .io-label {
-    display: block;
-    font-size: 0.72rem;
-    color: var(--color-accent);
-    margin-bottom: 0.25rem;
-  }
-
-  .io-cell p {
-    font-size: 0.88rem;
-    color: var(--color-ink-soft);
-    line-height: 1.48;
-  }
-
-  .io-arrow {
-    color: var(--color-ink-faint);
-    font-size: 1rem;
-  }
+  .io-label { display: block; font-size: 0.72rem; color: var(--color-accent); margin-bottom: 0.25rem; }
+  .io-cell p { font-size: 0.88rem; color: var(--color-ink-soft); line-height: 1.48; }
+  .io-arrow { color: var(--color-ink-faint); font-size: 1rem; }
 
   .command-header {
     display: flex;
@@ -261,31 +239,11 @@ const sectionIndex = locale === "zh" ? "02 · X32 Agentic 工程栈" : "02 · X3
     transition: background 0.18s var(--ease-out), border-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
   }
 
-  .copy-btn:hover {
-    background: var(--color-accent-soft);
-    border-color: var(--color-accent);
-    color: var(--color-ink);
-  }
-
-  .copy-btn.is-copied {
-    border-color: var(--color-status-ok);
-    color: var(--color-status-ok);
-  }
-
-  .copy-btn.is-failed {
-    border-color: var(--color-status-warn);
-    color: var(--color-status-warn);
-  }
-
-  .cmd-prompt {
-    color: var(--color-accent);
-    user-select: none;
-    margin-right: 0.4rem;
-  }
-
-  .cmd-block code {
-    user-select: all;
-  }
+  .copy-btn:hover { background: var(--color-accent-soft); border-color: var(--color-accent); color: var(--color-ink); }
+  .copy-btn.is-copied { border-color: var(--color-status-ok); color: var(--color-status-ok); }
+  .copy-btn.is-failed { border-color: var(--color-status-warn); color: var(--color-status-warn); }
+  .cmd-prompt { color: var(--color-accent); user-select: none; margin-right: 0.4rem; }
+  .cmd-block code { user-select: all; }
 
   .sr-only {
     position: absolute;
@@ -299,93 +257,10 @@ const sectionIndex = locale === "zh" ? "02 · X32 Agentic 工程栈" : "02 · X3
     border: 0;
   }
 
-  .instrument-figure {
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    border: 1px solid var(--color-line);
-    background: var(--color-bg);
-  }
-
-  .instrument-figure img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-
-  .instrument-figure figcaption {
-    padding: 0.65rem 0.95rem;
-    font-size: 0.74rem;
-    color: var(--color-ink-soft);
-    border-top: 1px solid var(--color-line-subtle);
-  }
-
-  .spec-matrix {
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-line-subtle);
-    background: var(--color-bg-raised);
-    padding: 1rem 1.05rem;
-  }
-
-  .matrix-title {
-    font-size: 0.74rem;
-    color: var(--color-ink-faint);
-    margin-bottom: 0.7rem;
-  }
-
-  .matrix-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem;
-  }
-
-  .matrix-cell {
-    padding: 0.72rem 0.85rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--color-line-subtle);
-    background: var(--color-panel);
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-
-  .matrix-cell span {
-    font-size: 0.72rem;
-    color: var(--color-accent);
-  }
-
-  .matrix-cell strong {
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--color-ink);
-  }
-
-  .sub-heading {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--color-ink);
-    margin-bottom: 0.45rem;
-  }
-
-  .guarantees ul {
-    list-style: none;
-    display: grid;
-    gap: 0.48rem;
-  }
-
-  .guarantees li {
-    position: relative;
-    padding-left: 1rem;
-    font-size: 0.92rem;
-    color: var(--color-ink-soft);
-  }
-
-  .guarantees li::before {
-    content: "—";
-    position: absolute;
-    left: 0;
-    color: var(--color-accent);
-  }
+  .sub-heading { font-size: 0.82rem; font-weight: 600; color: var(--color-ink); margin-bottom: 0.45rem; }
+  .guarantees ul { list-style: none; display: grid; gap: 0.48rem; }
+  .guarantees li { position: relative; padding-left: 1rem; font-size: 0.92rem; color: var(--color-ink-soft); }
+  .guarantees li::before { content: "—"; position: absolute; left: 0; color: var(--color-accent); }
 
   .composition-bar {
     padding-top: 1rem;
@@ -395,16 +270,8 @@ const sectionIndex = locale === "zh" ? "02 · X32 Agentic 工程栈" : "02 · X3
     gap: 0.7rem;
   }
 
-  .composition-text {
-    font-size: 0.9rem;
-    color: var(--color-ink-soft);
-  }
-
-  .jump-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-  }
+  .composition-text { font-size: 0.9rem; color: var(--color-ink-soft); }
+  .jump-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
   .jump-pill {
     font-size: 0.76rem;
@@ -417,53 +284,28 @@ const sectionIndex = locale === "zh" ? "02 · X32 Agentic 工程栈" : "02 · X3
     transition: border-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
   }
 
-  .jump-pill:hover {
-    border-color: var(--color-accent);
-    color: var(--color-ink);
-  }
+  .jump-pill:hover { border-color: var(--color-accent); color: var(--color-ink); }
+  .inspector-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; padding-top: 0.3rem; }
 
-  .inspector-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    padding-top: 0.3rem;
+  @media (prefers-reduced-motion: reduce) {
+    .stack-tab,
+    .stack-stage-toggle,
+    .copy-btn,
+    .jump-pill {
+      transition: none;
+    }
   }
 
   @media (max-width: 960px) {
-    .stack-explorer {
-      grid-template-columns: 1fr;
-    }
-
-    .stack-topology {
-      grid-template-columns: 1fr;
-    }
-
-    .bus-rail {
-      display: none;
-    }
-
-    .stack-tabs {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .stack-explorer { grid-template-columns: 1fr; }
+    .stack-topology { grid-template-columns: 1fr; }
+    .stack-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (max-width: 560px) {
-    .stack-tabs {
-      grid-template-columns: 1fr;
-    }
-
-    .io-grid {
-      grid-template-columns: 1fr;
-      gap: 0.45rem;
-    }
-
-    .io-arrow {
-      transform: rotate(90deg);
-      justify-self: start;
-    }
-
-    .matrix-grid {
-      grid-template-columns: 1fr;
-    }
+    .stack-tabs { grid-template-columns: 1fr; }
+    .stack-stage-viewport { aspect-ratio: 16 / 10; min-height: 195px; }
+    .io-grid { grid-template-columns: 1fr; gap: 0.45rem; }
+    .io-arrow { transform: rotate(90deg); justify-self: start; }
   }
 </style>

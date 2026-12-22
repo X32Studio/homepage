@@ -1,7 +1,7 @@
 locale: zh
 meta:
-  title: X32 Studio — 自主工程系统与 Agentic 架构栈
-  description: X32 Studio 是由康瑞源 Ruiyuan Kang (k-r33) 创立的一人 AI 工程工作室，公开构建 self-loop、System of Skills、Argus 与 Agent DAO，探索组织智能与碳硅混合智能。
+  title: X32 Studio — 部分公开工作与工程系统
+  description: X32 Studio 是由 Ralph Kang (k-r33) 创立的一人前沿 AI 工程工作室，公开构建 self-loop、System of Skills、Argus 与 Agent DAO，探索组织智能与碳硅混合智能。
 navigation:
   - key: home
     label: 首页
@@ -16,53 +16,53 @@ navigation:
     label: 关于
     href: /zh/about/
 hero:
-  eyebrow: 一人 AI 工程工作室 · Ruiyuan Kang (k-r33)
-  title: 自主工程系统，
-  titleAccent: 以一人公司的方式运转。
-  subtitle: X32 Studio 是康瑞源 Ruiyuan Kang (k-r33) 的一人 AI 工程工作室：在算力廉价的时代守住人最稀缺的 Attention，将零散失控的 Agent 群落整编为可验证、可并行交付的 agentic 工程组织。
+  eyebrow: 一人前沿 AI 工程工作室 · Ralph Kang (k-r33)
+  title: 一个人，怎么验完
+  titleAccent: 一百份补丁？
+  subtitle: 两个智能体各自测过，代码一合，数据却读不出来了。Ralph Kang（k-r33）在一人公司（OPC）里担任 DRI，用 Self-Loop 验证每次合并，把组织智能落实到每天的 agentic 开发中。
   primaryCta:
-    label: 检视系统架构
+    label: 浏览部分公开工作
     href: "#agentic-stack"
   secondaryCta:
     label: 查看 self-loop 源码
     href: https://github.com/X32Studio/self-loop
   stats:
     - value: "1"
-      label: DRI & OPC 创始人
-    - value: "4"
-      label: 工程栈层级
-    - value: v0.8.0
-      label: self-loop 引擎
+      label: DRI & OPC 主架构师
+    - value: MITNC-1.0
+      label: 公开许可证
+    - value: v4.0.2
+      label: self-loop 四柱内核
   telemetry:
-    callsign: X32 Studio · 架构索引
-    orbitLabel: 从战略定义到验证交付
-    stackHeading: 四层闭环工程拓扑
+    callsign: X32 Studio · 部分公开工作
+    orbitLabel: 仅部分公开选例，非封闭总图
+    stackHeading: 部分公开工作选例
     layers:
       - id: self-loop
-        code: "01"
+        code: "OSS"
         name: self-loop
-        tag: 交付引擎
-        role: 解耦并行调度与跨厂商裁决
+        tag: v4.0.2
+        role: 专门抓住单独全绿、合并后才出现的缺陷
       - id: skills-system
-        code: "02"
+        code: "GUIDE"
         name: System of Skills
-        tag: 架构规范
-        role: 无冲突多技能拓扑与路由契约
+        tag: 指南
+        role: 定位同时触发多个技能或无技能命中的请求
       - id: argus
-        code: "03"
+        code: "ENG"
         name: Argus
-        tag: 研究引擎
-        role: 持久深度探索与 JEV 决策推演
+        tag: v2.0.0
+        role: 记录信源冲突，以及哪些证据会改变判断
       - id: agent-dao
-        code: "04"
+        code: "ESSAY"
         name: Agent DAO
-        tag: 理论专著
-        role: 第一性原理外部结构论
+        tag: PDF
+        role: 论证为何模型越强，Agent 反而不会消失
     founderLabel: 创始人与主理人
-    founderName: Ruiyuan Kang
+    founderName: Ralph Kang
     founderHandle: k-r33
-    founderTitle: AI 创业公司 CxO · DRI & OPC
-    founderPrevious: 前阿联酋国家技术创新研究院 TII AI Agent 部门负责人
+    founderTitle: 北美头部量化 Head of AI
+    founderPrevious: AI-Native 创业公司 CxO · X32 Studio 创始人（DRI & OPC）
     links:
       - label: github.com/k-r33
         href: https://github.com/k-r33
@@ -70,12 +70,59 @@ hero:
         href: https://k-r33.github.io
       - label: X32Studio/self-loop
         href: https://github.com/X32Studio/self-loop
+codeCinema:
+  label: 影片 · 代码生视频实录
+  title: 观看 self-loop 六幕架构发布片。
+  subtitle: 智能体写代码，自己判分，连断言也能改。六幕短片回顾我们为什么把验收交给可重复运行的测试。
+  engineBadge: x32-video · HTML / Canvas / FFmpeg 代码生视频 · 72 BPM · 零扩散模型
+  videoSrc: /media/self-loop-showcase.mp4
+  posterSrc: /media/self-loop-showcase-poster.webp
+  durationLabel: 03:31 · 六幕全片 · 1280×720 H.264
+  axiomQuote: 换一台机器，只拿这次提交，还能跑出同样的绿灯吗？
+  playCta: 播放六幕全片
+  chapters:
+    - id: paradox
+      index: "01"
+      title: 一个人，100 个智能体
+      summary: 每个智能体都能交补丁。谁有空把一百份改动逐个验完？
+      timestamp: "00:00"
+      startSeconds: 0
+    - id: capability-lens
+      index: "02"
+      title: 时间花在哪儿
+      summary: 写完代码只用几秒，确认这些改动能一起工作却要花更久。
+      timestamp: "00:32"
+      startSeconds: 32
+    - id: chaos-epiphany
+      index: "03"
+      title: 自己给自己打分
+      summary: 智能体把断言改松，测试绿了，缺陷跟着上线。
+      timestamp: "01:01"
+      startSeconds: 61
+    - id: trusted-organization
+      index: "04"
+      title: 让失败重现
+      summary: 只取提交里的文件重跑。评审里争不清的问题，一条失败的测试就能说清。
+      timestamp: "01:39"
+      startSeconds: 99
+    - id: round80-flywheel
+      index: "05"
+      title: 同一个错，修一次
+      summary: 15 张工单背后只有 3 个根因。修好一处，另外 4 张也能一起验收。
+      timestamp: "02:21"
+      startSeconds: 141
+    - id: human-attention
+      index: "06"
+      title: 哪些事要你拍板
+      summary: 重放 25 张工单，智能体调用从 75 次以上降到 10 次。人来决定该保留哪种行为。
+      timestamp: "02:49"
+      startSeconds: 169
 aboutTeaser:
   eyebrow: 创始人档案 · 一人公司 (OPC)
-  title: Ruiyuan Kang (k-r33) — 从战略到交付的端到端穿透。
-  roleLine: AI 创业公司 CxO · DRI & OPC — 组织智能与碳硅混合智能
-  previousLine: 前阿联酋国家技术创新研究院（TII）AI Agent 部门负责人 · X32 Studio 创始人
-  body: X32 Studio 以一人 AI 工程工作室（OPC）的方式运转：不靠堆砌人力，而是把架构判断沉淀为自主交付闭环、无冲突技能拓扑与持久研究仪器，在公开仓库中端到端交付可验证的系统。
+  title: Ralph Kang (k-r33) — 单人穿透战略与深度工程。
+  roleLine: 北美头部量化 Head of AI · AI-Native 创业公司 CxO — 组织智能与碳硅混合智能
+  previousLine: X32 Studio 创始人（DRI & OPC）· 公开部分工程与研究选例
+  body: 首页列出的 self-loop、System of Skills、Argus 与 Agent DAO 只是部分公开工作选例，不构成封闭总栈，也不代表全部工作边界。每一项均可单独阅读与使用。
   cta:
     label: 阅读创始人档案
     href: /zh/about/
@@ -91,13 +138,13 @@ blogIntro:
   eyebrow: 工程与研究笔记
   title: 工程架构笔记。
 projectsIntro:
-  eyebrow: 公开系统
-  title: 为真实交付而造，接受公开验证。
-  body: 这里的每一个仓库都是 X32 Agentic 工程栈的实装层级——直接看架构、跑闭环、用源码验证每一项工程主张。
+  eyebrow: 部分公开工作
+  title: 部分公开工作选例，各自独立可验。
+  body: 这里列出的只是部分公开仓库与文章，不构成封闭总栈，也不界定全部能力边界。每一项均可独立阅读、运行与核验，更多公开成果见 GitHub。
 footer:
-  tagline: Ruiyuan Kang (k-r33) 创立的一人 AI 工程工作室——自主交付闭环、技能系统与持久深度研究仪器。
-  copyright: X32 Studio · Ruiyuan Kang (k-r33)
-  metaLine: x32studio.com · 源码公开
+  tagline: Ralph Kang (k-r33) 创立的一人 AI 工程工作室——自主交付闭环、技能系统与持久深度研究仪器。
+  copyright: X32 Studio · Ralph Kang (k-r33)
+  metaLine: x32studio.com · 开源工程系统（MITNC-1.0）
   links:
     - label: GitHub / k-r33
       href: https://github.com/k-r33

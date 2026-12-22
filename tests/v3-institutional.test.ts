@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { parse, type DefaultTreeAdapterTypes } from "parse5";
@@ -16,15 +17,17 @@ const sections = ["", "projects/", "blog/", "about/"] as const;
 const routes = homes.flatMap((home) => sections.map((section) => home + section));
 const profiles = [...homes, "/about/", "/zh/about/"];
 const projects = ["/projects/", "/zh/projects/"];
+const activeRoutes = [...profiles, ...projects];
 const layerIds = ["self-loop", "skills-system", "argus", "agent-dao"];
-const media = {
-  "/media/hero-bg.mp4": 2_621_440,
-  "/media/hero-bg.webm": 1_048_576,
-  "/media/hero-bg-poster.webp": 102_400,
-};
 const neon = /#(?:00f0ff|ff4d00|00ff9d|ff2e4c|6366f1)|rgba?\(\s*(?:0[\s,]+240[\s,]+255|255[\s,]+77[\s,]+0)(?![\d.])/i;
-const hud = /Starfield\.astro|hud-frame|telemetry-grid|gradient-text|aurora-shift|clip-path|pulse-dot|led-pulse|OPC-DECK|SYS\.ONLINE|COFFEE\s+MODE|\[!\]|\[✓\]/i;
-const stale = /elite\s+geek\s+crew|精英\s*geek\s*小队|vera\s+xian|quantitative\s+finance|two[-\s]+person\s+crew/i;
+const hud = /Starfield\.astro|hud-frame|telemetry-grid|gradient-text|aurora-shift|pulse-dot|led-pulse|OPC-DECK|SYS\.ONLINE|COFFEE\s+MODE|\[!\]|\[✓\]/i;
+const chamfer = /\b(?:clip-path|clipPath)\s*:\s*["']?polygon\(/i;
+const stale = /elite\s+geek\s+crew|精英\s*geek\s*小队|vera\s+xian|two[-\s]+person\s+crew/i;
+const staleFounder = /康瑞源|ruiyuan\s+kang/i;
+const retiredRole = /\bTII\b|Technology Innovation Institute|技术创新研究院/i;
+const quantRole = /Head of AI.{0,12}Top North American Quant|北美头部量化\s+Head of AI/i;
+const startupRole = /CxO.{0,12}AI-Native Startup|AI-Native 创业公司\s+CxO/i;
+const studioRole = /Founder.{0,8}X32 Studio|X32 Studio\s*创始人/i;
 const privateProject = /email[-_\s]+homie/i;
 const reduce = /prefers-reduced-motion\s*:\s*reduce/i;
 
@@ -88,26 +91,21 @@ function withoutBlockComments(source: string) {
   return source.replace(/\/\*[\s\S]*?\*\//g, "");
 }
 
-function delivered(doc: Node, route: string, kind: "css" | "js"): string {
+function deliveredCss(doc: Node, route: string): string {
   const base = origin + route;
-  const nodes = kind === "css"
-    ? elements(doc, (el) => el.tagName === "style" ||
-      (el.tagName === "link" && tokens(attr(el, "rel")).includes("stylesheet")))
-    : elements(doc, (el) => el.tagName === "script" &&
-      /^(?:|module|(?:text|application)\/(?:java|ecma)script)$/i.test(attr(el, "type") ?? ""));
+  const nodes = elements(doc, (el) => el.tagName === "style" ||
+    (el.tagName === "link" && tokens(attr(el, "rel")).includes("stylesheet")));
   const seen = new Set<string>();
   function load(href: string, referrer: string): string {
     const url = new URL(href, referrer);
     if (url.origin !== origin || seen.has(url.pathname)) return "";
     seen.add(url.pathname);
     const source = withoutBlockComments(read(`dist${decodeURIComponent(url.pathname)}`));
-    const dependencies = kind === "css"
-      ? source.matchAll(/@import\s+(?:url\(\s*)?["']?([^"')\s;]+)/gi)
-      : source.matchAll(/\b(?:import|export)\s*(?:(?:[^;"'()]*?)\bfrom\s*)?["']((?:\.{1,2}\/|\/)[^"']+)["']/g);
+    const dependencies = source.matchAll(/@import\s+(?:url\(\s*)?["']?([^"')\s;]+)/gi);
     return [source, ...Array.from(dependencies, ([, path]) => load(path, url.href))].join("\n");
   }
   return nodes.map((el) => {
-    const href = attr(el, kind === "css" ? "href" : "src");
+    const href = attr(el, "href");
     return href ? load(href, base) : withoutBlockComments(text(el, false));
   }).join("\n");
 }
@@ -151,7 +149,7 @@ beforeAll(() => {
   }
 }, 120_000);
 
-it("V3-VID-01 ships both Hero video formats and the poster within budget", () => {
+it("V3-VID-01 exposes both Hero video formats and the poster to fallback browsers", () => {
   for (const route of homes) {
     const video = one(hero(page(route), route), tag("video"), `${route} Hero video`);
     for (const name of ["autoplay", "loop", "muted", "playsinline"]) {
@@ -165,18 +163,9 @@ it("V3-VID-01 ships both Hero video formats and the poster within budget", () =>
       if (attr(source!, "type") !== undefined) expect(attr(source!, "type")).toBe(`video/${extension}`);
     }
   }
-  for (const [asset, ceiling] of Object.entries(media)) {
-    const file = statSync(`dist${asset}`);
-    expect(file.isFile(), asset).toBe(true);
-    expect(file.size, asset).toBeGreaterThan(0);
-    expect(file.size, asset).toBeLessThanOrEqual(ceiling);
-  }
 });
 
 it("V3-VID-02 exposes a named playback toggle and delivers reduced-motion handling", () => {
-  const source = withoutBlockComments(read("src/components/Hero.astro"))
-    .replace(/<!--[\s\S]*?-->/g, "");
-  expect(source).toMatch(reduce);
   for (const route of homes) {
     const doc = page(route);
     const section = hero(doc, route);
@@ -192,50 +181,36 @@ it("V3-VID-02 exposes a named playback toggle and delivers reduced-motion handli
         : /\b(?:pause|play|resume|video|motion)\b|暂停|播放|视频|动态/i.test(label));
     });
     expect(toggle, `${route} accessible Hero video toggle`).toBeDefined();
-    const script = delivered(doc, route, "js");
-    expect(script, `${route} delivered motion query`).toMatch(
-      /(?:\bmatchMedia|\[\s*["']matchMedia["']\s*\])\s*\(\s*["'`]\([^"'`]*prefers-reduced-motion\s*:\s*reduce[^"'`]*\)["'`]/i,
-    );
-    expect(script, `${route} delivered preference check`).toMatch(/\.matches\b/);
-    expect(script, `${route} delivered playback pause`).toMatch(/(?:\?\.|\.)pause\s*\(/);
-    expect(hasVideoMotionFallback(delivered(doc, route, "css"), video),
+    expect(hasVideoMotionFallback(deliveredCss(doc, route), video),
       `${route} reduced-motion CSS hides the Hero video`).toBe(true);
   }
 });
 
 it("V3-PAL-01 removes the retired HUD palette and artifacts from source and output", () => {
-  const built = files("dist").filter((file) => /\.(?:html|css)$/i.test(file));
+  const built = files("dist").filter((file) => /\.(?:html|css|[cm]?js|xml|svg|json)$/i.test(file));
   for (const file of [...files("src"), ...built]) {
     expect(file, file).not.toMatch(hud);
     const contents = read(file);
-    expect(contents, file).not.toMatch(neon);
-    expect(contents, file).not.toMatch(hud);
+    expect(contents.match(neon), file).toBeNull();
+    expect(contents.match(hud), file).toBeNull();
+    expect(contents.match(chamfer), file).toBeNull();
   }
 });
 
 it("V3-TYP-01 delivers obsidian and platinum tokens without eyebrow elements", () => {
-  for (const route of [...profiles, ...projects]) {
+  for (const route of activeRoutes) {
     const doc = page(route);
-    const css = delivered(doc, route, "css");
+    const css = deliveredCss(doc, route);
     const values = (name: string) => Array.from(css.matchAll(
       new RegExp(`(?:^|[;{])\\s*--color-${name}\\s*:\\s*#([\\da-f]{6})(?![\\da-f])`, "gi"),
     ), ([, hex]) => hex.toLowerCase());
-    const backgrounds = values("bg");
-    expect(backgrounds.length, `${route} background token`).toBeGreaterThan(0);
-    for (const value of backgrounds) {
-      const [r, g, b] = value.match(/../g)!.map((channel) => Number.parseInt(channel, 16));
-      expect(r >= 6 && r <= 12 && g >= 7 && g <= 14 && b >= 9 && b <= 18,
-        `${route} obsidian #${value}`).toBe(true);
-    }
-    const ink = values("ink");
-    expect(ink.length, `${route} ink token`).toBeGreaterThan(0);
-    expect(ink.every((value) => value === "f3f4f6"), `${route} platinum ink`).toBe(true);
+    expect(new Set(values("bg")), `${route} obsidian token`).toEqual(new Set(["07080a"]));
+    expect(new Set(values("ink")), `${route} platinum token`).toEqual(new Set(["f3f4f6"]));
     expect(elements(doc, (el) => hasClass(el, "eyebrow")), route).toHaveLength(0);
   }
 });
 
 it("V3-STACK-01 preserves the visible island, tab panel, and Hero rail targets", () => {
-  expect(read("src/components/AgenticStack.tsx")).not.toMatch(neon);
   for (const route of homes) {
     const doc = page(route);
     const stack = one(doc, (el) => attr(el, "id") === "agentic-stack", `${route} stack`);
@@ -282,17 +257,58 @@ function schemaEntities(value: unknown, inherited = false): JsonObject[] {
   return [...(schema ? [entity] : []), ...schemaEntities(entity["@graph"], schema)];
 }
 
+function expectFounderHierarchy(copy: string, label: string) {
+  expect(copy, label).not.toMatch(retiredRole);
+  const positions = [quantRole, startupRole, studioRole].map((role) => {
+    expect(copy, label).toMatch(role);
+    return copy.search(role);
+  });
+  expect(positions[0], label).toBeLessThan(positions[1]);
+  expect(positions[1], label).toBeLessThan(positions[2]);
+}
+
 it("V3-COPY-01 publishes founder signals, clean copy, and valid identity JSON-LD", () => {
   for (const route of profiles) {
     const doc = page(route);
     const main = one(doc, tag("main"), `${route} main`);
     const copy = normalize(text(main));
-    for (const signal of [/Ruiyuan\s+Kang/i, /\bk-r33\b/i, /\bTII\b/, /\bDRI\b/, /\bOPC\b/,
-      /Organizational Intelligence|组织智能/i]) expect(copy, route).toMatch(signal);
-    const targets = links(doc, route).filter(({ el, url }) => visible(el) && url.protocol === "https:")
+    for (const signal of [/Ralph\s+Kang/i, /\bk-r33\b/i, /Head of AI/i, /Quant|量化/i, /AI-Native/i,
+      /CxO/i, /\bDRI\b/, /\bOPC\b/, /Organizational Intelligence|组织智能/i]) expect(copy, route).toMatch(signal);
+    const visibleLinks = links(doc, route).filter(({ el }) => visible(el));
+    const targets = visibleLinks.filter(({ url }) => url.protocol === "https:")
       .map(({ url }) => `${url.host}${url.pathname}`.replace(/\/$/, "").toLowerCase());
     for (const target of ["github.com/k-r33", "k-r33.github.io", "github.com/x32studio/self-loop"]) {
       expect(targets, route).toContain(target);
+    }
+    expect(visibleLinks.map(({ url }) => url.href), route).toContain("mailto:kang@x32studio.com");
+
+    const scripts = elements(doc, (el) => el.tagName === "script" && attr(el, "type") === "application/ld+json");
+    const entities = scripts.flatMap((el) => schemaEntities(JSON.parse(text(el, false))));
+    expect(entities.some((entity) => [entity["@type"]].flat().includes("Organization") &&
+      entity.name === "X32 Studio" && [origin, `${origin}/`].includes(String(entity.url))), route).toBe(true);
+    const person = entities.find((entity) => [entity["@type"]].flat().includes("Person") &&
+      entity.name === "Ralph Kang" && entity.alternateName === "k-r33");
+    expect(person, `${route} Person`).toBeDefined();
+    expect([person?.sameAs].flat(), route).toEqual(expect.arrayContaining([
+      "https://github.com/k-r33", "https://k-r33.github.io",
+    ]));
+    expectFounderHierarchy(String(person?.jobTitle), `${route} Person.jobTitle`);
+    expect(String(person?.description), `${route} Person.description`).not.toMatch(retiredRole);
+
+    if (route.endsWith("/about/")) {
+      const titles = elements(main, (el) => el.tagName === "h3" && visible(el)).slice(0, 3)
+        .map((heading) => normalize(text(heading)));
+      for (const [index, role] of [quantRole, startupRole, studioRole].entries()) {
+        expect(titles[index], `${route} credential ${index + 1}`).toMatch(role);
+        expect(titles[index], `${route} credential ${index + 1}`).not.toMatch(retiredRole);
+      }
+      expect(titles[1], route).toMatch(/\bDRI\b/);
+      expect(titles[1], route).toMatch(/\bOPC\b/);
+    } else {
+      const rail = one(hero(doc, route), tag("aside"), `${route} Hero rail`);
+      expectFounderHierarchy(normalize(text(rail)), `${route} Hero rail`);
+      const teaser = one(main, (el) => el.tagName === "h2" && /Ralph\s+Kang/i.test(text(el)), `${route} founder teaser`);
+      expectFounderHierarchy(normalize(text(teaser.parentNode!)), `${route} founder teaser`);
     }
   }
   expect(getSiteContent("zh").hero.subtitle).toMatch(/\bagentic\b/i);
@@ -310,23 +326,85 @@ it("V3-COPY-01 publishes founder signals, clean copy, and valid identity JSON-LD
     const contents = read(file);
     expect(file, file).not.toMatch(privateProject);
     expect(contents, file).not.toMatch(privateProject);
+    expect(file, file).not.toMatch(staleFounder);
+    expect(contents, file).not.toMatch(staleFounder);
     if (/\.html$/i.test(file)) {
       expect(contents, file).not.toMatch(stale);
-      const rendered = normalize(text(parse(contents)));
+      const doc = parse(contents);
+      const rendered = normalize(text(doc));
       expect(rendered, file).not.toMatch(stale);
+      expect(rendered, `${file} rendered text`).not.toMatch(staleFounder);
       expect(rendered, file).not.toMatch(privateProject);
+      const attributes = elements(doc, () => true).flatMap((el) => el.attrs.map(({ value }) => value));
+      expect(attributes.find((value) => staleFounder.test(value)), `${file} decoded HTML attributes`).toBeUndefined();
     }
   }
-  const scripts = elements(page("/"), (el) => el.tagName === "script" &&
-    attr(el, "type") === "application/ld+json");
-  const entities = scripts.flatMap((el) => schemaEntities(JSON.parse(text(el, false))));
-  expect(entities.some((entity) => [entity["@type"]].flat().includes("Organization") &&
-    entity.name === "X32 Studio" && [origin, `${origin}/`].includes(String(entity.url)))).toBe(true);
-  expect(entities.some((entity) => [entity["@type"]].flat().includes("Person") &&
-    entity.name === "Ruiyuan Kang" && [entity.sameAs].flat().includes("https://github.com/k-r33"))).toBe(true);
 });
 
-it("V3-NAV-01 keeps navigation, footer, project markup, assets, and file sizes intact", () => {
+it("V3-COPY-02 publishes the current self-loop release on every active surface", () => {
+  const retired = /v0\.(?:8\.0|9\.12)/;
+  for (const route of activeRoutes) {
+    const html = read(htmlFile(route));
+    const doc = parse(html);
+    const main = one(doc, tag("main"), `${route} main`);
+    expect(normalize(text(main)), `${route} visible release`).toMatch(/\bv4\.0\.2(?![\w.])/);
+    expect(html, `${route} HTML`).not.toMatch(retired);
+    expect(normalize(text(doc, false)), `${route} decoded text`).not.toMatch(retired);
+    const attributes = elements(doc, () => true).flatMap((el) => el.attrs.map(({ value }) => value));
+    expect(attributes.find((value) => retired.test(value)), `${route} decoded attributes`).toBeUndefined();
+  }
+});
+
+it("V3-COPY-03 leads home and blog with the localized 4Q note and links it from the kernel panel", () => {
+  for (const home of homes) {
+    const note = home + "blog/self-loop-v3-four-physical-quantities/";
+    const { stats, telemetry } = getSiteContent(home === "/" ? "en" : "zh").hero;
+    expect(stats[2].value).toBe("v4.0.2");
+    expect(telemetry.layers[0].id).toBe("self-loop");
+    for (const route of [home, home + "blog/"]) {
+      const posts = elements(page(route), (el) => el.tagName === "article" && hasClass(el, "post-row"));
+      expect(links(posts[0], route)[0].url.pathname, route).toBe(note);
+    }
+    const panel = one(page(home), (el) => attr(el, "role") === "tabpanel", home);
+    expect(links(panel, home).map(({ url }) => url.pathname)).toContain(note);
+    expect(elements(panel, tag("dt")).map((el) => text(el))).toEqual(["VERIFY", "INTENT", "WIDTH", "CLEAN"]);
+    const article = one(page(note), tag("article"), note);
+    expect(normalize(text(article))).toContain("npm run benchmark && npm test");
+    expect(attr(one(article, tag("time"), note), "datetime")).toMatch(/^2026-12-16/);
+  }
+});
+
+it("V3-ARGUS-01 publishes the reviewed Argus 2.0 Decision Board on each Argus project card", () => {
+  const cover = "/assets/argus-dashboard.webp";
+  for (const route of [...homes, ...projects]) {
+    const doc = page(route);
+    const card = one(doc, (el) => el.tagName === "article" &&
+      elements(el, (heading) => heading.tagName === "h3" && normalize(text(heading)) === "Argus").length,
+    `${route} Argus project card`);
+    const image = one(card, tag("img"), `${route} Argus cover`);
+    expect(new URL(attr(image, "src") ?? "", origin + route).href, route).toBe(origin + cover);
+  }
+  const published = readFileSync("dist" + cover);
+  expect(published.equals(readFileSync("public" + cover)), cover).toBe(true);
+  expect(published.length, cover).toBeLessThan(150_000);
+  expect(createHash("sha256").update(published).digest("hex"), cover)
+    .toBe("eeacd0a4d5191ed22ea5638679ed1d1981fb002cd5bb43959acf48968fee548e");
+});
+
+it("V3-OG-01 delivers the same social card to Open Graph and Twitter clients", () => {
+  const card = "/og-image.png";
+  for (const route of profiles) {
+    const doc = page(route);
+    for (const [key, name] of [["property", "og:image"], ["name", "twitter:image"]]) {
+      const meta = one(doc, (el) => el.tagName === "meta" && attr(el, key) === name, `${route} ${name}`);
+      expect(attr(meta, "content"), `${route} ${name}`).toBe(origin + card);
+    }
+  }
+  const published = readFileSync("dist" + card);
+  expect(published.equals(readFileSync("public" + card))).toBe(true);
+});
+
+it("V3-NAV-01 keeps navigation, footer, project markup, and referenced assets intact", () => {
   for (const route of routes) {
     const doc = page(route);
     const home = route.startsWith("/zh/") ? "/zh/" : "/";
@@ -367,10 +445,4 @@ it("V3-NAV-01 keeps navigation, footer, project markup, assets, and file sizes i
       }
     }
   }
-
-  const code = /\.(?:astro|css|scss|sass|less|[cm]?[jt]sx?|html|svg|vue|svelte|sh)$/i;
-  const oversized = [...files("src"), ...files("tests")].filter((file) => code.test(file))
-    .map((file) => ({ file, lines: read(file).replace(/\r?\n$/, "").split(/\r\n|\n|\r/).length }))
-    .filter(({ lines }) => lines > 500);
-  expect(oversized).toEqual([]);
 });

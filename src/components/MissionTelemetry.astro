@@ -1,5 +1,6 @@
 ---
 import type { HeroTelemetry } from "@lib/content";
+import { mapLayerToScene } from "@lib/x32-stage/engine";
 
 type Props = {
   telemetry: HeroTelemetry;
@@ -18,14 +19,14 @@ const { telemetry } = Astro.props;
     <p class="index-label">{telemetry.stackHeading}</p>
     <ul class="layer-list">
       {
-        telemetry.layers.map((layer) => (
+        telemetry.layers.map((layer, index) => (
           <li>
             <a
-              class="layer-row"
+              class:list={["layer-row", { "is-preview-active": index === 0 }]}
               href={`#agentic-stack-${layer.id}`}
               data-stack-jump={layer.id}
+              data-stage-scene={mapLayerToScene(layer.id)}
             >
-              <span class="layer-num mono-metric">{layer.code}</span>
               <span class="layer-main">
                 <strong>{layer.name}</strong>
                 <span class="layer-role">{layer.role}</span>
@@ -36,6 +37,7 @@ const { telemetry } = Astro.props;
         ))
       }
     </ul>
+    <p class="more-work"><a href="https://github.com/orgs/X32Studio/repositories" target="_blank" rel="noopener noreferrer">More on GitHub ↗</a></p>
   </div>
 
   <div class="founder-strip">
@@ -61,33 +63,63 @@ const { telemetry } = Astro.props;
 <script>
   import type { StackLayerId } from "@lib/stack";
   import { requestLayerSelection } from "@lib/stack-selection";
+  import { mapLayerToScene, type StageSceneId } from "@lib/x32-stage/engine";
 
-  for (const anchor of document.querySelectorAll<HTMLAnchorElement>("[data-stack-jump]")) {
+  const anchors = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-stack-jump]"));
+
+  const syncRailActive = (sceneId: StageSceneId) => {
+    for (const anchor of anchors) {
+      const targetScene = (anchor.dataset.stageScene as StageSceneId | undefined) ?? mapLayerToScene(anchor.dataset.stackJump ?? "");
+      anchor.classList.toggle("is-preview-active", targetScene === sceneId);
+    }
+  };
+
+  const previewLayer = (anchor: HTMLAnchorElement) => {
+    const layerId = anchor.dataset.stackJump;
+    if (!layerId) return;
+    const sceneId = mapLayerToScene(layerId);
+    syncRailActive(sceneId);
+    window.dispatchEvent(
+      new CustomEvent<{ layerId: string; sceneId: StageSceneId }>("x32:hero-scene-preview", {
+        detail: { layerId, sceneId },
+      }),
+    );
+  };
+
+  for (const anchor of anchors) {
+    anchor.addEventListener("mouseenter", () => previewLayer(anchor));
+    anchor.addEventListener("focus", () => previewLayer(anchor));
     anchor.addEventListener("click", () => {
+      previewLayer(anchor);
       const layerId = anchor.dataset.stackJump as StackLayerId | undefined;
       if (layerId) {
         requestLayerSelection(layerId);
       }
     });
   }
+
+  window.addEventListener("x32:hero-scene-active", (event) => {
+    const sceneId = (event as CustomEvent<{ sceneId?: StageSceneId }>).detail?.sceneId;
+    if (sceneId) syncRailActive(sceneId);
+  });
 </script>
 
 <style>
   .index-rail {
-    padding: 1.5rem 1.55rem;
+    padding: 1.05rem 1.15rem;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
-    background: rgba(13, 15, 19, 0.84);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    gap: 0.85rem;
+    background: rgba(11, 13, 18, 0.90);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
 
   .rail-head {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-    padding-bottom: 0.95rem;
+    gap: 0.22rem;
+    padding-bottom: 0.8rem;
     border-bottom: 1px solid var(--color-line);
   }
 
@@ -117,23 +149,30 @@ const { telemetry } = Astro.props;
 
   .layer-row {
     display: grid;
-    grid-template-columns: 1.8rem 1fr auto;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.72rem 0.55rem;
+    gap: 0.55rem;
+    padding: 0.62rem 0.5rem;
+    border-left: 2px solid transparent;
     border-bottom: 1px solid var(--color-line-subtle);
     transition: background 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
   }
 
-  .layer-row:hover {
-    background: rgba(243, 244, 246, 0.04);
+  .layer-row:hover,
+  .layer-row:focus-visible,
+  .layer-row.is-preview-active {
+    background: rgba(201, 184, 150, 0.06);
+    border-left-color: var(--color-accent);
     border-bottom-color: var(--color-accent-line);
   }
 
-  .layer-num {
+  .more-work {
+    margin-top: 0.55rem;
     font-size: 0.78rem;
-    color: var(--color-accent);
+    color: var(--color-ink-faint);
   }
+
+  .more-work a:hover { color: var(--color-accent); }
 
   .layer-main {
     display: flex;
@@ -151,9 +190,7 @@ const { telemetry } = Astro.props;
   .layer-role {
     font-size: 0.8rem;
     color: var(--color-ink-soft);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
   }
 
   .layer-tag {

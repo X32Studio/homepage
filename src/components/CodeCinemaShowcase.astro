@@ -1,0 +1,498 @@
+---
+import type { CodeCinemaConfig, Locale } from "@lib/content";
+
+type Props = {
+  content: CodeCinemaConfig;
+  locale: Locale;
+};
+
+const { content, locale } = Astro.props;
+const isZh = locale === "zh";
+const initialChapter = content.chapters[0];
+const shareUrl = isZh ? "https://x32studio.com/zh/#code-cinema" : "https://x32studio.com/#code-cinema";
+const sharePayload = `${content.axiomQuote}\n— X32 Studio · ${shareUrl}`;
+const copyLabel = isZh ? "复制引文与链接" : "Copy quote & link";
+const copiedLabel = isZh ? "已复制到剪贴板" : "Copied to clipboard";
+const copyFailedLabel = isZh ? "已选中正文，请按 Ctrl/Cmd+C 复制" : "Quote selected — press Ctrl/Cmd+C";
+const coldLoadBadge = isZh ? "按需流式加载 · 冷启动 0 B" : "On-demand stream · 0 B cold load";
+const chapterHeading = isZh ? "六幕章节定位" : "6-Act Chapter Index";
+const chapterHint = isZh ? "点击任意章节直接跳转播放" : "Select any act to seek & play";
+const engineNote = isZh
+  ? "由 x32-video 确定性编译：HTML / Canvas / FFmpeg · 72 BPM 节拍时钟 · 零扩散模型伪影。"
+  : "Compiled deterministically by x32-video: HTML / Canvas / FFmpeg · 72 BPM clock · zero diffusion video.";
+const benchmarkAnchorLabel = isZh ? "3 秒重放 25 单" : "3-Second Benchmark";
+const repoLabel = isZh ? "查看 self-loop 仓库" : "Inspect self-loop repo";
+const pauseLabel = isZh ? "暂停播放" : "Pause film";
+const axiomHeading = isZh ? "验证原则" : "A check worth repeating";
+---
+
+<section class="section cinema-section" id="code-cinema" aria-labelledby="code-cinema-title">
+  <div class="container" data-cinema-root>
+    <div class="cinema-head reveal">
+      <div class="cinema-head-copy">
+        <span class="section-index">{content.label}</span>
+        <h2 id="code-cinema-title">{content.title}</h2>
+        <p class="cinema-lede">{content.subtitle}</p>
+      </div>
+      <div class="cinema-meta-stack mono-metric">
+        <span class="stage-pill">{content.engineBadge}</span>
+        <span class="cinema-duration">{content.durationLabel}</span>
+      </div>
+    </div>
+
+    <div class="cinema-showcase-grid reveal" data-delay="1">
+      <div class="arch-panel cinema-stage-panel">
+        <div class="stage-telemetry-bar mono-metric">
+          <span class="cinema-now-playing">
+            <span class="stage-gate-badge is-pass">{initialChapter?.index ?? "01"}</span>
+            <span data-cinema-active-label>
+              {initialChapter ? `${initialChapter.timestamp} · ${initialChapter.title}` : content.title}
+            </span>
+          </span>
+          <span class="cinema-stream-note">{coldLoadBadge}</span>
+        </div>
+
+        <div class="cinema-viewport stage-frame">
+          <video
+            class="cinema-video"
+            data-cinema-video
+            controls
+            playsinline
+            preload="none"
+            poster={content.posterSrc}
+            width="1280"
+            height="720"
+            aria-label={content.title}
+          >
+            <source src={content.videoSrc} type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="cinema-stage-foot">
+          <div class="cinema-stage-actions">
+            <button
+              type="button"
+              class="btn btn-primary cinema-play-btn"
+              data-cinema-play
+              data-play-label={content.playCta}
+              data-pause-label={pauseLabel}
+              aria-pressed="false"
+            >
+              {content.playCta}
+            </button>
+            <a class="btn btn-secondary" href="#agentic-stack-self-loop" data-stack-jump-secondary="self-loop">
+              {benchmarkAnchorLabel} →
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/X32Studio/self-loop"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {repoLabel} ↗
+            </a>
+          </div>
+          <p class="cinema-engine-note mono-metric">{engineNote}</p>
+        </div>
+      </div>
+
+      <aside class="arch-panel cinema-rail-panel" aria-label={chapterHeading}>
+        <div class="cinema-rail-head">
+          <h3>{chapterHeading}</h3>
+          <span class="mono-metric">{chapterHint}</span>
+        </div>
+
+        <ol class="cinema-chapter-list">
+          {
+            content.chapters.map((chapter, index) => (
+              <li>
+                <button
+                  type="button"
+                  class:list={["cinema-chapter-btn", { "is-active": index === 0 }]}
+                  data-cinema-chapter={chapter.id}
+                  data-start-seconds={String(chapter.startSeconds)}
+                  data-chapter-index={chapter.index}
+                  data-chapter-timestamp={chapter.timestamp}
+                  data-chapter-title={chapter.title}
+                  aria-pressed={index === 0 ? "true" : "false"}
+                >
+                  <span class="cinema-chapter-top mono-metric">
+                    <span class="cinema-chapter-idx">{chapter.index}</span>
+                    <span class="cinema-chapter-time">{chapter.timestamp}</span>
+                  </span>
+                  <strong class="cinema-chapter-title">{chapter.title}</strong>
+                  <span class="cinema-chapter-summary">{chapter.summary}</span>
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="cinema-axiom-card">
+          <span class="cinema-axiom-label mono-metric">{axiomHeading}</span>
+          <blockquote class="cinema-axiom-quote" data-cinema-axiom>{content.axiomQuote}</blockquote>
+          <div class="cinema-axiom-bar">
+            <button
+              type="button"
+              class="copy-btn mono-metric"
+              data-cinema-copy
+              data-copy-text={sharePayload}
+              data-default-label={copyLabel}
+              data-copied-label={copiedLabel}
+              data-failed-label={copyFailedLabel}
+            >
+              {copyLabel}
+            </button>
+            <span class="cinema-copy-status mono-metric" role="status" aria-live="polite" data-cinema-copy-status></span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  const roots = document.querySelectorAll<HTMLElement>("[data-cinema-root]");
+
+  for (const root of roots) {
+    const video = root.querySelector<HTMLVideoElement>("[data-cinema-video]");
+    const chapterButtons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-cinema-chapter]"));
+    const playButton = root.querySelector<HTMLButtonElement>("[data-cinema-play]");
+    const activeLabel = root.querySelector<HTMLElement>("[data-cinema-active-label]");
+    const activeBadge = root.querySelector<HTMLElement>(".cinema-now-playing .stage-gate-badge");
+    const copyButton = root.querySelector<HTMLButtonElement>("[data-cinema-copy]");
+    const copyStatus = root.querySelector<HTMLElement>("[data-cinema-copy-status]");
+    const axiomEl = root.querySelector<HTMLElement>("[data-cinema-axiom]");
+
+    const chapters = chapterButtons
+      .map((button) => ({
+        button,
+        startSeconds: Number(button.dataset.startSeconds ?? "0"),
+        index: button.dataset.chapterIndex ?? "01",
+        timestamp: button.dataset.chapterTimestamp ?? "00:00",
+        title: button.dataset.chapterTitle ?? "",
+      }))
+      .sort((a, b) => a.startSeconds - b.startSeconds);
+
+    const setActiveChapter = (targetButton: HTMLButtonElement) => {
+      for (const item of chapters) {
+        const isTarget = item.button === targetButton;
+        item.button.classList.toggle("is-active", isTarget);
+        item.button.setAttribute("aria-pressed", String(isTarget));
+        if (isTarget) {
+          if (activeBadge) activeBadge.textContent = item.index;
+          if (activeLabel) activeLabel.textContent = `${item.timestamp} · ${item.title}`;
+        }
+      }
+    };
+
+    const syncPlayButton = () => {
+      if (!video || !playButton) return;
+      const playing = !video.paused && !video.ended;
+      playButton.setAttribute("aria-pressed", String(playing));
+      const label = playing ? playButton.dataset.pauseLabel : playButton.dataset.playLabel;
+      if (label) playButton.textContent = label;
+    };
+
+    if (video) {
+      const seekAndPlay = (seconds: number) => {
+        const applySeek = () => {
+          try {
+            video.currentTime = seconds;
+          } catch {}
+        };
+        if (video.readyState < 1) {
+          video.addEventListener("loadedmetadata", applySeek, { once: true });
+        }
+        applySeek();
+        video.play().catch(() => {});
+      };
+
+      for (const item of chapters) {
+        item.button.addEventListener("click", () => {
+          setActiveChapter(item.button);
+          seekAndPlay(item.startSeconds);
+        });
+      }
+
+      playButton?.addEventListener("click", () => {
+        if (video.paused || video.ended) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+
+      video.addEventListener("play", syncPlayButton);
+      video.addEventListener("pause", syncPlayButton);
+      video.addEventListener("ended", syncPlayButton);
+
+      video.addEventListener("timeupdate", () => {
+        const current = video.currentTime;
+        let matched = chapters[0];
+        for (const item of chapters) {
+          if (item.startSeconds <= current) {
+            matched = item;
+          }
+        }
+        if (matched) setActiveChapter(matched.button);
+      });
+    }
+
+    if (copyButton) {
+      let resetTimer: number | undefined;
+      copyButton.addEventListener("click", async () => {
+        const payload = copyButton.dataset.copyText ?? axiomEl?.textContent ?? "";
+        const defaultText = copyButton.dataset.defaultLabel ?? "";
+        const copiedText = copyButton.dataset.copiedLabel ?? defaultText;
+        const failedText = copyButton.dataset.failedLabel ?? defaultText;
+        let copied = false;
+
+        if (navigator.clipboard?.writeText) {
+          try {
+            await navigator.clipboard.writeText(payload);
+            copied = true;
+          } catch {
+            copied = false;
+          }
+        }
+
+        if (!copied && axiomEl) {
+          const selection = window.getSelection();
+          if (selection) {
+            const range = document.createRange();
+            range.selectNodeContents(axiomEl);
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+        }
+
+        copyButton.classList.toggle("is-copied", copied);
+        copyButton.classList.toggle("is-failed", !copied);
+        copyButton.textContent = copied ? copiedText : defaultText;
+        if (copyStatus) copyStatus.textContent = copied ? copiedText : failedText;
+
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          copyButton.classList.remove("is-copied", "is-failed");
+          copyButton.textContent = defaultText;
+        }, 2800);
+      });
+    }
+  }
+</script>
+
+<style>
+  .cinema-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2.25rem;
+    margin-bottom: clamp(2rem, 4.5vw, 3.1rem);
+  }
+
+  .cinema-head-copy h2 {
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    max-width: 24ch;
+  }
+
+  .cinema-lede {
+    margin-top: 0.9rem;
+    max-width: 62ch;
+    color: var(--color-ink-soft);
+    font-size: 0.98rem;
+    line-height: 1.62;
+  }
+
+  .cinema-meta-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.45rem;
+  }
+
+  .cinema-duration {
+    font-size: 0.76rem;
+    color: var(--color-ink-faint);
+  }
+
+  .cinema-stage-panel {
+    overflow: hidden;
+    background: var(--color-panel);
+  }
+
+  .cinema-now-playing {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    color: var(--color-ink);
+  }
+
+  .cinema-stream-note {
+    color: var(--color-ink-faint);
+  }
+
+  .cinema-viewport {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--stage-surface);
+    border-top: 1px solid var(--color-line-subtle);
+    border-bottom: 1px solid var(--color-line-subtle);
+  }
+
+  .cinema-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--color-bg);
+  }
+
+  .cinema-stage-foot {
+    padding: 1.15rem 1.35rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .cinema-stage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .cinema-engine-note {
+    font-size: 0.76rem;
+    color: var(--color-ink-faint);
+    line-height: 1.5;
+  }
+
+  .cinema-rail-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--color-bg-raised);
+  }
+
+  .cinema-rail-head {
+    padding: 1.05rem 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .cinema-rail-head h3 {
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+
+  .cinema-rail-head span {
+    font-size: 0.73rem;
+    color: var(--color-ink-faint);
+  }
+
+  .cinema-chapter-list {
+    list-style: none;
+    display: grid;
+  }
+
+  .cinema-chapter-list li {
+    border-bottom: 1px solid var(--color-line-subtle);
+  }
+
+  .cinema-chapter-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    padding: 0.82rem 1.25rem;
+    border-left: 2px solid transparent;
+    background: transparent;
+    transition:
+      background 0.18s var(--ease-out),
+      border-color 0.18s var(--ease-out);
+  }
+
+  .cinema-chapter-btn:hover {
+    background: rgba(243, 244, 246, 0.03);
+    border-left-color: var(--color-line-bright);
+  }
+
+  .cinema-chapter-btn.is-active {
+    background: var(--color-panel-bright);
+    border-left-color: var(--color-accent);
+  }
+
+  .cinema-chapter-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    font-size: 0.74rem;
+  }
+
+  .cinema-chapter-idx {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .cinema-chapter-time {
+    color: var(--color-ink-faint);
+  }
+
+  .cinema-chapter-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .cinema-chapter-summary {
+    font-size: 0.82rem;
+    color: var(--color-ink-soft);
+    line-height: 1.46;
+  }
+
+  .cinema-axiom-card {
+    padding: 1.1rem 1.25rem 1.2rem;
+    background: var(--color-panel);
+    display: flex;
+    flex-direction: column;
+    gap: 0.68rem;
+  }
+
+  .cinema-axiom-label {
+    font-size: 0.72rem;
+    color: var(--color-accent);
+  }
+
+  .cinema-axiom-quote {
+    font-size: 0.88rem;
+    color: var(--color-ink);
+    line-height: 1.56;
+    border-left: 2px solid var(--color-accent);
+    padding-left: 0.8rem;
+  }
+
+  .cinema-axiom-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .cinema-copy-status {
+    font-size: 0.73rem;
+    color: var(--color-ink-soft);
+  }
+
+  @media (max-width: 960px) {
+    .cinema-meta-stack {
+      align-items: flex-start;
+    }
+  }
+</style>

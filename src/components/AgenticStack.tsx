@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
 import type { StackCopy, StackLayer, StackLayerId } from "../lib/stack";
 import {
   clearPendingLayerSelection,
@@ -9,18 +9,20 @@ import {
   STACK_EVENT,
   type PendingLayerRequest,
 } from "../lib/stack-selection";
+import {
+  CANONICAL_STATIC_KEYFRAME_SECONDS,
+  createWorldStage,
+  getSceneTelemetryAtTime,
+  type GateStatusCode,
+  type SceneTelemetrySnapshot,
+  type StageSceneId,
+  type WorldStageController,
+} from "../lib/x32-stage/engine";
 
-type AgenticStackProps = {
-  copy: StackCopy;
-  layers: StackLayer[];
-};
+type AgenticStackProps = { copy: StackCopy; layers: StackLayer[] };
+type CopyFeedback = { id: StackLayerId; state: "copied" | "failed" };
+type StageTelemetryState = { sceneId: StageSceneId; gateStatus: GateStatusCode };
 
-type CopyFeedback = {
-  id: StackLayerId;
-  state: "copied" | "failed";
-};
-
-const NODE_Y = [46, 134, 222, 310];
 const PANEL_ID = "stack-inspector-panel";
 
 function selectNodeText(el: HTMLElement | null) {
@@ -32,16 +34,31 @@ function selectNodeText(el: HTMLElement | null) {
     range.selectNodeContents(el);
     selection.removeAllRanges();
     selection.addRange(range);
-  } catch {
-    // Selection API unavailable in non-DOM environments
-  }
+  } catch {}
+}
+
+function gateBadgeTone(status: GateStatusCode): string {
+  if (status === "REJECT_LOOPBACK") return "is-reject";
+  if (status === "VERIFIED_MERGE" || status === "ROUTING_LOCKED") return "is-pass";
+  return "is-accent";
 }
 
 export default function AgenticStack({ copy, layers }: AgenticStackProps) {
-  const [activeId, setActiveId] = useState<StackLayerId>(layers[0]?.id ?? "self-loop");
+  const initialLayer = layers[0];
+  const initialScene = initialLayer?.ideaMeta.sceneId ?? "self-loop-gate";
+  const [activeId, setActiveId] = useState<StackLayerId>(initialLayer?.id ?? "self-loop");
   const [copyFeedback, setCopyFeedback] = useState<CopyFeedback | null>(null);
+  const [stageTelemetry, setStageTelemetry] = useState<StageTelemetryState>(() => ({
+    sceneId: initialScene,
+    gateStatus: getSceneTelemetryAtTime(initialScene, CANONICAL_STATIC_KEYFRAME_SECONDS).gateStatus,
+  }));
+  const [stagePaused, setStagePaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const codeRef = useRef<HTMLElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const stageRef = useRef<WorldStageController | null>(null);
   const copyTimerRef = useRef<number | null>(null);
   const copySeqRef = useRef(0);
   const activeIdRef = useRef<StackLayerId>(activeId);
@@ -49,6 +66,10 @@ export default function AgenticStack({ copy, layers }: AgenticStackProps) {
   const pendingFocusIdRef = useRef<StackLayerId | null>(null);
 
   activeIdRef.current = activeId;
+
+  const activeIndex = Math.max(0, layers.findIndex((layer) => layer.id === activeId));
+  const activeLayer = layers[activeIndex] ?? layers[0];
+  const activeSceneId = activeLayer.ideaMeta.sceneId;
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -59,9 +80,7 @@ export default function AgenticStack({ copy, layers }: AgenticStackProps) {
         copySeqRef.current += 1;
         setCopyFeedback(null);
       }
-      if (shouldFocus) {
-        pendingFocusIdRef.current = targetId;
-      }
+      if (shouldFocus) pendingFocusIdRef.current = targetId;
       activeIdRef.current = targetId;
       setActiveId((current) => {
         if (current === targetId && shouldFocus) {
@@ -76,16 +95,13 @@ export default function AgenticStack({ copy, layers }: AgenticStackProps) {
     };
 
     const initial = consumePendingLayerSelection(validIds);
-    if (initial) {
-      applySelection(initial.id, initial.focus);
-    }
+    if (initial) applySelection(initial.id, initial.focus);
 
     const onSelectLayer = (event: Event) => {
-      const customEvent = event as CustomEvent<Partial<PendingLayerRequest>>;
-      const targetId = customEvent.detail?.id;
-      if (targetId && validIds.includes(targetId)) {
+      const detail = (event as CustomEvent<Partial<PendingLayerRequest>>).detail;
+      if (detail?.id && validIds.includes(detail.id)) {
         clearPendingLayerSelection();
-        applySelection(targetId, customEvent.detail?.focus !== false);
+        applySelection(detail.id, detail.focus !== false);
       }
     };
 
@@ -109,28 +125,73 @@ export default function AgenticStack({ copy, layers }: AgenticStackProps) {
   useEffect(() => {
     if (pendingFocusIdRef.current !== activeId) return;
     const idx = layers.findIndex((layer) => layer.id === activeId);
-    if (idx >= 0) {
-      tabRefs.current[idx]?.focus({ preventScroll: true });
-    }
+    if (idx >= 0) tabRefs.current[idx]?.focus({ preventScroll: true });
     pendingFocusIdRef.current = null;
   }, [activeId, layers]);
 
   useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const motionQuery =
+      typeof window !== "undefined" && typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : null;
+
+    const syncSnapshot = (snap: SceneTelemetrySnapshot) => {
+      if (!isMountedRef.current) return;
+      setStageTelemetry((prev) =>
+        prev.sceneId === snap.sceneId && prev.gateStatus === snap.gateStatus
+          ? prev
+          : { sceneId: snap.sceneId, gateStatus: snap.gateStatus },
+      );
+    };
+
+    const targetLayer = layers.find((layer) => layer.id === activeIdRef.current) ?? layers[0];
+    const controller = createWorldStage(canvas, {
+      initialScene: targetLayer?.ideaMeta.sceneId ?? "self-loop-gate",
+      focalAlign: "center",
+      autoCycleMs: 0,
+      onSceneChange: syncSnapshot,
+    });
+    stageRef.current = controller;
+    syncSnapshot(controller.getSnapshot());
+    setReducedMotion(Boolean(motionQuery?.matches));
+    setStagePaused(controller.isPaused());
+
+    const handleMotionChange = () => {
+      const isReduced = Boolean(motionQuery?.matches);
+      setReducedMotion(isReduced);
+      if (isReduced) syncSnapshot(controller.renderAtTime(CANONICAL_STATIC_KEYFRAME_SECONDS));
+      setStagePaused(controller.isPaused());
+    };
+    motionQuery?.addEventListener?.("change", handleMotionChange);
+
+    const statusPollId = window.setInterval(() => {
+      if (!isMountedRef.current || controller.isPaused()) return;
+      syncSnapshot(controller.getSnapshot());
+    }, 320);
+
+    return () => {
+      window.clearInterval(statusPollId);
+      motionQuery?.removeEventListener?.("change", handleMotionChange);
+      controller.destroy();
+      if (stageRef.current === controller) stageRef.current = null;
+    };
+  }, [layers]);
+
+  useEffect(() => {
+    const controller = stageRef.current;
+    if (!controller) return;
+    const snap = controller.setLayerScene(activeLayer.id);
+    setStageTelemetry({ sceneId: snap.sceneId, gateStatus: snap.gateStatus });
+  }, [activeLayer.id]);
+
+  useEffect(() => {
     return () => {
       isMountedRef.current = false;
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
     };
   }, []);
-
-  const activeIndex = Math.max(
-    0,
-    layers.findIndex((layer) => layer.id === activeId),
-  );
-  const activeLayer = layers[activeIndex] ?? layers[0];
-  const upstreamLayer = layers.find((item) => item.id === activeLayer.connections.upstream);
-  const downstreamLayer = layers.find((item) => item.id === activeLayer.connections.downstream);
 
   function selectLayer(nextId: StackLayerId, focusTab = false) {
     if (nextId !== activeIdRef.current) {
@@ -141,18 +202,14 @@ export default function AgenticStack({ copy, layers }: AgenticStackProps) {
         copyTimerRef.current = null;
       }
     }
-    if (focusTab) {
-      pendingFocusIdRef.current = nextId;
-    }
+    if (focusTab) pendingFocusIdRef.current = nextId;
     activeIdRef.current = nextId;
     setActiveId(nextId);
   }
 
   function activateIndex(nextIndex: number) {
-    const bounded = (nextIndex + layers.length) % layers.length;
-    const next = layers[bounded];
-    if (!next) return;
-    selectLayer(next.id, true);
+    const next = layers[(nextIndex + layers.length) % layers.length];
+    if (next) selectLayer(next.id, true);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -171,6 +228,23 @@ export default function AgenticStack({ copy, layers }: AgenticStackProps) {
     }
   }
 
+  function handleStageToggle() {
+    const controller = stageRef.current;
+    if (!controller || reducedMotion) return;
+    controller.setPaused(!controller.isPaused());
+    setStagePaused(controller.isPaused());
+  }
+
+  function handleStagePointerMove(event: PointerEvent<HTMLCanvasElement>) {
+    const controller = stageRef.current;
+    if (!controller || reducedMotion || controller.isPaused()) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const normX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const normY = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    controller.setPointerOffset(normX * 0.5, normY * 0.5);
+  }
+
   async function handleCopy(command: string, id: StackLayerId) {
     if (copyTimerRef.current !== null) {
       window.clearTimeout(copyTimerRef.current);
@@ -179,14 +253,8 @@ export default function AgenticStack({ copy, layers }: AgenticStackProps) {
 
     const requestSeq = ++copySeqRef.current;
     const copied = await copyCommandToClipboard(command);
-
-    if (!isMountedRef.current || requestSeq !== copySeqRef.current || activeIdRef.current !== id) {
-      return;
-    }
-
-    if (!copied && codeRef.current?.dataset?.layerId === id) {
-      selectNodeText(codeRef.current);
-    }
+    if (!isMountedRef.current || requestSeq !== copySeqRef.current || activeIdRef.current !== id) return;
+    if (!copied && codeRef.current?.dataset?.layerId === id) selectNodeText(codeRef.current);
 
     const state: CopyFeedback["state"] = copied ? "copied" : "failed";
     setCopyFeedback({ id, state });
@@ -196,99 +264,32 @@ export default function AgenticStack({ copy, layers }: AgenticStackProps) {
     }, copied ? 1800 : 3200);
   }
 
-  const upstreamIndex = layers.findIndex((l) => l.id === activeLayer.connections.upstream);
-  const downstreamIndex = layers.findIndex((l) => l.id === activeLayer.connections.downstream);
-  const feedbackHighlighted = activeIndex === 0 || activeIndex === layers.length - 1;
   const activeCopyState = copyFeedback?.id === activeLayer.id ? copyFeedback.state : null;
   const copyButtonLabel =
-    activeCopyState === "copied"
-      ? copy.copiedLabel
-      : activeCopyState === "failed"
-        ? copy.copyFailedLabel
-        : copy.copyLabel;
+    activeCopyState === "copied" ? copy.copiedLabel : activeCopyState === "failed" ? copy.copyFailedLabel : copy.copyLabel;
+  const displayedGateStatus: GateStatusCode =
+    stageTelemetry.sceneId === activeSceneId
+      ? stageTelemetry.gateStatus
+      : getSceneTelemetryAtTime(activeSceneId, CANONICAL_STATIC_KEYFRAME_SECONDS).gateStatus;
+  const stageToggleText = reducedMotion ? copy.stageReducedLabel : stagePaused ? copy.stagePlayLabel : copy.stagePauseLabel;
 
   return (
     <div className="stack-explorer">
       <div className="stack-topology">
-        <div className="bus-rail" aria-hidden="true">
-          <svg viewBox="0 0 64 356" fill="none" className="bus-svg">
-            <line x1="22" y1="46" x2="22" y2="310" stroke="rgba(243,244,246,0.16)" strokeWidth="1" />
-
-            {[0, 1, 2].map((idx) => {
-              const isFlowActive =
-                (activeIndex === idx && downstreamIndex === idx + 1) ||
-                (activeIndex === idx + 1 && upstreamIndex === idx);
-              return (
-                <line
-                  key={idx}
-                  x1="22"
-                  y1={NODE_Y[idx]}
-                  x2="22"
-                  y2={NODE_Y[idx + 1]}
-                  stroke={isFlowActive ? "#c9b896" : "rgba(243,244,246,0.12)"}
-                  strokeWidth={isFlowActive ? "2" : "1"}
-                />
-              );
-            })}
-
-            <path
-              d="M 28 310 C 56 310, 56 46, 28 46"
-              stroke={feedbackHighlighted ? "#c9b896" : "rgba(201,184,150,0.28)"}
-              strokeWidth={feedbackHighlighted ? "1.6" : "1"}
-              strokeDasharray="3 4"
-              fill="none"
-            />
-
-            {NODE_Y.map((cy, idx) => {
-              const isSelected = idx === activeIndex;
-              const isLinked = idx === upstreamIndex || idx === downstreamIndex;
-              return (
-                <g key={cy}>
-                  {isSelected && (
-                    <circle
-                      cx="22"
-                      cy={cy}
-                      r="9.5"
-                      fill="rgba(201,184,150,0.14)"
-                      stroke="#c9b896"
-                      strokeWidth="1"
-                    />
-                  )}
-                  <circle
-                    cx="22"
-                    cy={cy}
-                    r={isSelected ? "4.5" : isLinked ? "3.6" : "3"}
-                    fill={isSelected ? "#c9b896" : isLinked ? "#f3f4f6" : "#11141a"}
-                    stroke={isSelected ? "#f3f4f6" : "rgba(243,244,246,0.45)"}
-                    strokeWidth="1"
-                  />
-                </g>
-              );
-            })}
-          </svg>
-          <span className="bus-caption mono-metric">{copy.feedbackLabel}</span>
-        </div>
-
         <div className="stack-tabs" role="tablist" aria-label={copy.busLabel}>
           {layers.map((layer, index) => {
             const isSelected = layer.id === activeLayer.id;
-            const isRelated =
-              layer.id === activeLayer.connections.upstream ||
-              layer.id === activeLayer.connections.downstream;
-
             return (
               <button
                 key={layer.id}
-                ref={(el) => {
-                  tabRefs.current[index] = el;
-                }}
+                ref={(el) => { tabRefs.current[index] = el; }}
                 type="button"
                 role="tab"
                 id={`stack-tab-${layer.id}`}
                 aria-selected={isSelected}
                 aria-controls={PANEL_ID}
                 tabIndex={isSelected ? 0 : -1}
-                className={`stack-tab ${isSelected ? "is-active" : ""} ${isRelated ? "is-linked" : ""}`}
+                className={`stack-tab ${isSelected ? "is-active" : ""}`}
                 onClick={() => selectLayer(layer.id)}
                 onKeyDown={(event) => handleKeyDown(event, index)}
               >
@@ -304,17 +305,10 @@ export default function AgenticStack({ copy, layers }: AgenticStackProps) {
         </div>
       </div>
 
-      <div
-        className="arch-panel stack-inspector"
-        role="tabpanel"
-        id={PANEL_ID}
-        aria-labelledby={`stack-tab-${activeLayer.id}`}
-      >
+      <div className="arch-panel stack-inspector" role="tabpanel" id={PANEL_ID} aria-labelledby={`stack-tab-${activeLayer.id}`}>
         <div className="inspector-head">
           <div className="inspector-meta">
-            <span className="inspector-chip mono-metric">
-              {activeLayer.code} · {activeLayer.badge}
-            </span>
+            <span className="inspector-chip mono-metric">{activeLayer.code} · {activeLayer.badge}</span>
             <span className="inspector-role mono-metric">{activeLayer.role}</span>
           </div>
           <h3>{activeLayer.name}</h3>
@@ -322,14 +316,63 @@ export default function AgenticStack({ copy, layers }: AgenticStackProps) {
           <p className="inspector-desc">{activeLayer.description}</p>
         </div>
 
+        <div className="stack-stage-frame stage-frame" data-active-scene={activeSceneId}>
+          <div className="stage-telemetry-bar stack-stage-bar mono-metric">
+            <div className="stack-stage-id">
+              <span className="stack-stage-code">{activeLayer.ideaMeta.code}</span>
+              <span className="stack-stage-mechanism">{activeLayer.ideaMeta.mechanismLabel}</span>
+            </div>
+            <div className="stack-stage-controls">
+              <span className={`stage-gate-badge ${gateBadgeTone(displayedGateStatus)}`}>{displayedGateStatus}</span>
+              <button
+                type="button"
+                className="stack-stage-toggle mono-metric"
+                data-stack-stage-toggle
+                disabled={reducedMotion}
+                aria-pressed={reducedMotion || stagePaused}
+                aria-label={stageToggleText}
+                onClick={handleStageToggle}
+              >
+                {stageToggleText}
+              </button>
+            </div>
+          </div>
+
+          <div className="stack-stage-viewport">
+            <canvas
+              ref={canvasRef}
+              className="stack-world-stage world-stage-canvas"
+              data-stack-stage
+              data-active-scene={activeSceneId}
+              aria-hidden="true"
+              onPointerMove={handleStagePointerMove}
+              onPointerLeave={() => stageRef.current?.setPointerOffset(0, 0)}
+            />
+          </div>
+
+          <p className="stack-stage-axiom mono-metric">{activeLayer.ideaMeta.axiom}</p>
+        </div>
+
+        {activeLayer.id === "self-loop" && activeLayer.visual.type === "telemetry" && (
+          <div className="kernel-metrics">
+            <p className="sub-heading">{activeLayer.visual.title}</p>
+            <dl>
+              {activeLayer.visual.readouts.map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="mono-metric">{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+
         <div className="io-grid">
           <div className="io-cell">
             <span className="io-label mono-metric">{copy.inputLabel}</span>
             <p>{activeLayer.io.input}</p>
           </div>
-          <div className="io-arrow mono-metric" aria-hidden="true">
-            →
-          </div>
+          <div className="io-arrow mono-metric" aria-hidden="true">→</div>
           <div className="io-cell">
             <span className="io-label mono-metric">{copy.outputLabel}</span>
             <p>{activeLayer.io.output}</p>
@@ -339,56 +382,21 @@ export default function AgenticStack({ copy, layers }: AgenticStackProps) {
         <div className="command-wrap">
           <div className="command-header">
             <span className="mono-metric">{activeLayer.commandLabel}</span>
-            <button
-              type="button"
-              className={`copy-btn mono-metric ${activeCopyState ? `is-${activeCopyState}` : ""}`}
-              onClick={() => handleCopy(activeLayer.command, activeLayer.id)}
-            >
+            <button type="button" className={`copy-btn mono-metric ${activeCopyState ? `is-${activeCopyState}` : ""}`} onClick={() => handleCopy(activeLayer.command, activeLayer.id)}>
               {copyButtonLabel}
             </button>
           </div>
-          <span className="sr-only" role="status" aria-live="polite">
-            {activeCopyState ? copyButtonLabel : ""}
-          </span>
+          <span className="sr-only" role="status" aria-live="polite">{activeCopyState ? copyButtonLabel : ""}</span>
           <div className="cmd-block">
             <span className="cmd-prompt" aria-hidden="true">$</span>
             <code ref={codeRef} data-layer-id={activeLayer.id}>{activeLayer.command}</code>
           </div>
         </div>
 
-        <div className="visual-slot">
-          {activeLayer.visual.type === "image" ? (
-            <figure className="instrument-figure">
-              <img
-                src={activeLayer.visual.src}
-                alt={activeLayer.visual.alt}
-                width="760"
-                height="428"
-                loading="lazy"
-              />
-              <figcaption className="mono-metric">{activeLayer.visual.caption}</figcaption>
-            </figure>
-          ) : (
-            <div className="spec-matrix">
-              <p className="matrix-title mono-metric">{activeLayer.visual.title}</p>
-              <div className="matrix-grid">
-                {activeLayer.visual.readouts.map((item) => (
-                  <div key={item.label} className="matrix-cell">
-                    <span className="mono-metric">{item.label}</span>
-                    <strong>{item.value}</strong>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-
         <div className="guarantees">
           <p className="sub-heading">{copy.guaranteesLabel}</p>
           <ul>
-            {activeLayer.guarantees.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
+            {activeLayer.guarantees.map((line) => <li key={line}>{line}</li>)}
           </ul>
         </div>
 
@@ -398,24 +406,14 @@ export default function AgenticStack({ copy, layers }: AgenticStackProps) {
             <p className="composition-text">{activeLayer.connections.summary}</p>
           </div>
           <div className="jump-pills">
-            {upstreamLayer && (
-              <button
-                type="button"
-                className="jump-pill mono-metric"
-                onClick={() => selectLayer(upstreamLayer.id, true)}
-              >
-                {copy.upstreamLabel}: {upstreamLayer.code} {upstreamLayer.name}
-              </button>
-            )}
-            {downstreamLayer && (
-              <button
-                type="button"
-                className="jump-pill mono-metric"
-                onClick={() => selectLayer(downstreamLayer.id, true)}
-              >
-                {copy.downstreamLabel}: {downstreamLayer.code} {downstreamLayer.name}
-              </button>
-            )}
+            <a
+              className="jump-pill mono-metric"
+              href={copy.allProjectsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.allProjectsLabel}
+            </a>
           </div>
         </div>
 
@@ -429,9 +427,7 @@ export default function AgenticStack({ copy, layers }: AgenticStackProps) {
             {activeLayer.links.primary.label} ↗
           </a>
           {activeLayer.links.secondary && (
-            <a className="btn btn-secondary" href={activeLayer.links.secondary.href}>
-              {activeLayer.links.secondary.label} →
-            </a>
+            <a className="btn btn-secondary" href={activeLayer.links.secondary.href}>{activeLayer.links.secondary.label} →</a>
           )}
         </div>
       </div>

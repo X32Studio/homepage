@@ -1,4 +1,5 @@
 import type { Locale } from "./content";
+import { mapLayerToScene, type StageSceneId } from "./x32-stage/engine";
 
 export type StackLayerId = "self-loop" | "skills-system" | "argus" | "agent-dao";
 
@@ -8,6 +9,17 @@ export type TelemetryReadout = {
   tone: "cyan" | "violet" | "ember" | "emerald";
 };
 
+export interface StackLayerIdeaMeta {
+  sceneId: StageSceneId;
+  code: string;
+  axiom: string;
+  mechanismLabel: string;
+  axiomEn: string;
+  axiomZh: string;
+  mechanismLabelEn: string;
+  mechanismLabelZh: string;
+}
+
 export type StackLayer = {
   id: StackLayerId;
   code: string;
@@ -16,34 +28,16 @@ export type StackLayer = {
   role: string;
   oneLiner: string;
   description: string;
-  io: {
-    input: string;
-    output: string;
-  };
+  ideaMeta: StackLayerIdeaMeta;
+  io: { input: string; output: string };
   commandLabel: string;
   command: string;
   guarantees: string[];
-  connections: {
-    upstream: StackLayerId;
-    downstream: StackLayerId;
-    summary: string;
-  };
+  connections: { upstream: StackLayerId; downstream: StackLayerId; summary: string };
   visual:
-    | {
-        type: "image";
-        src: string;
-        alt: string;
-        caption: string;
-      }
-    | {
-        type: "telemetry";
-        title: string;
-        readouts: TelemetryReadout[];
-      };
-  links: {
-    primary: { label: string; href: string };
-    secondary?: { label: string; href: string };
-  };
+    | { type: "image"; src: string; alt: string; caption: string }
+    | { type: "telemetry"; title: string; readouts: TelemetryReadout[] };
+  links: { primary: { label: string; href: string }; secondary?: { label: string; href: string } };
 };
 
 export type StackCopy = {
@@ -61,106 +55,164 @@ export type StackCopy = {
   copyLabel: string;
   copiedLabel: string;
   copyFailedLabel: string;
+  stagePauseLabel: string;
+  stagePlayLabel: string;
+  stageReducedLabel: string;
   allProjectsLabel: string;
   allProjectsHref: string;
 };
 
+type IdeaSeed = {
+  code: string;
+  mechanismLabelEn: string;
+  mechanismLabelZh: string;
+  axiomEn: string;
+  axiomZh: string;
+};
+
+const IDEA_SEEDS: Readonly<Record<StackLayerId, IdeaSeed>> = {
+  "self-loop": {
+    code: "SELF-LOOP",
+    mechanismLabelEn: "Clean-Index Oracle & 4Q Merge Train",
+    mechanismLabelZh: "洁净索引真话内核与四物理量合并列车",
+    axiomEn: "Failure Matrix (-86.7% Calls) -> Clean-Index Receipt -> Frozen Contracts -> 20k-Round Anti-Rot",
+    axiomZh: "故障矩阵去重（省 86.7% 调用） -> 洁净索引绿证 -> 冻结契约并行 -> 两万轮反熵整洁",
+  },
+  "skills-system": {
+    code: "SYSTEM OF SKILLS",
+    mechanismLabelEn: "Non-Colliding Skill Routing & Progressive Context",
+    mechanismLabelZh: "正交技能路由与渐进上下文挂载",
+    axiomEn: "Disjoint Trigger Contracts (0 Collision) -> Single Active SKILL.md -> 0 Dormant Cost",
+    axiomZh: "互不重叠触发契约（零冲突）仅激活命中 SKILL.md，静默能力零上下文开销",
+  },
+  argus: {
+    code: "ARGUS",
+    mechanismLabelEn: "Persistent Research Tree & Conflict Preservation",
+    mechanismLabelZh: "持久探索树与冲突保留决策路由",
+    axiomEn: "Weak-Signal Preservation (0.35-0.70) -> Alpha || Beta Tension Chamber -> Probe Resolution",
+    axiomZh: "保留 0.35-0.70 弱信号与 α || β 对立分支张力，经消歧探针收敛校准决策板",
+  },
+  "agent-dao": {
+    code: "AGENT DAO",
+    mechanismLabelEn: "External Structure Theory & Governance Rings",
+    mechanismLabelZh: "外部结构理论与组织边界环",
+    axiomEn: "Constitution -> Role Seam -> Commit Ledger: External Structure Creates Laminar Order",
+    axiomZh: "宪法边界、职责接缝与不可变提交账本，以外部结构几何将散乱冲动转化为层流秩序",
+  },
+};
+
+function buildIdeaMeta(id: StackLayerId, locale: Locale): StackLayerIdeaMeta {
+  const seed = IDEA_SEEDS[id];
+  return {
+    sceneId: mapLayerToScene(id),
+    code: seed.code,
+    axiom: locale === "zh" ? seed.axiomZh : seed.axiomEn,
+    mechanismLabel: locale === "zh" ? seed.mechanismLabelZh : seed.mechanismLabelEn,
+    axiomEn: seed.axiomEn,
+    axiomZh: seed.axiomZh,
+    mechanismLabelEn: seed.mechanismLabelEn,
+    mechanismLabelZh: seed.mechanismLabelZh,
+  };
+}
+
 const STACK_COPY: Record<Locale, StackCopy> = {
   en: {
-    eyebrow: "X32 Agentic Stack · 4-Layer Architecture",
-    title: "Four-layer closed-loop engineering stack",
+    eyebrow: "Selected public work · Open catalog",
+    title: "Selected public work",
     subtitle:
-      "A composed engineering stack where first-principles theory governs skill topology, autonomous delivery ships verified code, and deep research feeds new purpose back into the loop.",
-    busLabel: "Closed-loop telemetry bus",
-    feedbackLabel: "L4 ↺ L1 feedback",
+      "A sample of public repositories and essays. Each entry stands on its own — not a closed stack or the full scope of our work.",
+    busLabel: "Selected public work selector",
+    feedbackLabel: "",
     inputLabel: "Input",
     outputLabel: "Output",
     guaranteesLabel: "Architectural guarantees",
-    compositionLabel: "How it composes",
+    compositionLabel: "Scope & open catalog",
     upstreamLabel: "Upstream",
     downstreamLabel: "Downstream",
     copyLabel: "Copy",
     copiedLabel: "Copied",
     copyFailedLabel: "Copy failed — select text",
-    allProjectsLabel: "Inspect full catalog →",
-    allProjectsHref: "/projects/",
+    stagePauseLabel: "Pause schematic",
+    stagePlayLabel: "Resume schematic",
+    stageReducedLabel: "Static · 4.2s",
+    allProjectsLabel: "More on GitHub →",
+    allProjectsHref: "https://github.com/orgs/X32Studio/repositories",
   },
   zh: {
-    eyebrow: "X32 Agentic 工程栈 · 四层架构",
-    title: "四件仪器，一套闭环系统。",
+    eyebrow: "部分公开工作 · 开放目录",
+    title: "部分公开工作选例",
     subtitle:
-      "不是零散的 Demo 合集，而是互为支撑的 agentic 工程栈：第一性原理约束技能拓扑，自主交付引擎把目标变成经验证的代码，长程研究仪器再把新洞察回灌到下一轮循环。",
-    busLabel: "闭环遥测总线",
-    feedbackLabel: "L4 ↺ L1 回授",
+      "以下仅为部分公开仓库与文章，不构成封闭总栈。每一项均可独立阅读与使用，可随时增删调序。",
+    busLabel: "公开工作选例切换",
+    feedbackLabel: "",
     inputLabel: "输入契约",
     outputLabel: "输出产物",
     guaranteesLabel: "核心工程保障",
-    compositionLabel: "栈内组合关系",
+    compositionLabel: "范围说明与更多作品",
     upstreamLabel: "上游输入",
     downstreamLabel: "下游驱动",
     copyLabel: "复制",
     copiedLabel: "已复制",
     copyFailedLabel: "复制失败，请手动复制",
-    allProjectsLabel: "查看完整项目档案 →",
-    allProjectsHref: "/zh/projects/",
+    stagePauseLabel: "暂停推演",
+    stagePlayLabel: "恢复推演",
+    stageReducedLabel: "静态 · 4.2s",
+    allProjectsLabel: "更多开源仓库见 GitHub →",
+    allProjectsHref: "https://github.com/orgs/X32Studio/repositories",
   },
 };
 
-const STACK_LAYERS: Record<Locale, StackLayer[]> = {
+type RawStackLayer = Omit<StackLayer, "ideaMeta">;
+
+const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
   en: [
     {
       id: "self-loop",
-      code: "L1",
+      code: "OSS",
       name: "self-loop",
-      badge: "v0.8.0 · DISPATCH + AGENT ORG",
-      role: "Trustworthy Agent Coding Team Engine",
-      oneLiner: "Turns a chaotic agent mob into a trustworthy Agent Coding Team via decoupled parallel dispatch, anti-rot scanning, SSOT gates, and cross-vendor judging.",
+      badge: "v4.0.2 · FOUR-PILLARS (4Q) · MITNC-1.0",
+      role: "Deterministic Multi-Agent Kernel",
+      oneLiner: "When code costs almost nothing to generate, another review handoff just lengthens the queue. How fast can you prove a merge is safe?",
       description:
-        "In the AI era, human attention is the only real bottleneck. self-loop v0.8.0 chains Generation (plans and contracts), Dispatch & Integration (arch-facts dependency graph, parallel Actor waves, and disjoint integration), and Adversarial Verification (Critics and cross-vendor Judge) behind two-loop anti-rot scanning, SSOT drift gates, premise exit-7 brakes, and exact-tree GitHub/AWS CI receipts.",
-      io: {
-        input: "Purpose (P-NNNN) + Chaotic Agent Swarm",
-        output: "Trustworthy Agent Coding Team & Verified Commits",
-      },
-      commandLabel: "QUICK START DEMO (v0.8.0)",
-      command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && npm run demo",
+        "Self-Loop v4.0.2 pairs a Four-Pillars Constitutional Kernel with Four Physical Quantities (4Q), closed-loop outcome telemetry, and post-push CI gates. Zero npm runtime dependencies (Node.js >= 22.14.0), licensed under MITNC-1.0, using node:sqlite WAL and Git plumbing.",
+      io: { input: "25 bug reports", output: "19 verified · 4 already fixed · 2 isolated" },
+      commandLabel: "3-SECOND 25-TICKET BENCHMARK (v4.0.2)",
+      command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && node --no-warnings --test test/e2e-replay-benchmark.test.mjs",
       guarantees: [
-        "Three chained engines: Generation + Dispatch & Integration (parallel Actor waves) + Cross-Vendor Adversarial Judging.",
-        "Two-loop rhythm with bounded refactoring windows, anti-rot scanning, and SSOT authority doc drift gates.",
-        "Zero npm dependencies; runs on Claude Code, Codex & Antigravity with live GitHub Actions & AWS CodeBuild gates.",
+        "The kernel tests committed files in isolation. Only a reproducible failure can block a review.",
+        "The Failure Matrix groups related symptoms. The replay needs 10 agent calls for 25 tickets.",
+        "The merge train isolates failures within one lockfile version and rechecks the surviving changes together.",
       ],
       connections: {
         upstream: "agent-dao",
         downstream: "skills-system",
-        summary: "Operationalizes Agent DAO's external-harness thesis and invokes clean skill contracts from Layer 2.",
+        summary: "Standalone public repository — one selected example of X32 Studio’s open work. More repositories are published on GitHub.",
       },
       visual: {
         type: "telemetry",
-        title: "THREE-ENGINE TOPOLOGY // v0.8.0",
+        title: "FOUR PHYSICAL QUANTITIES // v4.0.2",
         readouts: [
-          { label: "DISPATCH", value: "arch-facts parallel waves", tone: "cyan" },
-          { label: "ACTOR", value: "Decoupled wave commits", tone: "violet" },
-          { label: "JUDGE", value: "Cross-vendor clean checkout", tone: "ember" },
-          { label: "GATES", value: "SSOT + Anti-Rot + Live CI", tone: "emerald" },
+          { label: "VERIFY", value: "Clean-index receipts", tone: "cyan" },
+          { label: "INTENT", value: "1-bit A/B decisions", tone: "violet" },
+          { label: "WIDTH", value: "Frozen contracts", tone: "ember" },
+          { label: "CLEAN", value: "453 fast · 7 × 20k soak", tone: "emerald" },
         ],
       },
       links: {
         primary: { label: "GitHub · self-loop", href: "https://github.com/X32Studio/self-loop" },
-        secondary: { label: "Read stack note", href: "/blog/introducing-self-loop-and-x32-stack/" },
+        secondary: { label: "Read 4Q kernel note", href: "/blog/self-loop-v3-four-physical-quantities/" },
       },
     },
     {
       id: "skills-system",
-      code: "L2",
+      code: "GUIDE",
       name: "System of Skills",
-      badge: "SPEC · TOPOLOGY",
+      badge: "GUIDE · MITNC-1.0",
       role: "Skill Architecture & Composition Spec",
       oneLiner: "Stops trigger collisions and keeps growing multi-skill agent libraries coherent.",
       description:
         "Covers the systems-engineering layer single-skill docs ignore: trigger boundary partitioning, capability ownership, conflict auditing, and lifecycle governance so adding the 20th skill strengthens the system instead of breaking the first 19.",
-      io: {
-        input: "Scattered Prompts, Tools & Overlapping Skills",
-        output: "Non-Colliding Skill Graph & Routing Contracts",
-      },
+      io: { input: "Scattered Prompts, Tools & Overlapping Skills", output: "Non-Colliding Skill Graph & Routing Contracts" },
       commandLabel: "ARCHITECTURE CONTRACT",
       command: "skills/ -> trigger-boundaries + single-owner-capability -> deterministic dispatch",
       guarantees: [
@@ -171,7 +223,7 @@ const STACK_LAYERS: Record<Locale, StackLayer[]> = {
       connections: {
         upstream: "self-loop",
         downstream: "argus",
-        summary: "Structures the reusable skill primitives executed inside self-loop and packages instruments like Argus.",
+        summary: "Standalone bilingual guide — one selected example of X32 Studio’s public work. Usable independently in any skill library.",
       },
       visual: {
         type: "telemetry",
@@ -183,40 +235,35 @@ const STACK_LAYERS: Record<Locale, StackLayer[]> = {
           { label: "DRIFT", value: "Zero silent degradation", tone: "ember" },
         ],
       },
-      links: {
-        primary: { label: "GitHub · Skills Guide", href: "https://github.com/X32Studio/best-practice-for-skills-system" },
-      },
+      links: { primary: { label: "GitHub · Skills Guide", href: "https://github.com/X32Studio/best-practice-for-skills-system" } },
     },
     {
       id: "argus",
-      code: "L3",
+      code: "ENG",
       name: "Argus",
-      badge: "TREE · INSTRUMENT",
-      role: "Persistent Deep-Research Instrument",
-      oneLiner: "Grows a compounding research tree from a messy field — round after round.",
+      badge: "v2.0.0 · JEV · MITNC-1.0",
+      role: "Universal Deep-Exploration & Decision Engine",
+      oneLiner: "Turns messy fields into conflict-preserving evidence trees, calibrated decision boards, and provenance-stamped agent context.",
       description:
-        "Packaged as a single Claude Code skill with a live visual dashboard. Each pass appends cited sources, structured notes, relationship edges, open questions, and report updates onto the same persistent tree so long-range inquiries never restart from zero.",
-      io: {
-        input: "Broad Research Question + Unstructured Sources",
-        output: "Persistent Knowledge Tree, Live Dashboard & Reports",
-      },
-      commandLabel: "SKILL INVOCATION",
-      command: "/argus \"organizational intelligence & hybrid agent architectures\" --dashboard",
+        "Unifies four exploration archetypes (hunt, intel, decision, research) over a two-layer JEV decision-model protocol: zero-output-token noise screening that preserves ambiguous 0.35–0.70 signals, conflict-preserving adjudication that locks contradictions as CONTESTED with auto-spawned disambiguation probes, and dual-entry gather/search CLI for downstream agents.",
+      io: { input: "High-Stakes Question, Competitor Set, or Needle Hunt", output: "Evidence Graph, Calibrated Decision Board & SHA-256 Context Bundle" },
+      commandLabel: "QUICK START & CONTEXT GATHER",
+      command: "node engine/cli.mjs query --topic ai-coding-harness-selection --task \"cross-vendor verification gates\" --mode gather --format md",
       guarantees: [
-        "Persistent knowledge tree accumulates evidence across sessions instead of ephemeral chat threads.",
-        "Tracks contradictions and open questions explicitly to guide the next deep-research pass.",
-        "One window, one skill command: setup, dashboard launch, loop execution, and report synthesis.",
+        "Four native archetypes (hunt / intel / decision / research) backed by a crash-resilient durable queue and incremental graph collation.",
+        "Two-layer JEV routing preserves weak signals (0.35–0.70) and refuses to smooth over authoritative contradictions.",
+        "Zero-API-key deterministic offline baseline plus loopback /v1/jev live inference support and interactive Decision Board UI.",
       ],
       connections: {
         upstream: "skills-system",
         downstream: "agent-dao",
-        summary: "Built on Layer 2's skill design discipline; feeds verified field evidence back into Agent DAO and new self-loop missions.",
+        summary: "Standalone research engine — one selected example of X32 Studio’s public work. Runs independently with offline baseline or local /v1/jev.",
       },
       visual: {
         type: "image",
         src: "/assets/argus-dashboard.webp",
-        alt: "Argus live research tree dashboard interface",
-        caption: "LIVE INSTRUMENT // Persistent research tree & multi-pass telemetry view",
+        alt: "Argus live research tree and decision board interface",
+        caption: "LIVE INSTRUMENT · Persistent evidence graph & calibrated decision board",
       },
       links: {
         primary: { label: "GitHub · Argus", href: "https://github.com/X32Studio/Argus" },
@@ -225,28 +272,25 @@ const STACK_LAYERS: Record<Locale, StackLayer[]> = {
     },
     {
       id: "agent-dao",
-      code: "L4",
+      code: "ESSAY",
       name: "Agent DAO",
-      badge: "THESIS · PDF",
+      badge: "PDF · MITNC-1.0",
       role: "First-Principles Monograph",
       oneLiner: "The agent is the model outside the model — why agents evolve instead of vanishing.",
       description:
         "A bilingual working monograph tracing prompting, RAG, ReAct, context engineering, MCP, skills, harnesses, and autonomous loops to one recurring structural law: when a model hits its compression frontier, external structure grows around it before partially absorbing back in.",
-      io: {
-        input: "Fragmented Agent Patterns & Empirical Field Signal",
-        output: "First-Principles Theory (EN & 中文 PDF Monograph)",
-      },
+      io: { input: "Fragmented Agent Patterns & Empirical Field Signal", output: "First-Principles Theory (EN & 中文 PDF Monograph)" },
       commandLabel: "CORE AXIOM",
       command: "LAW // model hits compression boundary -> external harness grows -> partial absorption",
       guarantees: [
         "Distinguishes durable architectural leverage from temporary prompt scaffolding.",
-        "Directly informs why X32 builds loops (self-loop), skill topology, and persistent memory (Argus).",
+        "Standalone essay exploring why external harnesses, specs, and memory persist as models improve.",
         "Published openly as bilingual English and Chinese PDF editions.",
       ],
       connections: {
         upstream: "argus",
         downstream: "self-loop",
-        summary: "Synthesizes deep-research insights from Argus and defines the architectural axioms enforced by self-loop.",
+        summary: "Standalone working essay (EN/ZH PDF) — one selected example of public writing, not a closed framework bounding all work.",
       },
       visual: {
         type: "telemetry",
@@ -258,65 +302,57 @@ const STACK_LAYERS: Record<Locale, StackLayer[]> = {
           { label: "LOOP", value: "Governs L1-L3 design", tone: "emerald" },
         ],
       },
-      links: {
-        primary: { label: "Read Monograph (PDF)", href: "https://github.com/X32Studio/agent-dao-public" },
-      },
+      links: { primary: { label: "Read Monograph (PDF)", href: "https://github.com/X32Studio/agent-dao-public" } },
     },
   ],
   zh: [
     {
       id: "self-loop",
-      code: "L1",
+      code: "OSS",
       name: "self-loop",
-      badge: "v0.8.0 · 并行调度与组织引擎",
-      role: "把乌合之众整编为可信 Agent Coding Team",
-      oneLiner: "在 AI 时代守住人最稀缺的 Attention——解耦并行调度、防腐扫描、SSOT 漂移门禁与跨厂商验收，让你街边喝咖啡时照常交付。",
+      badge: "v4.0.2 · 四柱内核 (4Q) · MITNC-1.0",
+      role: "多智能体确定性验证与合流内核",
+      oneLiner: "生成代码的成本接近零，多排一轮角色评审只会让队伍更长。你能多快证明这些补丁合在一起还能用？",
       description:
-        "AI 时代人最大的瓶颈不是算力，而是注意力。self-loop v0.8.0 首尾串联规划生成、解耦并行调度合入（基于 arch-facts 依赖图）与跨厂商 Critic / Judge 对抗验收三大引擎，叠加双循环防腐扫描、SSOT 权威文档门禁、前提审计 exit 7 与 GitHub / AWS CodeBuild 实时 CI 回执。",
-      io: {
-        input: "目标规格 (P-NNNN) + 混乱的 Agent Swarm",
-        output: "可信赖的 Agent Coding Team 与经验证的生产代码",
-      },
-      commandLabel: "5 秒闭环演示 (v0.8.0)",
-      command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && npm run demo",
+        "Self-Loop v4.0.2 在物理四原则（4Q）之上构建四柱宪法内核、闭环结果遥测与推送后 CI 反应门禁。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可，仅用 node:sqlite WAL 和 Git 底层命令。",
+      io: { input: "25 张缺陷工单", output: "19 张验证通过 · 4 张已修复 · 2 张隔离" },
+      commandLabel: "3 秒复现 25 单并行基准 (v4.0.2)",
+      command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && node --no-warnings --test test/e2e-replay-benchmark.test.mjs",
       guarantees: [
-        "三引擎联动：规划契约 + 基于 arch-facts 依赖图的并行 Actor 波次调度合入 + 跨厂商独立裁决。",
-        "双循环节奏：有界重构窗口、确定性防腐扫描与 SSOT 权威文档漂移硬门禁。",
-        "零 npm 依赖：原生适配 Claude Code / Codex / Antigravity 与 GitHub Actions / AWS CodeBuild。",
+        "内核只取提交里的文件隔离验证。评审要拦住合并，必须能复现失败。",
+        "故障矩阵把同一根因的症状归组，重放 25 张工单只需调用智能体 10 次。",
+        "合并列车在同一版锁文件内定位失败，再把其余补丁放在一起复验。",
       ],
       connections: {
         upstream: "agent-dao",
         downstream: "skills-system",
-        summary: "把 Agent DAO 的外部结构论落成工程闭环，并调度 L2 层规范化的 Skill 能力。",
+        summary: "独立公开仓库——仅作为部分公开工作选例，不与其他项目强制绑定；更多公开成果见 GitHub。",
       },
       visual: {
         type: "telemetry",
-        title: "三引擎调度拓扑 // v0.8.0",
+        title: "物理四原则遥测 // v4.0.2",
         readouts: [
-          { label: "DISPATCH", value: "依赖图解耦并行波次", tone: "cyan" },
-          { label: "ACTOR", value: "隔离波次提交与合入", tone: "violet" },
-          { label: "JUDGE", value: "跨厂商干净检出裁决", tone: "ember" },
-          { label: "GATES", value: "SSOT + 防腐 + 实时 CI", tone: "emerald" },
+          { label: "VERIFY", value: "洁净索引回执", tone: "cyan" },
+          { label: "INTENT", value: "1 比特 A/B 决策", tone: "violet" },
+          { label: "WIDTH", value: "冻结契约并行", tone: "ember" },
+          { label: "CLEAN", value: "453 快测 · 7 × 2 万轮", tone: "emerald" },
         ],
       },
       links: {
         primary: { label: "GitHub · self-loop", href: "https://github.com/X32Studio/self-loop" },
-        secondary: { label: "阅读栈架构笔记", href: "/zh/blog/introducing-self-loop-and-x32-stack/" },
+        secondary: { label: "阅读 4Q 内核架构笔记", href: "/zh/blog/self-loop-v3-four-physical-quantities/" },
       },
     },
     {
       id: "skills-system",
-      code: "L2",
+      code: "GUIDE",
       name: "System of Skills",
-      badge: "SPEC · 技能拓扑",
+      badge: "指南 · MITNC-1.0",
       role: "多 Skill 系统工程架构规范",
       oneLiner: "终结触发冲突与组合退化，把零散 Agent Skills 组织成连贯系统。",
       description:
         "补齐单个 Skill 文档缺失的系统工程层：触发边界划分、能力唯一归属、冲突审计与演进治理，让第 20 个 Skill 的加入增强整体系统，而不是破坏前 19 个能力。",
-      io: {
-        input: "零散 Prompt、工具脚本与相互重叠的 Skills",
-        output: "无冲突 Skill 拓扑图与确定性路由契约",
-      },
+      io: { input: "零散 Prompt、工具脚本与相互重叠的 Skills", output: "无冲突 Skill 拓扑图与确定性路由契约" },
       commandLabel: "架构契约",
       command: "skills/ -> trigger-boundaries + single-owner-capability -> deterministic dispatch",
       guarantees: [
@@ -327,7 +363,7 @@ const STACK_LAYERS: Record<Locale, StackLayer[]> = {
       connections: {
         upstream: "self-loop",
         downstream: "argus",
-        summary: "约束 self-loop 内部可复用能力边界，并为 Argus 这类复杂研究仪器提供封装范式。",
+        summary: "独立中英方法论指南——仅作为部分公开工作选例，可单独用于任意多技能库。",
       },
       visual: {
         type: "telemetry",
@@ -339,40 +375,35 @@ const STACK_LAYERS: Record<Locale, StackLayer[]> = {
           { label: "DRIFT", value: "零静默组合退化", tone: "ember" },
         ],
       },
-      links: {
-        primary: { label: "GitHub · Skills 指南", href: "https://github.com/X32Studio/best-practice-for-skills-system" },
-      },
+      links: { primary: { label: "GitHub · Skills 指南", href: "https://github.com/X32Studio/best-practice-for-skills-system" } },
     },
     {
       id: "argus",
-      code: "L3",
+      code: "ENG",
       name: "Argus",
-      badge: "TREE · 研究仪器",
-      role: "持久知识树深度研究仪器",
-      oneLiner: "从混乱信息场中持续深挖，一轮轮长出不断复利的持久研究树。",
+      badge: "v2.0.0 · JEV · MITNC-1.0",
+      role: "通用深度探索与决策情报引擎",
+      oneLiner: "将混乱信息场转化为保留冲突的证据树、校准概率决策板与可溯源 Agent 上下文。",
       description:
-        "打包为开箱即用的 Claude Code skill，自带实时可视化仪表盘。每一轮研究都向同一棵持久知识树追加来源引用、结构化笔记、实体关系、未解问题与报告更新，让长程课题永不从零开始。",
-      io: {
-        input: "宽泛研究课题 + 非结构化外部信源",
-        output: "持久知识树、可视化仪表盘与演化报告",
-      },
-      commandLabel: "SKILL 启动",
-      command: "/argus \"组织智能与碳硅混合智能架构演进\" --dashboard",
+        "原生统一四种探索模式（hunt / intel / decision / research）与两层 JEV 决策模型协议：Layer 1 零输出 Token 粗筛噪音并保留 0.35–0.70 边缘线索；Layer 2 遇权威矛盾严禁伪造共识、强制标记 CONTESTED 并派生消歧探针，对外提供 gather/search 双入口上下文 CLI。",
+      io: { input: "高不确定性决策、竞品矩阵或稀缺一手猎寻", output: "证据知识图谱、校准决策板与 SHA-256 上下文包" },
+      commandLabel: "快速启动与上下文组装",
+      command: "node engine/cli.mjs query --topic ai-coding-harness-selection --task \"cross-vendor verification gates\" --mode gather --format md",
       guarantees: [
-        "跨会话持久知识树持续累积证据，摆脱一次性对话窗口的失忆困境。",
-        "显式追踪分歧点与未解问题，驱动下一轮定向深挖。",
-        "一个窗口、一条命令完成初始化、仪表盘启动、研究循环与报告更新。",
+        "四种原生探索模式（hunt / intel / decision / research），内置断点续跑持久化队列与增量图谱汇聚。",
+        "两层 JEV 协议保护 0.35–0.70 弱信号，并在信源冲突时拒绝圆滑写平。",
+        "零 API Key 确定性离线基线开箱即用，支持本机回环 /v1/jev 实时推理与交互式 Decision Board。",
       ],
       connections: {
         upstream: "skills-system",
         downstream: "agent-dao",
-        summary: "遵循 L2 Skill 架构封装，将持续沉淀的一线研究证据回灌给 Agent DAO 理论与新任务。",
+        summary: "独立深度研究引擎——仅作为部分公开工作选例，支持零密钥离线基线或本地 /v1/jev 推理。",
       },
       visual: {
         type: "image",
         src: "/assets/argus-dashboard.webp",
-        alt: "Argus 持久研究树实时仪表盘界面",
-        caption: "实时研究仪器 // 持久知识树与多轮深挖遥测视图",
+        alt: "Argus 持久研究树与决策面板实时界面",
+        caption: "实时研究仪器 · 持久证据图谱与校准决策面板",
       },
       links: {
         primary: { label: "GitHub · Argus", href: "https://github.com/X32Studio/Argus" },
@@ -381,28 +412,25 @@ const STACK_LAYERS: Record<Locale, StackLayer[]> = {
     },
     {
       id: "agent-dao",
-      code: "L4",
+      code: "ESSAY",
       name: "Agent DAO",
-      badge: "THESIS · 理论长文",
+      badge: "PDF · MITNC-1.0",
       role: "第一性原理专题长文",
       oneLiner: "Agent 是模型之外的模型——为何 Agent 不会消失，只会持续改变形态。",
       description:
         "中英双语系统性长文，把 prompting、RAG、ReAct、context engineering、MCP、skills、harness 与自主 loop 归结为同一条深层规律：当模型撞上既有压缩边界，外部结构便在其周围生长，随后再被部分吸收回模型本体。",
-      io: {
-        input: "碎片化的 Agent 工程实践与一线演进信号",
-        output: "第一性原理框架（EN & 中文 PDF 长文）",
-      },
+      io: { input: "碎片化的 Agent 工程实践与一线演进信号", output: "第一性原理框架（EN & 中文 PDF 长文）" },
       commandLabel: "核心公理",
       command: "LAW // 模型触及压缩边界 -> 外部结构生长 -> 局部吸收回模型",
       guarantees: [
         "区分长期有效的架构杠杆与短暂的 Prompt 脚手架。",
-        "直接指导 X32 为何构建 self-loop 闭环、Skills 拓扑与 Argus 持久记忆。",
+        "独立论证为何模型越强，外部脚手架、规范与记忆结构仍会持续演化。",
         "中英文完整 PDF 公开托管于 GitHub，持续迭代。",
       ],
       connections: {
         upstream: "argus",
         downstream: "self-loop",
-        summary: "提炼自 Argus 与工程一线的深层规律，反过来为 self-loop 与整个栈确立设计公理。",
+        summary: "独立工作长文（中英 PDF）——仅作为部分公开写作选例，不作为界定全部工作的封闭框架。",
       },
       visual: {
         type: "telemetry",
@@ -411,14 +439,17 @@ const STACK_LAYERS: Record<Locale, StackLayer[]> = {
           { label: "核心论点", value: "模型之外的模型", tone: "cyan" },
           { label: "演化律", value: "边界 -> 外部结构 -> 吸收", tone: "violet" },
           { label: "载体", value: "中英双语 PDF 长文", tone: "ember" },
-          { label: "闭环", value: "反向约束 L1-L3 架构", tone: "emerald" },
+          { label: "范围", value: "独立论点 · 非总图", tone: "emerald" },
         ],
       },
-      links: {
-        primary: { label: "阅读 PDF 长文", href: "https://github.com/X32Studio/agent-dao-public" },
-      },
+      links: { primary: { label: "阅读 PDF 长文", href: "https://github.com/X32Studio/agent-dao-public" } },
     },
   ],
+};
+
+const ENRICHED_LAYERS: Record<Locale, StackLayer[]> = {
+  en: STACK_LAYERS.en.map((layer) => ({ ...layer, ideaMeta: buildIdeaMeta(layer.id, "en") })),
+  zh: STACK_LAYERS.zh.map((layer) => ({ ...layer, ideaMeta: buildIdeaMeta(layer.id, "zh") })),
 };
 
 export function getStackCopy(locale: Locale): StackCopy {
@@ -426,5 +457,5 @@ export function getStackCopy(locale: Locale): StackCopy {
 }
 
 export function getStackLayers(locale: Locale): StackLayer[] {
-  return STACK_LAYERS[locale];
+  return ENRICHED_LAYERS[locale];
 }

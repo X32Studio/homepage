@@ -8,7 +8,7 @@ tags:
   - 工作室
 ---
 
-X32 Studio 是由康瑞源 Ruiyuan Kang（`k-r33`）创立的一人 AI 工程工作室，在有用技术的边缘做东西：agentic 系统、开发者工具，以及能解决真实问题的手作软件。
+X32 Studio 是由 Ralph Kang（`k-r33`）创立的一人 AI 工程工作室，在有用技术的边缘做东西：agentic 系统、开发者工具，以及能解决真实问题的手作软件。
 
 我相信，手握远航级 agentic 仪器的一人工作室，可以跑得比坐满仪表盘的大房间更快。我们最早公开的仪器之一是 [Argus](https://github.com/X32Studio/Argus)——一个能从混乱信息场里持续深挖、种出研究树的 agent。
 

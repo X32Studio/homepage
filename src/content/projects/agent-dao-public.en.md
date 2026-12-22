@@ -3,8 +3,8 @@ name: The Past, Future & Destiny of Agents
 tagline: Why agents will not disappear — only change form.
 github: https://github.com/X32Studio/agent-dao-public
 docs: https://github.com/X32Studio/agent-dao-public
-status: Essay · PDF
-glyph: L4
+status: Essay · PDF · MITNC-1.0
+glyph: PDF
 cover: /assets/agent-dao.webp
 featured: true
 order: 4

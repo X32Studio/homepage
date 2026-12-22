@@ -1,10 +1,69 @@
-/* Institutional hairline panels, project cards, buttons, and editorial lists */
-
 .arch-panel {
   position: relative;
   border-radius: var(--radius-lg);
   background: var(--color-panel);
   border: 1px solid var(--color-line);
+}
+
+.world-stage-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--stage-surface);
+}
+
+.stage-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--stage-surface);
+}
+
+.stage-telemetry-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.72rem 1.2rem;
+  background: var(--color-bg-raised);
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+}
+
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.74rem;
+  transition: border-color 0.18s var(--ease-out), background 0.18s var(--ease-out);
+}
+
+.stage-gate-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.12rem 0.48rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line-bright);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.stage-gate-badge.is-pass {
+  border-color: rgba(52, 211, 153, 0.36);
+  background: var(--color-gate-pass-soft);
+  color: var(--color-gate-pass);
+}
+
+.stage-gate-badge.is-reject {
+  border-color: rgba(248, 113, 113, 0.36);
+  background: var(--color-gate-reject-soft);
+  color: var(--color-gate-reject);
 }
 
 .card {
@@ -135,7 +194,6 @@
   color: var(--color-accent);
 }
 
-/* Institutional rectangular buttons — single system, zero chamfer or glow */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -199,7 +257,6 @@
   white-space: nowrap;
 }
 
-/* Editorial notes list */
 .post-row {
   display: grid;
   grid-template-columns: auto 1fr auto;

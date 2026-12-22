@@ -6,8 +6,7 @@ type Props = {
 };
 
 const { project } = Astro.props;
-const { name, tagline, github, docs, status, glyph, tags, cover, order } = project.data;
-const layerLabel = `Layer 0${order}`;
+const { name, tagline, github, docs, status, glyph, tags, cover } = project.data;
 ---
 
 <article class="card project-card">
@@ -21,7 +20,6 @@ const layerLabel = `Layer 0${order}`;
   <div class="card-top">
     <div class="glyph-cluster">
       <span class="glyph" aria-hidden="true">{glyph}</span>
-      <span class="layer-code mono-metric">{layerLabel}</span>
     </div>
     <span class="status-chip">{status}</span>
   </div>

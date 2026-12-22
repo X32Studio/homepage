@@ -1,22 +1,21 @@
 ---
 name: self-loop
-tagline: Turn a chaotic agent mob into a trustworthy Agent Coding Team — protect your attention and ship while drinking coffee.
+tagline: A clean Git merge can still break your app. Catch the pair that conflicts and ship the rest.
 github: https://github.com/X32Studio/self-loop
-status: Current license · MITNC-1.0
-glyph: L1
+status: Open source · v4.0.2 · MITNC-1.0
+glyph: OSS
 cover: /assets/self-loop.webp
 locale: en
 featured: true
 order: 1
 visibility: public
 tags:
-  - agent coding team
-  - dispatch engine
-  - v0.8.0
+  - v4.0.2
+  - Four-Pillars Kernel
+  - MITNC-1.0
+  - 4Q
 ---
 
-**self-loop** (`v0.8.0`, MIT, zero `npm install` dependencies) is Layer 1 of the X32 Agentic Stack: in the AI era, human attention is the only real bottleneck, and how you govern your coding agents defines your leverage.
+**Self-Loop v4.0.2 (Four-Pillars Kernel · 4Q · MITNC-1.0)** tests the exact Git tree behind each commit. On a 25-ticket replay, grouping reports by root cause cut agent calls from a baseline of 75 to **10 (−86.7%)**. The kernel isolated the two incompatible patches and verified 19 others. Four were already fixed.
 
-Without governance, coding agents devolve into a chaotic mob that grades its own homework, drifts from architecture docs, and burns you out. `self-loop v0.8.0` connects three engines in sequence — **Generation Engine** (plans & package contracts), **Dispatch & Integration Engine** (`arch-facts` import graph + parallel Actor waves + disjoint wave integration), and **Adversarial Engine** (unified or parallel Critics + cross-vendor **Judge** in clean checkouts) — backed by two-loop anti-rot scanning, bounded horizon windows, SSOT authority drift gates, zero-config `.self-loop/` bootstrapping, Antigravity/T3/Claude Code/Codex harnesses, and live GitHub Actions / AWS CodeBuild CI gates.
-
-**Chaos in. Trustworthy Agent Coding Team and verified software out.**
+Released under the **MIT + NO CLAUDE License (MITNC-1.0)** with **0 npm runtime dependencies** (Node.js >= 22.14.0). Git plumbing and `node:sqlite` WAL handle verification, closed-loop outcome telemetry, and storage. Release `v4.0.2` (`ca5681f`) passed **453 fast tests** and **7 × 20,000-round soak tests** on GitHub Actions CI, plus a post-push `self-loop push --wait-ci` reaction gate.
