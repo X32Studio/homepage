@@ -170,13 +170,13 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v4.0.2 · FOUR-PILLARS (4Q) · MITNC-1.0",
+      badge: "v5.1.1 · SINGLE CONTROL PLANE · MITNC-1.0",
       role: "Deterministic Multi-Agent Kernel",
       oneLiner: "When code costs almost nothing to generate, another review handoff just lengthens the queue. How fast can you prove a merge is safe?",
       description:
-        "Self-Loop v4.0.2 pairs a Four-Pillars Constitutional Kernel with Four Physical Quantities (4Q), closed-loop outcome telemetry, and post-push CI gates. Zero npm runtime dependencies (Node.js >= 22.14.0), licensed under MITNC-1.0, using node:sqlite WAL and Git plumbing.",
+        "Self-Loop v5.1.1 unifies single/batch dispatch and OCC admission onto one control plane, enforces impartial cross-vendor anti-sham auditing (two-strike worktree-preserving rectification to Host Agent), and trims SKILL.md by 87%. Zero npm runtime dependencies (Node.js >= 22.14.0), MITNC-1.0.",
       io: { input: "25 bug reports", output: "19 verified · 4 already fixed · 2 isolated" },
-      commandLabel: "3-SECOND 25-TICKET BENCHMARK (v4.0.2)",
+      commandLabel: "3-SECOND 25-TICKET BENCHMARK (v5.1.1)",
       command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && node --no-warnings --test test/e2e-replay-benchmark.test.mjs",
       guarantees: [
         "The kernel tests committed files in isolation. Only a reproducible failure can block a review.",
@@ -190,12 +190,12 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "FOUR PHYSICAL QUANTITIES // v4.0.2",
+        title: "FOUR PHYSICAL QUANTITIES // v5.1.1",
         readouts: [
           { label: "VERIFY", value: "Clean-index receipts", tone: "cyan" },
           { label: "INTENT", value: "1-bit A/B decisions", tone: "violet" },
           { label: "WIDTH", value: "Frozen contracts", tone: "ember" },
-          { label: "CLEAN", value: "453 fast · 7 × 20k soak", tone: "emerald" },
+          { label: "CLEAN", value: "459 fast · 7 × 20k soak", tone: "emerald" },
         ],
       },
       links: {
@@ -310,13 +310,13 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v4.0.2 · 四柱内核 (4Q) · MITNC-1.0",
+      badge: "v5.1.1 · 统一控制面 · MITNC-1.0",
       role: "多智能体确定性验证与合流内核",
       oneLiner: "生成代码的成本接近零，多排一轮角色评审只会让队伍更长。你能多快证明这些补丁合在一起还能用？",
       description:
-        "Self-Loop v4.0.2 在物理四原则（4Q）之上构建四柱宪法内核、闭环结果遥测与推送后 CI 反应门禁。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可，仅用 node:sqlite WAL 和 Git 底层命令。",
+        "Self-Loop v5.1.1 收敛统一单控制面，内置公正第三方反敷衍审验（保留代码现场两振勒令整改 → 移交 Host Agent），并将 SKILL.md 减重 87%。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可。",
       io: { input: "25 张缺陷工单", output: "19 张验证通过 · 4 张已修复 · 2 张隔离" },
-      commandLabel: "3 秒复现 25 单并行基准 (v4.0.2)",
+      commandLabel: "3 秒复现 25 单并行基准 (v5.1.1)",
       command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && node --no-warnings --test test/e2e-replay-benchmark.test.mjs",
       guarantees: [
         "内核只取提交里的文件隔离验证。评审要拦住合并，必须能复现失败。",
@@ -330,12 +330,12 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "物理四原则遥测 // v4.0.2",
+        title: "物理四原则遥测 // v5.1.1",
         readouts: [
           { label: "VERIFY", value: "洁净索引回执", tone: "cyan" },
           { label: "INTENT", value: "1 比特 A/B 决策", tone: "violet" },
           { label: "WIDTH", value: "冻结契约并行", tone: "ember" },
-          { label: "CLEAN", value: "453 快测 · 7 × 2 万轮", tone: "emerald" },
+          { label: "CLEAN", value: "459 快测 · 7 × 2 万轮", tone: "emerald" },
         ],
       },
       links: {

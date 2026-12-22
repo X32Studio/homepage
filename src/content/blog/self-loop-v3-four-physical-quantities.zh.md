@@ -7,7 +7,7 @@ postSlug: self-loop-v3-four-physical-quantities
 tags: [self-loop, Warp Kernel, 4Q]
 ---
 
-> **版本更新提示（2026-12-22）：** 本文保留 2026-12-16 `v3.5.0` 历史实验记录。最新稳定版已升级至 [`v4.0.2`](https://github.com/X32Studio/self-loop/releases/tag/v4.0.2)（`MITNC-1.0` 许可，453 项快测、7 项各 20,000 轮耐久测试，并新增 `self-loop push --wait-ci`）。`v4.0.2` 复现 25 单回放请直接运行 `node --no-warnings --test test/e2e-replay-benchmark.test.mjs`。
+> **版本更新提示（2026-12-22）：** 本文保留 2026-12-16 `v3.5.0` 历史实验记录。最新稳定版已升级至 [`v5.1.1`](https://github.com/X32Studio/self-loop/releases/tag/v5.1.1)（`MITNC-1.0` 许可，统一单控制面、公正第三方反敷衍审验、`SKILL.md` 减重 `-87%`、459 项快测与 7 项各 20,000 轮耐久测试）。复现 25 单回放请直接运行 `node --no-warnings --test test/e2e-replay-benchmark.test.mjs`。
 
 两个 AI 智能体各自跑完测试，全绿。Git 合并，零冲突。然后，应用读不出自己刚写进去的数据了。
 
