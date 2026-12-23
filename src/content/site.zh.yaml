@@ -31,7 +31,7 @@ hero:
       label: DRI & OPC 主架构师
     - value: MITNC-1.0
       label: 公开许可证
-    - value: v5.1.1
+    - value: v5.2.1
       label: self-loop 确定性内核
   telemetry:
     callsign: X32 Studio · 部分公开工作
@@ -41,7 +41,7 @@ hero:
       - id: self-loop
         code: "OSS"
         name: self-loop
-        tag: v5.1.1
+        tag: v5.2.1
         role: 专门抓住单独全绿、合并后才出现的缺陷
       - id: skills-system
         code: "GUIDE"

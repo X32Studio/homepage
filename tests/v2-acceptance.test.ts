@@ -85,7 +85,7 @@ it("V2-F2-01 publishes real telemetry and removes vanity counters in both langua
   for (const route of homes) {
     const copy = normalized(text(elements(html(route), (el) => el.tagName === "main")[0]));
     expect(copy, route).not.toMatch(/∞\s*(?:curiosity|好奇心)|(?:★\s*)+(?:elite crew|精英(?:\s*geek)?\s*小队)/i);
-    for (const signal of ["v5.1.1", "self-loop", "k-r33"]) expect(copy, route).toContain(signal);
+    for (const signal of ["v5.2.1", "self-loop", "k-r33"]) expect(copy, route).toContain(signal);
   }
 });
 it("V2-F2-02 preserves agentic in the Chinese hero subtitle", () => {
@@ -187,7 +187,7 @@ it("V2-F4-02 shows the verified founder credentials and working identity link ta
     ]) {
       expect(copy, route).toMatch(credential);
     }
-    expect(copy, route).toContain("v5.1.1");
+    expect(copy, route).toContain("v5.2.1");
     expect(copy, route).not.toMatch(/v0\.(?:8\.0|9\.12)/);
     const targets = links(page, route).filter(({ url }) => url.protocol === "https:")
       .map(({ url }) => (url.hostname + url.pathname).replace(/\/$/, "").toLowerCase());
@@ -251,7 +251,7 @@ it("V2-R2-01 persists cold-entry hero layer selection across hydration and resol
   expect(parseLayerFromHash("#agentic-stack-unknown", validIds)).toBeNull();
 });
 
-it("V2-R2-02 publishes the v5.1.1 benchmark command for self-loop in both locales", () => {
+it("V2-R2-02 publishes the v5.2.1 benchmark command for self-loop in both locales", () => {
   for (const locale of locales) {
     const selfLoop = getStackLayers(locale).find((layer) => layer.id === "self-loop");
     expect(selfLoop, locale).toBeDefined();
