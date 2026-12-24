@@ -31,7 +31,7 @@ hero:
       label: DRI & OPC Architect
     - value: MITNC-1.0
       label: Public License
-    - value: v5.2.2
+    - value: v5.2.3
       label: Self-Loop Kernel
   telemetry:
     callsign: X32 Studio · Selected Public Work
@@ -41,7 +41,7 @@ hero:
       - id: self-loop
         code: "OSS"
         name: self-loop
-        tag: v5.2.2
+        tag: v5.2.3
         role: Catches bugs that appear only when agents’ changes are combined
       - id: skills-system
         code: "GUIDE"

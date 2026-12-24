@@ -170,13 +170,13 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v5.2.2 · SINGLE CONTROL PLANE · MITNC-1.0",
+      badge: "v5.2.3 · SINGLE CONTROL PLANE · MITNC-1.0",
       role: "Deterministic Multi-Agent Kernel",
       oneLiner: "When code costs almost nothing to generate, another review handoff just lengthens the queue. How fast can you prove a merge is safe?",
       description:
-        "Self-Loop v5.2.2 closes 10 production multi-agent feedback items — active worktree protection, retired claim eviction, unchecked owner_directive gating, Rust raw-string lexing, and fail-closed narrow --reads widening — and converges CI onto a single main trunk (SKILL.md: 4,370 bytes). Zero npm runtime dependencies (Node.js >= 22.14.0), MITNC-1.0.",
+        "Self-Loop v5.2.3 honors per-probe timeoutMs and scopes consolidation dominance checks via scopesIntersect (fail-closed on empty reads/readsUnsound), unifies witness replay under execProbe, and aligns test-only --subtract promotion parity on netTestTokens (SKILL.md: 4,370 bytes). Zero npm runtime dependencies (Node.js >= 22.14.0), MITNC-1.0.",
       io: { input: "25 bug reports", output: "19 verified · 4 already fixed · 2 isolated" },
-      commandLabel: "3-SECOND 25-TICKET BENCHMARK (v5.2.2)",
+      commandLabel: "3-SECOND 25-TICKET BENCHMARK (v5.2.3)",
       command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && node --no-warnings --test test/e2e-replay-benchmark.test.mjs",
       guarantees: [
         "The kernel tests committed files in isolation. Only a reproducible failure can block a review.",
@@ -190,12 +190,12 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "FOUR PHYSICAL QUANTITIES // v5.2.2",
+        title: "FOUR PHYSICAL QUANTITIES // v5.2.3",
         readouts: [
           { label: "VERIFY", value: "Clean-index receipts", tone: "cyan" },
           { label: "INTENT", value: "1-bit A/B decisions", tone: "violet" },
           { label: "WIDTH", value: "Frozen contracts", tone: "ember" },
-          { label: "CLEAN", value: "463 fast · 7 × 20k soak", tone: "emerald" },
+          { label: "CLEAN", value: "465 fast · 7 × 20k soak", tone: "emerald" },
         ],
       },
       links: {
@@ -310,13 +310,13 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v5.2.2 · 统一控制面 · MITNC-1.0",
+      badge: "v5.2.3 · 统一控制面 · MITNC-1.0",
       role: "多智能体确定性验证与合流内核",
       oneLiner: "生成代码的成本接近零，多排一轮角色评审只会让队伍更长。你能多快证明这些补丁合在一起还能用？",
       description:
-        "Self-Loop v5.2.2 闭环 10 项多智能体实战并发反馈（活跃工作树保护、退役声明驱逐、owner_directive 门禁可见化、Rust 原始字符串词法与窄 --reads 自动退回全树），并收敛至单一 main 主干（SKILL.md：4,370 字节）。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可。",
+        "Self-Loop v5.2.3 移除收敛优势验证 15 秒硬编码超时以尊重各探针 timeoutMs，按 scopesIntersect 过滤作用域并统一 execProbe 回放，同时对齐纯测试 --subtract 的 netTestTokens 晋升判定（SKILL.md：4,370 字节）。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可。",
       io: { input: "25 张缺陷工单", output: "19 张验证通过 · 4 张已修复 · 2 张隔离" },
-      commandLabel: "3 秒复现 25 单并行基准 (v5.2.2)",
+      commandLabel: "3 秒复现 25 单并行基准 (v5.2.3)",
       command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && node --no-warnings --test test/e2e-replay-benchmark.test.mjs",
       guarantees: [
         "内核只取提交里的文件隔离验证。评审要拦住合并，必须能复现失败。",
@@ -330,12 +330,12 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "物理四原则遥测 // v5.2.2",
+        title: "物理四原则遥测 // v5.2.3",
         readouts: [
           { label: "VERIFY", value: "洁净索引回执", tone: "cyan" },
           { label: "INTENT", value: "1 比特 A/B 决策", tone: "violet" },
           { label: "WIDTH", value: "冻结契约并行", tone: "ember" },
-          { label: "CLEAN", value: "463 快测 · 7 × 2 万轮", tone: "emerald" },
+          { label: "CLEAN", value: "465 快测 · 7 × 2 万轮", tone: "emerald" },
         ],
       },
       links: {
