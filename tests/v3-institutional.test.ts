@@ -347,7 +347,7 @@ it("V3-COPY-02 publishes the current self-loop release on every active surface",
     const html = read(htmlFile(route));
     const doc = parse(html);
     const main = one(doc, tag("main"), `${route} main`);
-    expect(normalize(text(main)), `${route} visible release`).toMatch(/\bv5\.2\.3(?![\w.])/);
+    expect(normalize(text(main)), `${route} visible release`).toMatch(/\bv6\.0\.0(?![\w.])/);
     expect(html, `${route} HTML`).not.toMatch(retired);
     expect(normalize(text(doc, false)), `${route} decoded text`).not.toMatch(retired);
     const attributes = elements(doc, () => true).flatMap((el) => el.attrs.map(({ value }) => value));
@@ -359,7 +359,7 @@ it("V3-COPY-03 leads home and blog with the localized 4Q note and links it from 
   for (const home of homes) {
     const note = home + "blog/self-loop-v3-four-physical-quantities/";
     const { stats, telemetry } = getSiteContent(home === "/" ? "en" : "zh").hero;
-    expect(stats[2].value).toBe("v5.2.3");
+    expect(stats[2].value).toBe("v6.0.0");
     expect(telemetry.layers[0].id).toBe("self-loop");
     for (const route of [home, home + "blog/"]) {
       const posts = elements(page(route), (el) => el.tagName === "article" && hasClass(el, "post-row"));
@@ -369,7 +369,7 @@ it("V3-COPY-03 leads home and blog with the localized 4Q note and links it from 
     expect(links(panel, home).map(({ url }) => url.pathname)).toContain(note);
     expect(elements(panel, tag("dt")).map((el) => text(el))).toEqual(["VERIFY", "INTENT", "WIDTH", "CLEAN"]);
     const article = one(page(note), tag("article"), note);
-    expect(normalize(text(article))).toContain("npm run benchmark && npm test");
+    expect(normalize(text(article))).toContain("git clone -b v5.2.3 https://github.com/X32Studio/self-loop.git");
     expect(attr(one(article, tag("time"), note), "datetime")).toMatch(/^2026-12-16/);
   }
 });

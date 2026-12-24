@@ -1,19 +1,19 @@
 ---
 title: 两边都绿，合起来却读不出数据。Self-Loop v3.5.0 为什么要量这四个数？
-description: 两个补丁各自通过，合并后读写断了。我们怎么保住其余改动，又把 25 张工单的智能体调用降到了 10 次。
+description: 历史 v3.5.0 实验记录（2026-12-16）：两个补丁各自通过，合并后读写断了；记录早期 4Q 与冲突隔离思路（已由 v6.0.0 精简迭代）。
 pubDate: 2026-12-16
 locale: zh
 postSlug: self-loop-v3-four-physical-quantities
 tags: [self-loop, Warp Kernel, 4Q]
 ---
 
-> **版本更新提示（2026-12-24）：** 本文保留 2026-12-16 `v3.5.0` 历史实验记录。最新稳定版已升级至 [`v5.2.3`](https://github.com/X32Studio/self-loop/releases/tag/v5.2.3)（`MITNC-1.0` 许可，收敛优势验证按探针配置 `timeoutMs` 与作用域过滤、纯测试 `--subtract` 晋升口径对齐、`SKILL.md` 4,370 字节、465 项快测与 7 项各 20,000 轮耐久测试）。复现 25 单回放请直接运行 `node --no-warnings --test test/e2e-replay-benchmark.test.mjs`。
+> **版本更新提示（2026-12-24）：** 本文保留 2026-12-16 `v3.5.0` 历史实验记录。文中的 25 单回放脚本与 `probe_rent` 账本属于 `v3.5–v5.2.3` 阶段，已在 `v6.0.0` 中退役精简。最新大版本已升级至 [`v6.0.0`](https://github.com/X32Studio/self-loop/releases/tag/v6.0.0)（`MITNC-1.0` 许可，源码瘦身 **−53.0%** `17,485 → 8,224` 行、测试 **−50.4%** `14,560 → 7,215` 行、`17 → 12` 模块、`36 → 24` 命令、退役 Mode 2 双控制面、`SKILL.md` 4,383 字节、237 项快测与 4 项各 20,000 轮耐久测试）。复验 `v6.0.0` 请运行 `npm test && ./bin/self-loop check --repo . --strict --docs --context`。
 
 两个 AI 智能体各自跑完测试，全绿。Git 合并，零冲突。然后，应用读不出自己刚写进去的数据了。
 
 我们沿着提交历史往回二分，查了 20 分钟。中途跨过一次锁文件升级，连跑测试用的依赖都换了一套。停下来时，**174 个提交，进入已验证分支的有 0 个**。
 
-在[这批 25 张工单的回放里](https://github.com/X32Studio/self-loop/blob/main/test/e2e-replay-benchmark.test.mjs)，你可以复现同一类故障。一个智能体把缓存写入格式改成 MessagePack，另一个让读取端只接受 JSON。两边改的是不同文件，配上旧版的另一端都能过。把它们接起来，只要测一件事就够了。刚写进去的值，还能原样读回来吗？
+在[这批 25 张工单的回放里](https://github.com/X32Studio/self-loop/blob/v5.2.3/test/e2e-replay-benchmark.test.mjs)，你可以复现同一类故障。一个智能体把缓存写入格式改成 MessagePack，另一个让读取端只接受 JSON。两边改的是不同文件，配上旧版的另一端都能过。把它们接起来，只要测一件事就够了。刚写进去的值，还能原样读回来吗？
 
 ## 先算一笔提示词的账
 
@@ -58,7 +58,7 @@ tags: [self-loop, Warp Kernel, 4Q]
 准备好 Git 和 Node.js 22.5 或更高版本，在空目录运行下面这条命令。约 3 秒指的是基准回放，克隆仓库和跑完整套测试另计。
 
 ```sh
-git clone https://github.com/X32Studio/self-loop.git && cd self-loop && npm run benchmark && npm test
+git clone -b v5.2.3 https://github.com/X32Studio/self-loop.git && cd self-loop && node --no-warnings --test test/e2e-replay-benchmark.test.mjs && npm test
 ```
 
 起始提交上已经有 4 张工单能通过，不用调用智能体。还有 15 张工单只对应 3 个根因。修完这 3 处，加上另外 4 个独立修复，一共通过 19 张。剩下那 2 张，就是互不兼容的缓存读写端。

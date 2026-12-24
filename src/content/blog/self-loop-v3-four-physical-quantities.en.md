@@ -1,19 +1,19 @@
 ---
 title: "Two green builds, one broken read. Why Self-Loop v3.5.0 measures 4Q"
-description: Two patches passed alone. Together they broke data reads. How we recovered the good changes and cut a 25-ticket replay to 10 agent calls.
+description: "Historical v3.5.0 field note (2026-12-16): two patches passed alone and broke reads. How the kernel isolates colliding changes (superseded by v6.0.0)."
 pubDate: 2026-12-16
 locale: en
 postSlug: self-loop-v3-four-physical-quantities
 tags: [self-loop, Warp Kernel, 4Q]
 ---
 
-> **Update (2026-12-24):** This post preserves the 2026-12-16 `v3.5.0` experiment record. The latest stable release is now [`v5.2.3`](https://github.com/X32Studio/self-loop/releases/tag/v5.2.3) (`MITNC-1.0`, scoped consolidation dominance honoring probe `timeoutMs`, test-only `--subtract` promote parity, `SKILL.md` at 4,370 bytes, 465 fast tests, and 7 × 20,000-round soak tests). Run the 25-ticket replay with `node --no-warnings --test test/e2e-replay-benchmark.test.mjs`.
+> **Update (2026-12-24):** This post preserves the 2026-12-16 `v3.5.0` experiment record. The historical 25-ticket replay script and `probe_rent` ledger belonged to `v3.5–v5.2.3` and were retired in `v6.0.0`. The latest major release is now [`v6.0.0`](https://github.com/X32Studio/self-loop/releases/tag/v6.0.0) (`MITNC-1.0`, **−53.0% source LOC** `17,485 → 8,224`, **−50.4% test LOC** `14,560 → 7,215`, `17 → 12` modules, `36 → 24` commands, Mode 2 retired, `SKILL.md` at 4,383 bytes, 237 fast tests, and 4 × 20,000-round soak tests). Verify `v6.0.0` with `npm test && ./bin/self-loop check --repo . --strict --docs --context`.
 
 Two AI agents passed their tests. Git merged their patches without a conflict. Then the application couldn’t read its own data.
 
 We spent 20 minutes bisecting backward through a lockfile upgrade. The dependencies kept changing under the test. By the time we stopped, **0 of 174 commits** had advanced to the verified branch.
 
-You can reproduce the shape of that failure in our [25-ticket replay](https://github.com/X32Studio/self-loop/blob/main/test/e2e-replay-benchmark.test.mjs). One agent changes a cache writer to emit MessagePack. Another narrows the reader to JSON. The writer and reader live in different files. Each passes against its old counterpart. The smallest test that matters is a round trip. Can the reader open what the writer just saved?
+You can reproduce the shape of that failure in our [25-ticket replay](https://github.com/X32Studio/self-loop/blob/v5.2.3/test/e2e-replay-benchmark.test.mjs). One agent changes a cache writer to emit MessagePack. Another narrows the reader to JSON. The writer and reader live in different files. Each passes against its old counterpart. The smallest test that matters is a round trip. Can the reader open what the writer just saved?
 
 ## We priced the prompts first
 
@@ -58,7 +58,7 @@ Merging tests requires `Kill_after ⊇ Kill_before`. If the old suite caught fau
 With Git and Node.js 22.5 or newer, run the following in a fresh directory. The three seconds cover the replay. Cloning and the full test suite take additional time.
 
 ```sh
-git clone https://github.com/X32Studio/self-loop.git && cd self-loop && npm run benchmark && npm test
+git clone -b v5.2.3 https://github.com/X32Studio/self-loop.git && cd self-loop && node --no-warnings --test test/e2e-replay-benchmark.test.mjs && npm test
 ```
 
 Four reports already passed on the starting commit and took zero agent calls. Fifteen more described just three underlying bugs. Those 15 and four independent fixes passed verification. The last two were the incompatible writer and reader.

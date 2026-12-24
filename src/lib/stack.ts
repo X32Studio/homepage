@@ -73,10 +73,10 @@ type IdeaSeed = {
 const IDEA_SEEDS: Readonly<Record<StackLayerId, IdeaSeed>> = {
   "self-loop": {
     code: "SELF-LOOP",
-    mechanismLabelEn: "Clean-Index Oracle & 4Q Merge Train",
-    mechanismLabelZh: "洁净索引真话内核与四物理量合并列车",
-    axiomEn: "Failure Matrix (-86.7% Calls) -> Clean-Index Receipt -> Frozen Contracts -> 20k-Round Anti-Rot",
-    axiomZh: "故障矩阵去重（省 86.7% 调用） -> 洁净索引绿证 -> 冻结契约并行 -> 两万轮反熵整洁",
+    mechanismLabelEn: "Clean-Index Oracle & Mode-1 Merge Train",
+    mechanismLabelZh: "洁净索引真话内核与单一合并列车",
+    axiomEn: "Failure Matrix & Collateral Sweep -> Clean-Index Receipt -> 70/30 Holdouts -> 20k-Round Soak",
+    axiomZh: "故障矩阵与连带清扫 -> 洁净索引绿证 -> 70/30 盲测留出 -> 两万轮耐久回归",
   },
   "skills-system": {
     code: "SYSTEM OF SKILLS",
@@ -170,18 +170,18 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v5.2.3 · SINGLE CONTROL PLANE · MITNC-1.0",
+      badge: "v6.0.0 · OCCAM KERNEL DIET · MITNC-1.0",
       role: "Deterministic Multi-Agent Kernel",
       oneLiner: "When code costs almost nothing to generate, another review handoff just lengthens the queue. How fast can you prove a merge is safe?",
       description:
-        "Self-Loop v5.2.3 honors per-probe timeoutMs and scopes consolidation dominance checks via scopesIntersect (fail-closed on empty reads/readsUnsound), unifies witness replay under execProbe, and aligns test-only --subtract promotion parity on netTestTokens (SKILL.md: 4,370 bytes). Zero npm runtime dependencies (Node.js >= 22.14.0), MITNC-1.0.",
-      io: { input: "25 bug reports", output: "19 verified · 4 already fixed · 2 isolated" },
-      commandLabel: "3-SECOND 25-TICKET BENCHMARK (v5.2.3)",
-      command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && node --no-warnings --test test/e2e-replay-benchmark.test.mjs",
+        "Self-Loop v6.0.0 cuts 53.0% of production source (17,485 → 8,224 LOC, 17 → 12 modules), 50.4% of tests (14,560 → 7,215 LOC), and 36 → 24 commands — retiring Mode 2 to eliminate dual-control-plane divergence and unifying three lexers into src/schema.mjs (SKILL.md: 4,383 bytes). Zero npm runtime dependencies (Node.js >= 22.14.0), MITNC-1.0.",
+      io: { input: "Parallel agent commits", output: "Clean-index receipts · conflicts isolated" },
+      commandLabel: "ZERO-KEY KERNEL VERIFICATION (v6.0.0)",
+      command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context",
       guarantees: [
-        "The kernel tests committed files in isolation. Only a reproducible failure can block a review.",
-        "The Failure Matrix groups related symptoms. The replay needs 10 agent calls for 25 tickets.",
-        "The merge train isolates failures within one lockfile version and rechecks the surviving changes together.",
+        "Clean-index receipts test committed files in isolation; only a reproducible failing probe or anchored diff violation can block.",
+        "Failure Matrix clusters shared root causes, triggers collateral sweeps on admission, and maps hidden consumers via @SEAMS.",
+        "70/30 holdout blindness, --subtract / --retire gates, and red-set merge-train bisection protect surviving changes together.",
       ],
       connections: {
         upstream: "agent-dao",
@@ -190,12 +190,12 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "FOUR PHYSICAL QUANTITIES // v5.2.3",
+        title: "MODE-1 KERNEL DIET // v6.0.0",
         readouts: [
           { label: "VERIFY", value: "Clean-index receipts", tone: "cyan" },
-          { label: "INTENT", value: "1-bit A/B decisions", tone: "violet" },
-          { label: "WIDTH", value: "Frozen contracts", tone: "ember" },
-          { label: "CLEAN", value: "465 fast · 7 × 20k soak", tone: "emerald" },
+          { label: "INTENT", value: "NORTH_STAR & fences", tone: "violet" },
+          { label: "WIDTH", value: "12 modules · 24 cmds", tone: "ember" },
+          { label: "CLEAN", value: "237 fast · 4 × 20k soak", tone: "emerald" },
         ],
       },
       links: {
@@ -310,18 +310,18 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v5.2.3 · 统一控制面 · MITNC-1.0",
+      badge: "v6.0.0 · 奥卡姆剃刀瘦身 · MITNC-1.0",
       role: "多智能体确定性验证与合流内核",
       oneLiner: "生成代码的成本接近零，多排一轮角色评审只会让队伍更长。你能多快证明这些补丁合在一起还能用？",
       description:
-        "Self-Loop v5.2.3 移除收敛优势验证 15 秒硬编码超时以尊重各探针 timeoutMs，按 scopesIntersect 过滤作用域并统一 execProbe 回放，同时对齐纯测试 --subtract 的 netTestTokens 晋升判定（SKILL.md：4,370 字节）。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可。",
-      io: { input: "25 张缺陷工单", output: "19 张验证通过 · 4 张已修复 · 2 张隔离" },
-      commandLabel: "3 秒复现 25 单并行基准 (v5.2.3)",
-      command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && node --no-warnings --test test/e2e-replay-benchmark.test.mjs",
+        "Self-Loop v6.0.0 砍掉 53.0% 生产源码（17,485 → 8,224 行，17 → 12 模块）、50.4% 测试代码（14,560 → 7,215 行）及 36 → 24 命令——退役 Mode 2 消除双控制面分叉，统一三套词法器至 src/schema.mjs（SKILL.md：4,383 字节）。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可。",
+      io: { input: "并行智能体提交", output: "洁净索引回执 · 冲突自动隔离" },
+      commandLabel: "零密钥一键复验内核 (v6.0.0)",
+      command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context",
       guarantees: [
-        "内核只取提交里的文件隔离验证。评审要拦住合并，必须能复现失败。",
-        "故障矩阵把同一根因的症状归组，重放 25 张工单只需调用智能体 10 次。",
-        "合并列车在同一版锁文件内定位失败，再把其余补丁放在一起复验。",
+        "洁净索引回执隔离测试已提交代码；只有可复现失败探针或带行号违背证据才能拦住合并。",
+        "故障矩阵聚类同源根因并在准入时连带清扫，同时经 @SEAMS 编译隐藏调用方。",
+        "70/30 留出盲测、--subtract / --retire 减法门禁与红集二分共同守护其余补丁。",
       ],
       connections: {
         upstream: "agent-dao",
@@ -330,12 +330,12 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "物理四原则遥测 // v5.2.3",
+        title: "单一确定性内核瘦身 // v6.0.0",
         readouts: [
           { label: "VERIFY", value: "洁净索引回执", tone: "cyan" },
-          { label: "INTENT", value: "1 比特 A/B 决策", tone: "violet" },
-          { label: "WIDTH", value: "冻结契约并行", tone: "ember" },
-          { label: "CLEAN", value: "465 快测 · 7 × 2 万轮", tone: "emerald" },
+          { label: "INTENT", value: "NORTH_STAR 与写围栏", tone: "violet" },
+          { label: "WIDTH", value: "12 模块 · 24 命令", tone: "ember" },
+          { label: "CLEAN", value: "237 快测 · 4 × 2 万轮", tone: "emerald" },
         ],
       },
       links: {

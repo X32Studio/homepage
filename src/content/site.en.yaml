@@ -31,7 +31,7 @@ hero:
       label: DRI & OPC Architect
     - value: MITNC-1.0
       label: Public License
-    - value: v5.2.3
+    - value: v6.0.0
       label: Self-Loop Kernel
   telemetry:
     callsign: X32 Studio · Selected Public Work
@@ -41,7 +41,7 @@ hero:
       - id: self-loop
         code: "OSS"
         name: self-loop
-        tag: v5.2.3
+        tag: v6.0.0
         role: Catches bugs that appear only when agents’ changes are combined
       - id: skills-system
         code: "GUIDE"
@@ -114,7 +114,7 @@ codeCinema:
     - id: human-attention
       index: "06"
       title: What needs a human?
-      summary: The 25-ticket replay cuts agent calls from 75+ to 10. You decide which behavior to keep.
+      summary: Clean-index receipts and red-set isolation filter the noise; humans make only irreversible policy calls.
       timestamp: "02:49"
       startSeconds: 169
 aboutTeaser:

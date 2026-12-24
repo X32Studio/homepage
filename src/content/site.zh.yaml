@@ -31,7 +31,7 @@ hero:
       label: DRI & OPC 主架构师
     - value: MITNC-1.0
       label: 公开许可证
-    - value: v5.2.3
+    - value: v6.0.0
       label: self-loop 确定性内核
   telemetry:
     callsign: X32 Studio · 部分公开工作
@@ -41,7 +41,7 @@ hero:
       - id: self-loop
         code: "OSS"
         name: self-loop
-        tag: v5.2.3
+        tag: v6.0.0
         role: 专门抓住单独全绿、合并后才出现的缺陷
       - id: skills-system
         code: "GUIDE"
@@ -114,7 +114,7 @@ codeCinema:
     - id: human-attention
       index: "06"
       title: 哪些事要你拍板
-      summary: 重放 25 张工单，智能体调用从 75 次以上降到 10 次。人来决定该保留哪种行为。
+      summary: 洁净索引回执与红集隔离过滤噪声；人只负责拍板不可逆的行为取舍。
       timestamp: "02:49"
       startSeconds: 169
 aboutTeaser:
