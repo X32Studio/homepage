@@ -12,7 +12,7 @@ const copy = isZh
   ? {
       index: "并行开发的代价",
       heading: "各自全绿，一合就崩。",
-      subtitle: "Claude Code、Codex 和 Cursor 都交了作业，你却还在排查哪两个补丁撞在一起。Self-Loop v5.2.1（统一控制面 · 状态模型检验 · 双向盲审 · MITNC-1.0）把合并后的行为、跨厂商审验与远端 CI 回执一并纳入验证。",
+      subtitle: "Claude Code、Codex 和 Cursor 都交了作业，你却还在排查哪两个补丁撞在一起。Self-Loop v5.2.2（统一控制面 · 反馈闭环 · 单一 main 主干 · MITNC-1.0）把合并后的行为、跨厂商审验与远端 CI 回执一并纳入验证。",
       stageLeft: "01 · 智能体自报通过",
       stageRight: "02 · 内核复验提交",
       stageCaption: "实时确定性对比舞台 · 72 BPM 时钟 · 左：自报假绿与合流爆炸 / 右：洁净索引回执 + 物理四原则 (4Q) 内核",
@@ -28,7 +28,7 @@ const copy = isZh
         { code: "02", label: "各自单测过，合在一起崩", detail: "两个补丁改坏同一接口。25 个症状叫来 25 个智能体重复修，偏偏锁文件又升级，盲目二分耗掉 20 分钟。", state: "卡住" },
         { code: "03", label: "百轮之后代码与测试腐败", detail: "同一个工具函数写了三遍，旧测试把实现细节钉死。上下文越塞越满，真正受影响的 hooks 却漏了。", state: "积债" },
       ],
-      orderTag: "Self-Loop v5.2.1 · 统一控制面 (4Q)",
+      orderTag: "Self-Loop v5.2.2 · 统一控制面 (4Q)",
       orderMeta: "内核如何验证同一批改动",
       orderRows: [
         { code: "01", label: "洁净索引真绿证 · 零嘴炮否决", detail: "智能体只提交 Git 改动和探针。只有内核能从隔离的洁净索引还原文件、跑出回执。评审要否决，得交出能重复跑红的探针。", state: "可复现" },
@@ -40,7 +40,7 @@ const copy = isZh
   : {
       index: "Parallel development",
       heading: "Both patches passed. The merge broke reads.",
-      subtitle: "Claude Code, Codex and Cursor have finished. You’re still hunting for the two patches that collide. Self-Loop v5.2.1 (Single Control Plane · Model-Checked Safety · Identity Blinding · MITNC-1.0) checks how they behave together and gates promotion on clean-checkout receipts.",
+      subtitle: "Claude Code, Codex and Cursor have finished. You’re still hunting for the two patches that collide. Self-Loop v5.2.2 (Single Control Plane · Feedback Closure · Single Main Trunk · MITNC-1.0) checks how they behave together and gates promotion on clean-checkout receipts.",
       stageLeft: "01 · SELF-REPORTED PASS",
       stageRight: "02 · KERNEL REPLAY",
       stageCaption: "Live deterministic split stage · 72 BPM clock · Left: fake greens & merge collisions / Right: clean-index receipts + 4Q Four-Pillars Kernel",
@@ -56,7 +56,7 @@ const copy = isZh
         { code: "02", label: "Merge collisions & 20-min blind bisects", detail: "Two patches break a shared interface. You launch 25 agents for 25 symptoms, then lose 20 minutes bisecting across a lockfile upgrade.", state: "Stalled" },
         { code: "03", label: "100-round code, test & context rot", detail: "Three helpers do the same job. Old tests pin down implementation details. A full context window still misses a hook that calls the changed code.", state: "Debt" },
       ],
-      orderTag: "Self-Loop v5.2.1 · Single Control Plane (4Q)",
+      orderTag: "Self-Loop v5.2.2 · Single Control Plane (4Q)",
       orderMeta: "How the kernel checks the same changes",
       orderRows: [
         { code: "01", label: "Clean-index Kernel receipts & zero prose vetoes", detail: "Agents propose Git commits and probes. Only the kernel can issue a receipt from a tree rebuilt with an isolated Git index. A reviewer can block only with a probe that fails twice.", state: "Replayable" },

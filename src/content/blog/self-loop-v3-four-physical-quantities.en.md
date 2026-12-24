@@ -7,7 +7,7 @@ postSlug: self-loop-v3-four-physical-quantities
 tags: [self-loop, Warp Kernel, 4Q]
 ---
 
-> **Update (2026-12-23):** This post preserves the 2026-12-16 `v3.5.0` experiment record. The latest stable release is now [`v5.2.1`](https://github.com/X32Studio/self-loop/releases/tag/v5.2.1) (`MITNC-1.0`, unified sham/review control plane, direct-code BFS state-machine model check, bidirectional anti-Hawthorne identity blinding, `SKILL.md` trimmed to 4,370 bytes, 460 fast tests, and 7 × 20,000-round soak tests). Run the 25-ticket replay with `node --no-warnings --test test/e2e-replay-benchmark.test.mjs`.
+> **Update (2026-12-24):** This post preserves the 2026-12-16 `v3.5.0` experiment record. The latest stable release is now [`v5.2.2`](https://github.com/X32Studio/self-loop/releases/tag/v5.2.2) (`MITNC-1.0`, 10 production multi-agent feedback items closed, fail-closed narrow `--reads` widening, Rust raw-string lexing, single `main` trunk, `SKILL.md` at 4,370 bytes, 463 fast tests, and 7 × 20,000-round soak tests). Run the 25-ticket replay with `node --no-warnings --test test/e2e-replay-benchmark.test.mjs`.
 
 Two AI agents passed their tests. Git merged their patches without a conflict. Then the application couldn’t read its own data.
 

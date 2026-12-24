@@ -347,7 +347,7 @@ it("V3-COPY-02 publishes the current self-loop release on every active surface",
     const html = read(htmlFile(route));
     const doc = parse(html);
     const main = one(doc, tag("main"), `${route} main`);
-    expect(normalize(text(main)), `${route} visible release`).toMatch(/\bv5\.2\.1(?![\w.])/);
+    expect(normalize(text(main)), `${route} visible release`).toMatch(/\bv5\.2\.2(?![\w.])/);
     expect(html, `${route} HTML`).not.toMatch(retired);
     expect(normalize(text(doc, false)), `${route} decoded text`).not.toMatch(retired);
     const attributes = elements(doc, () => true).flatMap((el) => el.attrs.map(({ value }) => value));
@@ -359,7 +359,7 @@ it("V3-COPY-03 leads home and blog with the localized 4Q note and links it from 
   for (const home of homes) {
     const note = home + "blog/self-loop-v3-four-physical-quantities/";
     const { stats, telemetry } = getSiteContent(home === "/" ? "en" : "zh").hero;
-    expect(stats[2].value).toBe("v5.2.1");
+    expect(stats[2].value).toBe("v5.2.2");
     expect(telemetry.layers[0].id).toBe("self-loop");
     for (const route of [home, home + "blog/"]) {
       const posts = elements(page(route), (el) => el.tagName === "article" && hasClass(el, "post-row"));
