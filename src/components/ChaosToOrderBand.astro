@@ -12,7 +12,7 @@ const copy = isZh
   ? {
       index: "并行开发的代价",
       heading: "各自全绿，一合就崩。",
-      subtitle: "Claude Code、Codex 和 Cursor 都交了作业，你却还在排查哪两个补丁撞在一起。Self-Loop v6.0.2（奥卡姆剃刀大瘦身 · 砍掉 53.0% 源码 · 退役双控制面 · MITNC-1.0）回归纯粹的单一确定性验证与合并列车内核。",
+      subtitle: "Claude Code、Codex 和 Cursor 都交了作业，你却还在排查哪两个补丁撞在一起。Self-Loop v6.1.0（奥卡姆剃刀大瘦身 · 砍掉 51.6% 源码 · 退役双控制面 · MITNC-1.0）回归纯粹的单一确定性验证与合并列车内核。",
       stageLeft: "01 · 智能体自报通过",
       stageRight: "02 · 内核复验提交",
       stageCaption: "实时确定性对比舞台 · 72 BPM 时钟 · 左：自报假绿与合流爆炸 / 右：洁净索引回执 + 物理四原则 (4Q) 内核",
@@ -28,19 +28,19 @@ const copy = isZh
         { code: "02", label: "各自单测过，合在一起崩", detail: "两个补丁改坏同一接口。多个并发循环重复追修同源症状，偏偏锁文件又升级，盲目二分耗掉 20 分钟。", state: "卡住" },
         { code: "03", label: "百轮之后代码与测试腐败", detail: "同一个工具函数写了三遍，旧测试把实现细节钉死。上下文越塞越满，真正受影响的 hooks 却漏了。", state: "积债" },
       ],
-      orderTag: "Self-Loop v6.0.2 · 单一确定性内核",
+      orderTag: "Self-Loop v6.1.0 · 单一确定性内核",
       orderMeta: "内核如何验证同一批改动",
       orderRows: [
         { code: "01", label: "洁净索引真绿证 · 零嘴炮否决", detail: "智能体只提交 Git 改动和探针。只有内核能从隔离的洁净索引还原文件、跑出回执。评审要否决，得交出能重复跑红的探针或带行号的违背证据。", state: "可复现" },
         { code: "02", label: "根因聚类 · 符号接缝 · 红集隔离", detail: "已通过的行为声明直接标为 MOOT。故障矩阵将同源故障归为一簇并连带清扫。@SEAMS 标出隐藏的 hooks，合并列车隔离碰撞补丁并在放行前复验其余改动。", state: "少返工" },
-        { code: "03", label: "单一内核瘦身与两万轮耐久", detail: "v6.0.2 维持砍掉 53.0% 生产源码的精简架构（17,485 → 8,224 行，12 模块，24 命令，退役 Mode 2），排除测试夹具目录误扫并收敛 Rust 顶层导出与词法作用域引用消歧。--subtract / --retire 门禁遏制膨胀，4 项两万轮耐久测试全绿。", state: "可持续" },
+        { code: "03", label: "单一内核瘦身与两万轮耐久", detail: "v6.1.0 维持砍掉 51.6% 生产源码的精简架构（17,485 → 8,471 行，12 模块，24 命令，退役 Mode 2），新增 Lean 4（.lean）词法分类与配置驱动对象无关门禁 scanObjectAgnosticism。--subtract / --retire 门禁遏制膨胀，4 项两万轮耐久测试全绿。", state: "可持续" },
       ],
-      axiom: "纯粹 Mode-1 内核：12 个模块、24 条命令、0 个运行时依赖、242 项快测与 4 项两万轮耐久测试。",
+      axiom: "纯粹 Mode-1 内核：12 个模块、24 条命令、0 个运行时依赖、248 项快测与 4 项两万轮耐久测试。",
     }
   : {
       index: "Parallel development",
       heading: "Both patches passed. The merge broke reads.",
-      subtitle: "Claude Code, Codex and Cursor have finished. You’re still hunting for the two patches that collide. Self-Loop v6.0.2 (Occam Razor Diet · -53.0% Source LOC · Dual Control Plane Retired · MITNC-1.0) returns to a pure, deterministic Mode-1 verification and merge-train kernel.",
+      subtitle: "Claude Code, Codex and Cursor have finished. You’re still hunting for the two patches that collide. Self-Loop v6.1.0 (Occam Razor Diet · -51.6% Source LOC · Dual Control Plane Retired · MITNC-1.0) returns to a pure, deterministic Mode-1 verification and merge-train kernel.",
       stageLeft: "01 · SELF-REPORTED PASS",
       stageRight: "02 · KERNEL REPLAY",
       stageCaption: "Live deterministic split stage · 72 BPM clock · Left: fake greens & merge collisions / Right: clean-index receipts + 4Q Four-Pillars Kernel",
@@ -56,14 +56,14 @@ const copy = isZh
         { code: "02", label: "Merge collisions & 20-min blind bisects", detail: "Two patches break a shared interface. Parallel loops chase overlapping symptoms, then stall bisecting across a lockfile upgrade.", state: "Stalled" },
         { code: "03", label: "100-round code, test & context rot", detail: "Three helpers do the same job. Old tests pin down implementation details. A full context window still misses a hook that calls the changed code.", state: "Debt" },
       ],
-      orderTag: "Self-Loop v6.0.2 · Mode-1 Kernel",
+      orderTag: "Self-Loop v6.1.0 · Mode-1 Kernel",
       orderMeta: "How the kernel checks the same changes",
       orderRows: [
         { code: "01", label: "Clean-index Kernel receipts & zero prose vetoes", detail: "Agents propose Git commits and probes. Only the kernel can issue a receipt from a tree rebuilt with an isolated Git index. Blocking requires a reproducible failing probe or an anchored diff violation.", state: "Replayable" },
         { code: "02", label: "Failure Matrix, @SEAMS & Red-Set Merge Train", detail: "Already green? Claims close as MOOT. Shared failure signatures cluster into one builder dispatch with collateral sweeps. @SEAMS maps hidden hooks, and the merge train isolates colliding patches while rechecking survivors.", state: "Isolated" },
-        { code: "03", label: "Mode-1 Diet & 20k-Round Stability", detail: "v6.0.2 keeps the 53.0% source diet (17,485 → 8,224 LOC, 12 modules, 24 commands, Mode 2 retired), skips test-fixture data dirs, and disambiguates Rust top-level exports & lexical symbol refs. --subtract / --retire curb bloat, and 4 × 20,000-round soak suites stay green.", state: "Bounded" },
+        { code: "03", label: "Mode-1 Diet & 20k-Round Stability", detail: "v6.1.0 keeps the 51.6% source diet (17,485 → 8,471 LOC, 12 modules, 24 commands, Mode 2 retired), adds Lean 4 (.lean) code lexing/classification, and ships the config-driven scanObjectAgnosticism gate. --subtract / --retire curb bloat, and 4 × 20,000-round soak suites stay green.", state: "Bounded" },
       ],
-      axiom: "Pure Mode-1 kernel: 12 modules, 24 commands, 0 runtime deps, 242 fast tests and 4 × 20,000-round soak suites.",
+      axiom: "Pure Mode-1 kernel: 12 modules, 24 commands, 0 runtime deps, 248 fast tests and 4 × 20,000-round soak suites.",
     };
 ---
 
