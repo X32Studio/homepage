@@ -170,13 +170,13 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v6.1.0 · OCCAM KERNEL DIET · MITNC-1.0",
+      badge: "v6.1.2 · OCCAM KERNEL DIET · MITNC-1.0",
       role: "Deterministic Multi-Agent Kernel",
       oneLiner: "When code costs almost nothing to generate, another review handoff just lengthens the queue. How fast can you prove a merge is safe?",
       description:
-        "Self-Loop v6.1.0 keeps the 51.6% source diet (17,485 → 8,471 LOC, 12 modules, 24 commands, Mode 2 retired, SKILL.md: 4,383 bytes), adds Lean 4 (.lean) code lexing/classification, and ships the config-driven scanObjectAgnosticism gate (agnosticPolicy). Zero npm runtime dependencies (Node.js >= 22.14.0), MITNC-1.0.",
+        "Self-Loop v6.1.2 keeps the 51.5% source diet (17,485 → 8,483 LOC, 12 modules, 24 commands, Mode 2 retired, SKILL.md: 4,493 bytes), makes agnosticPolicy three-state with init scaffolding and status/check/dispatch/pack warnings, and adds fail-closed unclosed .lean block-comment scanning. Zero npm runtime dependencies (Node.js >= 22.14.0), MITNC-1.0.",
       io: { input: "Parallel agent commits", output: "Clean-index receipts · conflicts isolated" },
-      commandLabel: "ZERO-KEY KERNEL VERIFICATION (v6.1.0)",
+      commandLabel: "ZERO-KEY KERNEL VERIFICATION (v6.1.2)",
       command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context",
       guarantees: [
         "Clean-index receipts test committed files in isolation; only a reproducible failing probe or anchored diff violation can block.",
@@ -190,12 +190,12 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "MODE-1 KERNEL DIET // v6.1.0",
+        title: "MODE-1 KERNEL DIET // v6.1.2",
         readouts: [
           { label: "VERIFY", value: "Clean-index receipts", tone: "cyan" },
           { label: "INTENT", value: "NORTH_STAR & fences", tone: "violet" },
           { label: "WIDTH", value: "12 modules · 24 cmds", tone: "ember" },
-          { label: "CLEAN", value: "248 fast · 4 × 20k soak", tone: "emerald" },
+          { label: "CLEAN", value: "250 fast · 4 × 20k soak", tone: "emerald" },
         ],
       },
       links: {
@@ -310,13 +310,13 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v6.1.0 · 奥卡姆剃刀瘦身 · MITNC-1.0",
+      badge: "v6.1.2 · 奥卡姆剃刀瘦身 · MITNC-1.0",
       role: "多智能体确定性验证与合流内核",
       oneLiner: "生成代码的成本接近零，多排一轮角色评审只会让队伍更长。你能多快证明这些补丁合在一起还能用？",
       description:
-        "Self-Loop v6.1.0 延续 51.6% 源码瘦身架构（17,485 → 8,471 行，12 模块，24 命令，退役 Mode 2，SKILL.md：4,383 字节），新增 Lean 4（.lean）代码词法分类与配置驱动对象无关门禁 scanObjectAgnosticism（agnosticPolicy）。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可。",
+        "Self-Loop v6.1.2 延续 51.5% 源码瘦身架构（17,485 → 8,483 行，12 模块，24 命令，退役 Mode 2，SKILL.md：4,493 字节），三态 agnosticPolicy 默认生成骨架并跨 status / check / dispatch / pack 显式告警，同时补齐未闭合 .lean 块注释 fail-closed 扫描。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可。",
       io: { input: "并行智能体提交", output: "洁净索引回执 · 冲突自动隔离" },
-      commandLabel: "零密钥一键复验内核 (v6.1.0)",
+      commandLabel: "零密钥一键复验内核 (v6.1.2)",
       command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context",
       guarantees: [
         "洁净索引回执隔离测试已提交代码；只有可复现失败探针或带行号违背证据才能拦住合并。",
@@ -330,12 +330,12 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "单一确定性内核瘦身 // v6.1.0",
+        title: "单一确定性内核瘦身 // v6.1.2",
         readouts: [
           { label: "VERIFY", value: "洁净索引回执", tone: "cyan" },
           { label: "INTENT", value: "NORTH_STAR 与写围栏", tone: "violet" },
           { label: "WIDTH", value: "12 模块 · 24 命令", tone: "ember" },
-          { label: "CLEAN", value: "248 快测 · 4 × 2 万轮", tone: "emerald" },
+          { label: "CLEAN", value: "250 快测 · 4 × 2 万轮", tone: "emerald" },
         ],
       },
       links: {

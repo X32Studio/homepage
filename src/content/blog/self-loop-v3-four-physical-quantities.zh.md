@@ -1,13 +1,13 @@
 ---
 title: 两边都绿，合起来却读不出数据。Self-Loop v3.5.0 为什么要量这四个数？
-description: 历史 v3.5.0 实验记录（2026-12-16）：两个补丁各自通过，合并后读写断了；记录早期 4Q 与冲突隔离思路（已由 v6.1.0 精简迭代）。
+description: 历史 v3.5.0 实验记录（2026-12-16）：两个补丁各自通过，合并后读写断了；记录早期 4Q 与冲突隔离思路（已由 v6.1.2 精简迭代）。
 pubDate: 2026-12-16
 locale: zh
 postSlug: self-loop-v3-four-physical-quantities
 tags: [self-loop, Warp Kernel, 4Q]
 ---
 
-> **版本更新提示（2026-12-25）：** 本文保留 2026-12-16 `v3.5.0` 历史实验记录。文中的 25 单回放脚本与 `probe_rent` 账本属于 `v3.5–v5.2.3` 阶段，已在 `v6.x` 中退役精简。最新稳定版已升级至 [`v6.1.0`](https://github.com/X32Studio/self-loop/releases/tag/v6.1.0)（`090bd1d`，`MITNC-1.0` 许可，源码瘦身 **−51.6%** `17,485 → 8,471` 行、12 模块、24 命令、退役 Mode 2 双控制面、新增 Lean 4 `.lean` 代码词法分类、配置驱动对象无关门禁 `scanObjectAgnosticism`、修复 `scopeCovers` 递归通配符匹配、`SKILL.md` 4,383 字节、248 项快测与 4 项各 20,000 轮耐久测试）。复验 `v6.1.0` 请运行 `npm test && ./bin/self-loop check --repo . --strict --docs --context`。
+> **版本更新提示（2026-12-25）：** 本文保留 2026-12-16 `v3.5.0` 历史实验记录。文中的 25 单回放脚本与 `probe_rent` 账本属于 `v3.5–v5.2.3` 阶段，已在 `v6.x` 中退役精简。最新稳定版已升级至 [`v6.1.2`](https://github.com/X32Studio/self-loop/releases/tag/v6.1.2)（`6756c47`，`MITNC-1.0` 许可，源码瘦身 **−51.5%** `17,485 → 8,483` 行、12 模块、24 命令、退役 Mode 2 双控制面、Lean 4 `.lean` 词法分类与未闭合块注释 fail-closed 扫描、三态 `agnosticPolicy` 由 `init` 默认生成骨架并在未配置时跨 `status` / `check` / `dispatch` / `pack` 显式告警、Builder 与 Reviewer 对象无关原则写入 `SKILL.md`（4,493 字节）、250 项快测与 4 项各 20,000 轮耐久测试）。复验 `v6.1.2` 请运行 `npm test && ./bin/self-loop check --repo . --strict --docs --context`。
 
 两个 AI 智能体各自跑完测试，全绿。Git 合并，零冲突。然后，应用读不出自己刚写进去的数据了。
 
