@@ -1,13 +1,13 @@
 ---
 title: "Two green builds, one broken read. Why Self-Loop v3.5.0 measures 4Q"
-description: "Historical v3.5.0 field note (2026-12-16): two patches passed alone and broke reads. How the kernel isolates colliding changes (superseded by v6.0.1)."
+description: "Historical v3.5.0 field note (2026-12-16): two patches passed alone and broke reads. How the kernel isolates colliding changes (superseded by v6.0.2)."
 pubDate: 2026-12-16
 locale: en
 postSlug: self-loop-v3-four-physical-quantities
 tags: [self-loop, Warp Kernel, 4Q]
 ---
 
-> **Update (2026-12-25):** This post preserves the 2026-12-16 `v3.5.0` experiment record. The historical 25-ticket replay script and `probe_rent` ledger belonged to `v3.5–v5.2.3` and were retired in `v6.x`. The latest stable release is now [`v6.0.1`](https://github.com/X32Studio/self-loop/releases/tag/v6.0.1) (`512ecf8`, `MITNC-1.0`, **−53.0% source LOC** `17,485 → 8,224`, 12 modules, 24 commands, Mode 2 retired, declarative schema false-positive filter, `SKILL.md` at 4,383 bytes, 239 fast tests, and 4 × 20,000-round soak tests). Verify `v6.0.1` with `npm test && ./bin/self-loop check --repo . --strict --docs --context`.
+> **Update (2026-12-25):** This post preserves the 2026-12-16 `v3.5.0` experiment record. The historical 25-ticket replay script and `probe_rent` ledger belonged to `v3.5–v5.2.3` and were retired in `v6.x`. The latest stable release is now [`v6.0.2`](https://github.com/X32Studio/self-loop/releases/tag/v6.0.2) (`b7d7985`, `MITNC-1.0`, **−53.0% source LOC** `17,485 → 8,224`, 12 modules, 24 commands, Mode 2 retired, test-fixture data dir exclusion, Rust `depth === 0` export & lexical scope disambiguation, `SKILL.md` at 4,383 bytes, 242 fast tests, and 4 × 20,000-round soak tests). Verify `v6.0.2` with `npm test && ./bin/self-loop check --repo . --strict --docs --context`.
 
 Two AI agents passed their tests. Git merged their patches without a conflict. Then the application couldn’t read its own data.
 

@@ -170,13 +170,13 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v6.0.1 · OCCAM KERNEL DIET · MITNC-1.0",
+      badge: "v6.0.2 · OCCAM KERNEL DIET · MITNC-1.0",
       role: "Deterministic Multi-Agent Kernel",
       oneLiner: "When code costs almost nothing to generate, another review handoff just lengthens the queue. How fast can you prove a merge is safe?",
       description:
-        "Self-Loop v6.0.1 keeps the 53.0% source diet (17,485 → 8,224 LOC, 12 modules, 24 commands, Mode 2 retired, unified lexer in src/schema.mjs, SKILL.md: 4,383 bytes) and excludes declarative schema specs from zombie-declaration false positives. Zero npm runtime dependencies (Node.js >= 22.14.0), MITNC-1.0.",
+        "Self-Loop v6.0.2 keeps the 53.0% source diet (17,485 → 8,224 LOC, 12 modules, 24 commands, Mode 2 retired, SKILL.md: 4,383 bytes), excludes test-fixture data dirs from zombie-declaration scans, and unifies Rust top-level exports with lexical scope disambiguation. Zero npm runtime dependencies (Node.js >= 22.14.0), MITNC-1.0.",
       io: { input: "Parallel agent commits", output: "Clean-index receipts · conflicts isolated" },
-      commandLabel: "ZERO-KEY KERNEL VERIFICATION (v6.0.1)",
+      commandLabel: "ZERO-KEY KERNEL VERIFICATION (v6.0.2)",
       command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context",
       guarantees: [
         "Clean-index receipts test committed files in isolation; only a reproducible failing probe or anchored diff violation can block.",
@@ -190,12 +190,12 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "MODE-1 KERNEL DIET // v6.0.1",
+        title: "MODE-1 KERNEL DIET // v6.0.2",
         readouts: [
           { label: "VERIFY", value: "Clean-index receipts", tone: "cyan" },
           { label: "INTENT", value: "NORTH_STAR & fences", tone: "violet" },
           { label: "WIDTH", value: "12 modules · 24 cmds", tone: "ember" },
-          { label: "CLEAN", value: "239 fast · 4 × 20k soak", tone: "emerald" },
+          { label: "CLEAN", value: "242 fast · 4 × 20k soak", tone: "emerald" },
         ],
       },
       links: {
@@ -310,13 +310,13 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v6.0.1 · 奥卡姆剃刀瘦身 · MITNC-1.0",
+      badge: "v6.0.2 · 奥卡姆剃刀瘦身 · MITNC-1.0",
       role: "多智能体确定性验证与合流内核",
       oneLiner: "生成代码的成本接近零，多排一轮角色评审只会让队伍更长。你能多快证明这些补丁合在一起还能用？",
       description:
-        "Self-Loop v6.0.1 延续 53.0% 源码瘦身架构（17,485 → 8,224 行，12 模块，24 命令，退役 Mode 2，统一词法器至 src/schema.mjs，SKILL.md：4,383 字节），并排除声明式 Schema 规范对 zombie-declaration 的误报。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可。",
+        "Self-Loop v6.0.2 延续 53.0% 源码瘦身架构（17,485 → 8,224 行，12 模块，24 命令，退役 Mode 2，SKILL.md：4,383 字节），排除测试夹具目录误扫并收敛 Rust 顶层导出与词法作用域引用消歧。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可。",
       io: { input: "并行智能体提交", output: "洁净索引回执 · 冲突自动隔离" },
-      commandLabel: "零密钥一键复验内核 (v6.0.1)",
+      commandLabel: "零密钥一键复验内核 (v6.0.2)",
       command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context",
       guarantees: [
         "洁净索引回执隔离测试已提交代码；只有可复现失败探针或带行号违背证据才能拦住合并。",
@@ -330,12 +330,12 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "单一确定性内核瘦身 // v6.0.1",
+        title: "单一确定性内核瘦身 // v6.0.2",
         readouts: [
           { label: "VERIFY", value: "洁净索引回执", tone: "cyan" },
           { label: "INTENT", value: "NORTH_STAR 与写围栏", tone: "violet" },
           { label: "WIDTH", value: "12 模块 · 24 命令", tone: "ember" },
-          { label: "CLEAN", value: "239 快测 · 4 × 2 万轮", tone: "emerald" },
+          { label: "CLEAN", value: "242 快测 · 4 × 2 万轮", tone: "emerald" },
         ],
       },
       links: {
