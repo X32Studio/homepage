@@ -170,14 +170,14 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v6.1.3 · OCCAM KERNEL DIET · MITNC-1.0",
+      badge: "v6.2.0 · PURE PROBE SHARING · MITNC-1.0",
       role: "Deterministic Multi-Agent Kernel",
       oneLiner: "When code costs almost nothing to generate, another review handoff just lengthens the queue. How fast can you prove a merge is safe?",
       description:
-        "Self-Loop v6.1.3 can preserve a retired claim’s commit when a later change depends on it. It deduplicates shared decision probes before running them in parallel. The Dec 25 baseline recorded a 51.5% source reduction (17,485 → 8,483 LOC, 12 modules, 24 commands, Mode 2 retired, SKILL.md at 4,493 bytes). Zero npm runtime dependencies (Node.js >= 22.14.0), MITNC-1.0.",
+        "Self-Loop v6.2.0 lets multiple claims share one run of a pure probe. If the evidence key still matches at promotion, the kernel can reuse the passing receipt from admission. The Dec 25 baseline recorded a 51.5% source reduction (17,485 → 8,483 LOC, 12 modules, 24 commands, Mode 2 retired, SKILL.md at 4,493 bytes). Zero npm runtime dependencies (Node.js >= 22.14.0), MITNC-1.0.",
       io: { input: "Parallel agent commits", output: "Clean-index receipts · conflicts isolated" },
-      commandLabel: "ZERO-KEY KERNEL VERIFICATION (v6.1.3)",
-      command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context",
+      commandLabel: "ZERO-KEY KERNEL VERIFICATION (v6.2.0)",
+      command: "git clone -b v6.2.0 https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context",
       guarantees: [
         "Clean-index receipts test committed files in isolation; only a reproducible failing probe or anchored diff violation can block.",
         "Failure Matrix clusters shared root causes, triggers collateral sweeps on admission, and maps hidden consumers via @SEAMS.",
@@ -190,7 +190,7 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "MODE-1 KERNEL DIET // v6.1.3",
+        title: "SHARED PROBE RECEIPTS // v6.2.0",
         readouts: [
           { label: "VERIFY", value: "Clean-index receipts", tone: "cyan" },
           { label: "INTENT", value: "NORTH_STAR & fences", tone: "violet" },
@@ -310,14 +310,14 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v6.1.3 · 奥卡姆剃刀瘦身 · MITNC-1.0",
+      badge: "v6.2.0 · 纯探针共享 · MITNC-1.0",
       role: "多智能体确定性验证与合流内核",
       oneLiner: "生成代码的成本接近零，多排一轮角色评审只会让队伍更长。你能多快证明这些补丁合在一起还能用？",
       description:
-        "Self-Loop v6.1.3 在晋升时可保留后续变更依赖的已退役任务提交，并将共享决策探针去重后并行运行。12 月 25 日基线记录的源码减幅为 51.5%（17,485 → 8,483 行，12 模块，24 命令，退役 Mode 2，SKILL.md 为 4,493 字节）。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可。",
+        "Self-Loop v6.2.0 让多个任务共用同一纯探针的执行结果。证据键不变时，内核可在晋升阶段复用准入时的通过回执。12 月 25 日基线记录的源码减幅为 51.5%（17,485 → 8,483 行，12 模块，24 命令，退役 Mode 2，SKILL.md 为 4,493 字节）。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可。",
       io: { input: "并行智能体提交", output: "洁净索引回执 · 冲突自动隔离" },
-      commandLabel: "零密钥一键复验内核 (v6.1.3)",
-      command: "git clone https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context",
+      commandLabel: "零密钥一键复验内核 (v6.2.0)",
+      command: "git clone -b v6.2.0 https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context",
       guarantees: [
         "洁净索引回执隔离测试已提交代码；只有可复现失败探针或带行号违背证据才能拦住合并。",
         "故障矩阵聚类同源根因并在准入时连带清扫，同时经 @SEAMS 编译隐藏调用方。",
@@ -330,7 +330,7 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "单一确定性内核瘦身 // v6.1.3",
+        title: "共享探针回执 // v6.2.0",
         readouts: [
           { label: "VERIFY", value: "洁净索引回执", tone: "cyan" },
           { label: "INTENT", value: "NORTH_STAR 与写围栏", tone: "violet" },
