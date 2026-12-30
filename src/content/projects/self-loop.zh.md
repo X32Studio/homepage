@@ -2,7 +2,7 @@
 name: self-loop
 tagline: Git 合并零冲突，数据却读不出来。找出互相撞车的两个补丁，让其余改动先走。
 github: https://github.com/X32Studio/self-loop
-status: v6.3.0 · MITNC-1.0
+status: v7.0.0 · MITNC-1.0
 glyph: OSS
 cover: /assets/self-loop.webp
 locale: zh
@@ -10,20 +10,24 @@ featured: true
 order: 1
 visibility: public
 tags:
-  - v6.3.0
+  - v7.0.0
   - 单一确定性内核
   - MITNC-1.0
   - 4Q
 ---
 
-**Self-Loop v6.3.0（奥卡姆剃刀单一内核 · MITNC-1.0）** 在隔离的洁净 Git 索引中还原每次提交并执行验证，通过故障矩阵将同源根因聚合并触发连带清扫，在晋升前自动隔离互相冲突的补丁集合。
+**Self-Loop v7.0.0（奥卡姆剃刀单一内核 · MITNC-1.0）** 在隔离的洁净 Git 索引中还原每次提交并执行验证，通过故障矩阵将同源根因聚合并触发连带清扫，在晋升前自动隔离互相冲突的补丁集合。
 
 采用 **MIT + NO CLAUDE License（MITNC-1.0）** 许可，**0 个 npm 运行时依赖**（需 Node.js >= 22.14.0），基于 Git 底层命令与 `node:sqlite` WAL 完成洁净验证、闭环结果遥测与存储。
 
-`v6.3.0`（`80c1e67`）按 `domains.json` 中最具体的子域匹配规则确定文件归属。子域可分别声明公开入口 `entry` 和允许依赖的域 `allowDeps`。跨域任务默认按归属拆分。
+在 `v7.0.0`（`4dbe7fc`）的回归测试中，一个补丁让 A 引用 B，另一个让 B 引用 A。两个补丁单独检查都通过。`admit` 检查合并后的代码时，保留先通过的补丁，以 `cycle-growth` 为由拦下第二个。
 
-`pack` 和 `dispatch` 扫描已声明的域和适配器根目录，在 `@DOMAINS` 中列出分散在多个目录的同名文件。扫描忽略扩展名，并排除 Rust 的 `lib.rs` 等约定名称。
+Self-Loop 从 Cargo 清单以及 Rust、JavaScript、TypeScript、Python 和 Lean 4 的导入语句中提取依赖关系。在 `domains.json` 中启用 `strict: true` 后，子域省略 `allowDeps` 就不能依赖其他域。内核逐条检查跨域导入是否绕过公开入口 `entry`。删掉一处违规导入、再新增一处，总数没变，新增的那一处仍会触发 `domain-deep-import-growth`。
 
-假设基线中已有两个目录各含一个 `runner.mjs`。维持现状可以通过同名检查，在第三个目录新增同名文件就会触发 `homonym-growth`。`check --strict`、`selfcheck` 和 `admit` 还会检查源码归属、`layerRules` 分层规则和依赖限制，并拦截绕过公开入口的导入增多或依赖环扩大的改动。
+重复定义同一事实、验证造假等五类违规共用两次整改机会。违规一经核实，内核就会阻止 `promote`。同一任务中，针对同一提交的多次违规报告只计一次。修复须由另一家供应商的模型独立复审。两次整改后仍违规，系统保留工作树并移交主控智能体裁决。
 
-12 月 25 日的 `v6.x` 基线记录了 **51.5% 的生产源码减幅**（`17,485 → 8,483` 行，`12` 模块、`24` 命令，退役 Mode 2 双控制面）。内核沿用 `src/schema.mjs` 中的统一词法器，遇到未闭合的 `.lean` 块注释即拒绝放行。`self-loop init` 默认生成三态 `agnosticPolicy` 配置骨架（`configured`、`exempt: true`、`unconfigured`），未配置时在 `status`、`check`、`dispatch` 和 `pack` 中告警。Builder、Reviewer 上下文包和 `SKILL.md`（4,493 字节）沿用同一套对象无关规则。GitHub Actions 在 Node 22.14.0 和 24.x 上均通过 **252 项快速测试**与 **4 项各跑 20,000 轮的耐久测试**。
+12 月 25 日的 `v6.x` 基线记录了 **51.5% 的生产源码减幅**（`17,485 → 8,483` 行，`12` 模块、`24` 命令，退役 Mode 2 双控制面）。
+
+内核沿用 `src/schema.mjs` 中的统一词法器，遇到未闭合的 `.lean` 块注释即拒绝放行。`self-loop init` 默认生成三态 `agnosticPolicy` 配置骨架（`configured`、`exempt: true`、`unconfigured`），未配置时在 `status`、`check`、`dispatch` 和 `pack` 中告警。
+
+v7.0.0 的 `SKILL.md` 为 4,479 字节。GitHub Actions 在 Node 22.14.0 和 24.x 上均通过 **256 项快速测试**与 **4 项各跑 20,000 轮的耐久测试**。
