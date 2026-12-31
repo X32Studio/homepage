@@ -170,14 +170,14 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v7.0.0 · DEPENDENCY CHECKS · MITNC-1.0",
+      badge: "v7.1.0 · 12-AXIS DIAGNOSIS · MITNC-1.0",
       role: "Deterministic Multi-Agent Kernel",
       oneLiner: "When code costs almost nothing to generate, another review handoff just lengthens the queue. How fast can you prove a merge is safe?",
       description:
-        "Self-Loop v7.0.0 checks the combined changes for dependency cycles and new imports that bypass a module’s public entry point. The Dec 25 baseline recorded a 51.5% source reduction (17,485 → 8,483 LOC, 12 modules, 24 commands, Mode 2 retired). SKILL.md measured 4,493 bytes on Dec 25 and 4,479 bytes in v7.0.0. Zero npm runtime dependencies (Node.js >= 22.14.0), MITNC-1.0.",
+        "Self-Loop v7.1.0 checks for cycles across patches. Run self-loop check --diagnose for a 12-axis report. Add --json to see blastRadius, the share of other domains that depend on a given domain directly or indirectly. The Dec 25 baseline recorded a 51.5% source reduction (17,485 → 8,483 LOC, 12 modules, 24 commands, Mode 2 retired). SKILL.md measured 4,493 bytes on Dec 25 and 4,466 bytes in v7.1.0. Zero npm runtime dependencies (Node.js >= 22.14.0), MITNC-1.0.",
       io: { input: "Parallel agent commits", output: "Clean-index receipts · conflicts isolated" },
-      commandLabel: "ZERO-KEY KERNEL VERIFICATION (v7.0.0)",
-      command: "git clone -b v7.0.0 https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context",
+      commandLabel: "ZERO-KEY KERNEL VERIFICATION (v7.1.0)",
+      command: "git clone -b v7.1.0 https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context --diagnose",
       guarantees: [
         "The kernel tests committed files in isolation. After a confirmed design violation, a model from another vendor must independently review the fix before promotion.",
         "Failure Matrix clusters shared root causes, triggers collateral sweeps on admission, and maps hidden consumers via @SEAMS.",
@@ -190,12 +190,12 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "MERGE CHECKS // v7.0.0",
+        title: "MERGE CHECKS // v7.1.0",
         readouts: [
           { label: "VERIFY", value: "Clean-index receipts", tone: "cyan" },
           { label: "INTENT", value: "NORTH_STAR & fences", tone: "violet" },
           { label: "WIDTH", value: "12 modules · 24 cmds", tone: "ember" },
-          { label: "CLEAN", value: "256 fast · 4 × 20k soak", tone: "emerald" },
+          { label: "CLEAN", value: "258 fast · 4 × 20k soak", tone: "emerald" },
         ],
       },
       links: {
@@ -310,14 +310,14 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       id: "self-loop",
       code: "OSS",
       name: "self-loop",
-      badge: "v7.0.0 · 依赖检查 · MITNC-1.0",
+      badge: "v7.1.0 · 12 维架构诊断 · MITNC-1.0",
       role: "多智能体确定性验证与合流内核",
       oneLiner: "生成代码的成本接近零，多排一轮角色评审只会让队伍更长。你能多快证明这些补丁合在一起还能用？",
       description:
-        "Self-Loop v7.0.0 检查合并后的候选代码，找出新增的循环依赖和绕过模块公开入口的导入。12 月 25 日基线记录的源码减幅为 51.5%（17,485 → 8,483 行，12 模块，24 命令，退役 Mode 2）。SKILL.md 从 12 月 25 日的 4,493 字节减至 v7.0.0 的 4,479 字节。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可。",
+        "Self-Loop v7.1.0 检查补丁合并后新增的循环依赖。运行 self-loop check --diagnose 查看 12 维诊断报告。加上 --json 后，blastRadius 会显示其他域中有多大比例直接或间接依赖该域。12 月 25 日基线记录的源码减幅为 51.5%（17,485 → 8,483 行，12 模块，24 命令，退役 Mode 2）。SKILL.md 从 12 月 25 日的 4,493 字节减至 v7.1.0 的 4,466 字节。0 个 npm 运行时依赖（需 Node.js >= 22.14.0），采用 MITNC-1.0 许可。",
       io: { input: "并行智能体提交", output: "洁净索引回执 · 冲突自动隔离" },
-      commandLabel: "零密钥一键复验内核 (v7.0.0)",
-      command: "git clone -b v7.0.0 https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context",
+      commandLabel: "零密钥一键复验内核 (v7.1.0)",
+      command: "git clone -b v7.1.0 https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context --diagnose",
       guarantees: [
         "内核在洁净环境中复验已提交的代码。经核实的设计违规会阻止晋升，修复后须由另一家供应商的模型独立复审。",
         "故障矩阵聚类同源根因并在准入时连带清扫，同时经 @SEAMS 编译隐藏调用方。",
@@ -330,12 +330,12 @@ const STACK_LAYERS: Record<Locale, RawStackLayer[]> = {
       },
       visual: {
         type: "telemetry",
-        title: "合并检查 // v7.0.0",
+        title: "合并检查 // v7.1.0",
         readouts: [
           { label: "VERIFY", value: "洁净索引回执", tone: "cyan" },
           { label: "INTENT", value: "NORTH_STAR 与写围栏", tone: "violet" },
           { label: "WIDTH", value: "12 模块 · 24 命令", tone: "ember" },
-          { label: "CLEAN", value: "256 快测 · 4 × 2 万轮", tone: "emerald" },
+          { label: "CLEAN", value: "258 快测 · 4 × 2 万轮", tone: "emerald" },
         ],
       },
       links: {

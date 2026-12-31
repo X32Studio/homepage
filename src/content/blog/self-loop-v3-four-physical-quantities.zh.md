@@ -1,13 +1,13 @@
 ---
 title: 两边都绿，合起来却读不出数据。Self-Loop v3.5.0 为什么要量这四个数？
-description: 历史 v3.5.0 实验记录（2026-12-16）：两个补丁各自通过，合并后读写断了；记录早期 4Q 与冲突隔离思路（当前版本 v7.0.0）。
+description: 历史 v3.5.0 实验记录（2026-12-16）：两个补丁各自通过，合并后读写断了；记录早期 4Q 与冲突隔离思路（当前版本 v7.1.0）。
 pubDate: 2026-12-16
 locale: zh
 postSlug: self-loop-v3-four-physical-quantities
 tags: [self-loop, Warp Kernel, 4Q]
 ---
 
-> **版本更新（2026-12-30）** · 本文保留 2026-12-16 `v3.5.0` 历史实验记录。文中的 25 单回放脚本与 `probe_rent` 账本属于 `v3.5–v5.2.3` 阶段，已在 `v6.x` 中退役。12 月 25 日基线记录的生产源码减幅为 **51.5%**（`17,485 → 8,483` 行，12 模块、24 命令，退役 Mode 2 双控制面）。[`v7.0.0`](https://github.com/X32Studio/self-loop/releases/tag/v7.0.0)（`4dbe7fc`，`MITNC-1.0`）会检查补丁合并后新增的循环依赖。该版 `SKILL.md` 为 4,479 字节。CI 通过 256 项快测与 4 项各跑 20,000 轮的耐久测试。在 `v7.0.0` 检出目录运行 `npm test && ./bin/self-loop check --repo . --strict --docs --context` 即可复验快测与严格检查。
+> **版本更新（2026-12-31）** · 本文保留 2026-12-16 `v3.5.0` 历史实验记录。文中的 25 单回放脚本与 `probe_rent` 账本属于 `v3.5–v5.2.3` 阶段，已在 `v6.x` 中退役。12 月 25 日基线记录的生产源码减幅为 **51.5%**（`17,485 → 8,483` 行，12 模块、24 命令，退役 Mode 2 双控制面）。[`v7.1.0`](https://github.com/X32Studio/self-loop/releases/tag/v7.1.0)（`68c24c6`，`MITNC-1.0`）新增 `self-loop check --diagnose`，可查看 12 个维度的诊断结果。该版 `SKILL.md` 为 4,466 字节。CI 通过 258 项快测与 4 项各跑 20,000 轮的耐久测试。在 `v7.1.0` 检出目录运行 `npm test && ./bin/self-loop check --repo . --strict --docs --context --diagnose` 即可复验快测与严格检查。
 
 两个 AI 智能体各自跑完测试，全绿。Git 合并，零冲突。然后，应用读不出自己刚写进去的数据了。
 
