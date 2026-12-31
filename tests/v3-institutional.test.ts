@@ -349,9 +349,12 @@ it("V3-COPY-02 publishes the current self-loop release on every active surface",
     const doc = parse(html);
     const main = one(doc, tag("main"), `${route} main`);
     const visible = normalize(text(main));
-    expect(visible, `${route} visible release`).toMatch(/\bv7\.1\.0(?![\w.])/);
+    expect(visible, `${route} visible release`).toMatch(/\bv7\.1\.1(?![\w.])/);
     if (projects.includes(route) || notes.includes(route)) {
-      expect(visible, `${route} release commit`).toContain("68c24c6");
+      expect(visible, `${route} release commit`).toContain("334e5d4");
+      for (const term of ["#[cfg(test)]", "#[test]", "zeroMock"]) {
+        expect(visible, `${route} Rust diagnostics`).toContain(term);
+      }
     }
     expect(html, `${route} HTML`).not.toMatch(retired);
     expect(normalize(text(doc, false)), `${route} decoded text`).not.toMatch(retired);
@@ -364,7 +367,7 @@ it("V3-COPY-03 leads home and blog with the localized 4Q note and links it from 
   for (const home of homes) {
     const note = home + "blog/self-loop-v3-four-physical-quantities/";
     const { stats, telemetry } = getSiteContent(home === "/" ? "en" : "zh").hero;
-    expect(stats[2].value).toBe("v7.1.0");
+    expect(stats[2].value).toBe("v7.1.1");
     expect(telemetry.layers[0].id).toBe("self-loop");
     for (const route of [home, home + "blog/"]) {
       const posts = elements(page(route), (el) => el.tagName === "article" && hasClass(el, "post-row"));
@@ -376,7 +379,7 @@ it("V3-COPY-03 leads home and blog with the localized 4Q note and links it from 
     const article = one(page(note), tag("article"), note);
     expect(normalize(text(article))).toContain("git clone -b v5.2.3 https://github.com/X32Studio/self-loop.git");
     const articleUrls = links(article, note).map(({ url }) => url.href);
-    expect(articleUrls).toContain("https://github.com/X32Studio/self-loop/releases/tag/v7.1.0");
+    expect(articleUrls).toContain("https://github.com/X32Studio/self-loop/releases/tag/v7.1.1");
     expect(articleUrls).toContain("https://github.com/X32Studio/self-loop/blob/v5.2.3/test/e2e-replay-benchmark.test.mjs");
     expect(attr(one(article, tag("time"), note), "datetime")).toMatch(/^2026-12-16/);
   }

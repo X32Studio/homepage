@@ -1,13 +1,13 @@
 ---
 title: "Two green builds, one broken read. Why Self-Loop v3.5.0 measures 4Q"
-description: "Historical v3.5.0 field note (2026-12-16): two patches passed alone and broke reads. How the kernel isolates colliding changes (current release v7.1.0)."
+description: "Historical v3.5.0 field note (2026-12-16): two patches passed alone and broke reads. How the kernel isolates colliding changes (current release v7.1.1)."
 pubDate: 2026-12-16
 locale: en
 postSlug: self-loop-v3-four-physical-quantities
 tags: [self-loop, Warp Kernel, 4Q]
 ---
 
-> **Release update (2026-12-31)** · This post preserves the 2026-12-16 `v3.5.0` experiment record. The historical 25-ticket replay script and `probe_rent` ledger belonged to `v3.5–v5.2.3` and were retired in `v6.x`. The Dec 25 baseline recorded a **51.5% reduction in production source** (`17,485 → 8,483` lines, 12 modules, 24 commands, Mode 2 retired). [`v7.1.0`](https://github.com/X32Studio/self-loop/releases/tag/v7.1.0) (`68c24c6`, `MITNC-1.0`) adds a 12-axis report to `self-loop check --diagnose`. Its `SKILL.md` is 4,466 bytes. CI passed 258 fast tests and 4 soak tests of 20,000 rounds each. In a `v7.1.0` checkout, run `npm test && ./bin/self-loop check --repo . --strict --docs --context --diagnose`.
+> **Release update (2026-12-31)** · This post preserves the 2026-12-16 `v3.5.0` experiment record. The historical 25-ticket replay script and `probe_rent` ledger belonged to `v3.5–v5.2.3` and were retired in `v6.x`. The Dec 25 baseline recorded a **51.5% reduction in production source** (`17,485 → 8,483` lines, 12 modules, 24 commands, Mode 2 retired). [`v7.1.1`](https://github.com/X32Studio/self-loop/releases/tag/v7.1.1) (`334e5d4`, `MITNC-1.0`) fixes how `self-loop check --diagnose` computes production metrics in its 12-axis report. It now excludes Rust items marked `#[cfg(test)]` or `#[test]` from those metrics. `zeroMock` still checks test code for mocks. Its `SKILL.md` is 4,466 bytes. CI passed 259 fast tests and 4 soak tests of 20,000 rounds each. In a `v7.1.1` checkout, run `npm test && ./bin/self-loop check --repo . --strict --docs --context --diagnose`.
 
 Two AI agents passed their tests. Git merged their patches without a conflict. Then the application couldn’t read its own data.
 

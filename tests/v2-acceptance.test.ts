@@ -85,7 +85,7 @@ it("V2-F2-01 publishes real telemetry and removes vanity counters in both langua
   for (const route of homes) {
     const copy = normalized(text(elements(html(route), (el) => el.tagName === "main")[0]));
     expect(copy, route).not.toMatch(/∞\s*(?:curiosity|好奇心)|(?:★\s*)+(?:elite crew|精英(?:\s*geek)?\s*小队)/i);
-    for (const signal of ["v7.1.0", "self-loop", "k-r33"]) expect(copy, route).toContain(signal);
+    for (const signal of ["v7.1.1", "self-loop", "k-r33"]) expect(copy, route).toContain(signal);
   }
 });
 it("V2-F2-02 preserves agentic in the Chinese hero subtitle", () => {
@@ -187,7 +187,7 @@ it("V2-F4-02 shows the verified founder credentials and working identity link ta
     ]) {
       expect(copy, route).toMatch(credential);
     }
-    expect(copy, route).toContain("v7.1.0");
+    expect(copy, route).toContain("v7.1.1");
     expect(copy, route).not.toMatch(/v0\.(?:8\.0|9\.12)/);
     const targets = links(page, route).filter(({ url }) => url.protocol === "https:")
       .map(({ url }) => (url.hostname + url.pathname).replace(/\/$/, "").toLowerCase());
@@ -251,14 +251,14 @@ it("V2-R2-01 persists cold-entry hero layer selection across hydration and resol
   expect(parseLayerFromHash("#agentic-stack-unknown", validIds)).toBeNull();
 });
 
-it("V2-R2-02 publishes the v7.1.0 zero-key verification command for self-loop in both locales", () => {
+it("V2-R2-02 publishes the v7.1.1 zero-key verification command for self-loop in both locales", () => {
   for (const locale of locales) {
     const selfLoop = getStackLayers(locale).find((layer) => layer.id === "self-loop");
     expect(selfLoop, locale).toBeDefined();
     expect(selfLoop!.command, locale).not.toMatch(/self-loop\s+--/);
     expect(selfLoop!.command, locale).toContain("https://github.com/X32Studio/self-loop.git");
     expect(selfLoop!.command, locale).toBe(
-      "git clone -b v7.1.0 https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context --diagnose",
+      "git clone -b v7.1.1 https://github.com/X32Studio/self-loop.git && cd self-loop && npm test && ./bin/self-loop check --repo . --strict --docs --context --diagnose",
     );
   }
   for (const route of homes) {
